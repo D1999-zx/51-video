@@ -691,7 +691,7 @@ body .book-info .book-labels .chip,body.h5 .book-topic{min-width:0;width:fit-con
       <button data-mode="h5" aria-pressed="false">H5 端</button>
     </div>
     <label class="demo-pages"><span>页面</span><select id="page-jump" aria-label="快速切换演示页面">
-      <option value="following">关注</option><option value="home">首页 B 版</option><option value="category?name=每日推荐">每日推荐</option>
+      <option value="following">关注</option><option value="home" selected>首页 B 版</option><option value="category?name=每日推荐">每日推荐</option>
       <option value="search">搜索</option><option value="search?q=城柿夜航">搜索无结果</option>
       <option value="search?trends=1">实时热点</option><option value="ranking">榜单</option><option value="detail?id=1">帖子详情</option><option value="author">发帖人主页</option>
       <option value="community">社区</option><option value="discussion?id=c2">社区详情</option><option value="acg">ACG</option>
@@ -728,7 +728,8 @@ const chip=text=>`<span class="chip">${esc(text)}</span>`;
 const avatar=(name,cls='')=>`<span class="avatar ${cls}">${esc(name?.[0]||'星')}</span>`;
 const selfAvatar=(buttonClass='',size='')=>action('account',avatar('星',size),'self-avatar '+buttonClass,'aria-label="个人中心" title="个人中心"');
 const fmt=n=>Number(n).toLocaleString('en-US');
-let route='following',q=new URLSearchParams(),modalType='',lastFocus=null,toastTimer,playTimer;
+const DEFAULT_PAGE='home';
+let route=DEFAULT_PAGE,q=new URLSearchParams(),modalType='',lastFocus=null,toastTimer,playTimer;
 const NAV=[{name:'关注',page:'following'},{name:'首页',page:'home'},{name:'每日推荐',page:'category'},{name:'榜单',page:'ranking'},...Object.entries({'热点资讯':['吃瓜爆料','明星黑料','网红黑料','网黄合集'],'深夜精选':['每日大赛','撸片精品','精品AV','伦理精选','体育男大','学生校园'],'娱乐天地':['奇趣百科','看片娱乐','超前点播'],'原创混剪':['51原创','PMV混剪'],'AI短剧':['成人短剧','成人漫剧'],'ACG':['小说','漫画']}).map(([name,items])=>({name,items,page:name==='ACG'?'acg':'category'})),{name:'社区',page:'community'},{name:'官方信息',page:'category',items:['官方公告','回家的路','最新地址','关于我们','官方活动','加入我们','求瓜投稿','求瓜心愿墙']},{name:'精品导航',page:'products'}];
 const POSTS=[
  {id:0,title:'聚光灯之外：一场演出的幕后 24 小时',category:'娱乐天地·奇趣百科',author:'51编辑部',time:'12-07 10:30',comments:128,cover:A.home.img,heat:98.6,summary:'从舞台的第一束光，到散场后的最后一盏灯，跟随镜头走进一场演出的幕后。',body:['演出的精彩，始于聚光灯亮起之前。','当观众还未入场，后台已经开始忙碌。灯光、音响、舞台与每一位工作人员，在不同的位置，为同一场演出做着准备。','从排练时反复确认的一个动作，到开场前彼此鼓励的一次击掌，那些没有出现在舞台中央的瞬间，同样值得被看见。']},
@@ -807,7 +808,7 @@ function scrollYNow(){return state.mode==='h5'?$('#app-scroll').scrollTop:window
 function scrollToY(y,behavior='instant'){if(state.mode==='h5')$('#app-scroll').scrollTo({top:y,behavior});else window.scrollTo({top:y,behavior});}
 function scrollToEl(selector){const el=$(selector);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
 function navigate(page,params={}){const dest=href(page,params);if(location.hash===dest){parseRoute();return}location.hash=dest;}
-function parseRoute(){closeModal();clearInterval(playTimer);state.playing=false;state.seconds=0;let raw=location.hash.replace(/^#\/?/,'')||'following';let split=raw.indexOf('?');route=split<0?raw:raw.slice(0,split);q=new URLSearchParams(split<0?'':raw.slice(split+1));if(!['following','home','category','ranking','detail','author','community','acg','account','search','book','reader','products','discussion','download','notice'].includes(route))route='home';
+function parseRoute(){closeModal();clearInterval(playTimer);state.playing=false;state.seconds=0;let raw=location.hash.replace(/^#\/?/,'')||DEFAULT_PAGE;let split=raw.indexOf('?');route=split<0?raw:raw.slice(0,split);q=new URLSearchParams(split<0?'':raw.slice(split+1));if(!['following','home','category','ranking','detail','author','community','acg','account','search','book','reader','products','discussion','download','notice'].includes(route))route='home';
   if(route==='account'&&!SERVICES.some(([tab])=>tab===q.get('tab'))){
     q=new URLSearchParams({tab:'wallet'});
     history.replaceState(history.state,'',href('account'));
