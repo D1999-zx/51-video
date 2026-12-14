@@ -909,7 +909,7 @@ body:not(.h5) .wish-header+.ih-main{padding-top:84px}
 .ih-filters{gap:8px;padding-bottom:15px;border-bottom:1px solid var(--line)}
 .ih-filters a{background:var(--page);color:var(--copy);font-size:13px;padding:6px 12px;min-height:34px}
 .ih-filters a.selected{background:var(--soft);color:var(--accent);font-weight:600}
-.ih-line,.ih-job,.ih-entry,.ih-more+.ih-more,.ih-domain+.ih-domain{border-top:1px solid var(--line)}
+.ih-line,.ih-job,.ih-entry,.ih-more+.ih-more{border-top:1px solid var(--line)}
 .ih-line{padding:18px 0;gap:12px}
 .ih-line>div:first-child{min-width:0}
 .ih-line h3{margin-bottom:4px}
@@ -917,8 +917,7 @@ body:not(.h5) .wish-header+.ih-main{padding-top:84px}
 .ih-line span{color:var(--copy)}
 .ih-line .ih-buttons{flex:none;gap:8px;margin:0}
 .ih-line .ih-buttons>*{padding:7px 11px}
-.ih-lines .ih-note{padding-top:12px;border-top:1px solid var(--line)}
-.ih-note .ih-text{font-size:inherit}
+.ih-lines .ih-line:last-child{padding-bottom:0}
 .ih-inbox{margin-top:10px}
 .ih-inbox strong,.ih-contact strong{display:block}
 .ih-inbox .ih-buttons>*,.ih-entry .ih-buttons>*:not(.ih-mailrow),.ih-contact .ih-buttons>*{padding:7px 10px;font-size:13px}
@@ -934,10 +933,7 @@ body:not(.h5) .wish-header+.ih-main{padding-top:84px}
 .ih-entry i .glyph,.ih-shortcut i .glyph{width:20px;height:20px}
 .ih-entry p,.ih-shortcut small,.ih-job summary small,.ih-person small{display:block;margin-top:4px}
 .ih-mailrow{width:100%;flex-wrap:wrap;gap:6px}
-.ih-mailrow button,.ih-domain button{min-height:32px;font-size:12px;padding:6px 9px}
-.ih-domain{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:11px 0}
-.ih-domain small{grid-column:1/-1}
-.ih-domain .ih-text{justify-self:start}
+.ih-mailrow button{min-height:32px;font-size:12px;padding:6px 9px}
 .ih-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;gap:12px}
 .ih-topic{display:grid;grid-template-columns:auto 1fr auto;gap:7px;align-items:center;border-radius:12px;background:#f7faf9;padding:15px;border:1px solid #edf3f1}
 .ih-topic span{grid-column:1/-1;color:var(--copy);font-size:13px;line-height:1.65}
@@ -2197,7 +2193,7 @@ const wall=(()=>{
 'use strict';
 // Official information pages share site navigation and work without a network connection.
 const infoHub=(()=>{
-  const publisher='https://zhwazslpy.cc/', recovery='51shipinw@gmail.com', lineMail='51sp1@proton.me';
+  const recovery='51shipinw@gmail.com', lineMail='51sp1@proton.me';
   const lines=['line65c61fad.umnlirntc.cc','line14298d4a.umnlirntc.cc','line04db8a24.umnlirntc.cc','d1mpo7hcskrpu0.cloudfront.net'];
   const channels={'官方推特':'https://x.com/eubiaprado','官方 QQ 群':'https://www.zydjznect.cc/t/wk2e0n','TG 频道 1':'https://telegram.me/https_51sp1_com','TG 频道 2':'https://telegram.me/shipin51_11','官方 TG 群':'https://telegram.me/cg52_app'};
   const business='https://telegram.me/niuniu3323';
@@ -2239,31 +2235,30 @@ const infoHub=(()=>{
   }
   function latest(){
     const list=lines.map((host,i)=>`<div class="ih-line"><div><h3>线路${'一二三四'[i]}</h3><span>${host}</span></div>${buttons(clip('https://'+host)+out('https://'+host,'进入','ih-btn'))}</div>`).join('');
-    return hero('最新地址','选择一条线路进入 51视频。若无法打开，请换一条线路。','Compass',action('ih-save',glyph('Download')+'保存地址卡','ih-btn')+out(publisher,'查看发布页','ih-quiet'))+
-      split(box('访问线路',`${list}<p class="ih-note">线路可能变更，最新信息请以 ${out(publisher,'zhwazslpy.cc')} 为准。</p>`,clip(lines.map(h=>'https://'+h).join('\n'),'复制全部','ih-text'),'ih-lines'),
+    return hero('最新地址','选择一条线路进入 51视频。若无法打开，请换一条线路。','Compass',action('ih-save',glyph('Download')+'保存地址卡','ih-btn'))+
+      split(box('访问线路',list,clip(lines.map(h=>'https://'+h).join('\n'),'复制全部','ih-text'),'ih-lines'),
       box('邮件获取新地址',`<p>向下方邮箱发送任意内容，即可通过邮件获取新地址。</p>${inbox(lineMail)}`)+box('其他找回方式',social()+shortcut('回家的路','Bookmark','备用域名与更多联系方式')))+
       '<p class="ih-terms">仅向海外华人提供服务。未满 18 岁或所在地区法律不允许的用户请勿访问。</p>';
   }
   function saveCard(){
-    const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1380;
+    const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1230;
     const ctx=canvas.getContext('2d');
     function text(s,y,size,bold=false,color='#1d2630',x=90){ctx.fillStyle=color;ctx.font=`${bold?700:400} ${size}px "Microsoft YaHei","PingFang SC",sans-serif`;ctx.fillText(s,x,y,1080-2*x)}
-    ctx.fillStyle='#e4f5f0';ctx.fillRect(0,0,1080,1380);ctx.fillStyle='#fff';ctx.fillRect(46,230,988,1080);
-    text('51视频   /   回家的路',118,60,true,'#007966');text('请优先查看发布页，线路可能随时变更。',181,34);
-    const items=[['最新地址发布页',publisher],['邮件获取最新地址',lineMail],...lines.map((h,i)=>['线路'+'一二三四'[i],'https://'+h]),['备用找回邮箱',recovery]];
+    ctx.fillStyle='#e4f5f0';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#fff';ctx.fillRect(46,230,988,canvas.height-300);
+    text('51视频   /   回家的路',118,60,true,'#007966');text('如果所有线路都无法打开，请发邮件获取新地址。',181,34);
+    const items=[['邮件获取最新地址',lineMail],...lines.map((h,i)=>['线路'+'一二三四'[i],'https://'+h]),['备用找回邮箱',recovery]];
     items.forEach(([title,value],i)=>{text(title,308+i*150,32,true,'#007966');text(value,366+i*150,39)});
     const url=canvas.toDataURL('image/png');
-    modal('保存地址卡',`<div class="ih-preview"><img src="${url}" alt="51视频地址卡：发布页、邮箱和四条线路"><p>若浏览器未开始下载，可长按图片保存。</p><a href="${url}" download="51视频-地址卡.png" class="ih-btn">${glyph('Download')}下载图片</a></div>`,'ih-dialog');
+    modal('保存地址卡',`<div class="ih-preview"><img src="${url}" alt="51视频地址卡，含四条线路和两个找回邮箱"><p>若浏览器未开始下载，可长按图片保存。</p><a href="${url}" download="51视频-地址卡.png" class="ih-btn">${glyph('Download')}下载图片</a></div>`,'ih-dialog');
   }
   function homeway(){
-    const domains=[['常用地址','51ship3.com'],['备用地址','51ship1.com'],['永久地址','51sptv.com']];
-    const methods=entry('Bookmark','收藏地址发布页','在浏览器里收藏 zhwazslpy.cc，线路变更时可以从这里找回。',out(publisher,'打开发布页','ih-quiet')+clip(publisher,'复制地址'))+
-    entry('Send','发邮件找回','任选一个邮箱，发送任意内容即可获取最新地址。', [recovery,'51sp@pm.me'].map(addr=>`<div class="ih-mailrow">${mail(addr,addr,'获取最新地址')}${clip(addr)}</div>`).join(''))+
+    const permanent='https://51sptv.com';
+    const methods=entry('Send','发邮件找回','任选一个邮箱，发送任意内容即可获取最新地址。', [recovery,'51sp@pm.me'].map(addr=>`<div class="ih-mailrow">${mail(addr,addr,'获取最新地址')}${clip(addr)}</div>`).join(''))+
     entry('Users','加入 QQ 群','和其他用户保持联系。',out(channels['官方 QQ 群'],'官方 QQ 群','ih-quiet'))+
     entry('Radio','关注官方 X（推特）','留意账号发布的网站动态。',out(channels['官方推特'],'@eubiaprado','ih-quiet'))+
     entry('MessageCircle','加入 Telegram','选择一个频道接收更新，或加入群组交流。',Object.entries(channels).filter(([name])=>name.includes('TG')).map(([name,url])=>out(url,name,'ih-quiet')).join(''));
     return hero('回家的路','提前存好地址和邮箱，下次换设备也能找到我们。','Bookmark',go('最新地址','查看最新地址'+glyph('ChevronRight'),'ih-btn')+action('ih-save',glyph('Download')+'保存地址卡','ih-quiet'))+
-      split(box('5 种找回方式',methods),box('常用域名',domains.map(([title,host])=>`<div class="ih-domain"><small>${title}</small>${out('https://'+host,host)}${clip('https://'+host)}</div>`).join('')+'<p class="ih-note">永久地址可能需要 VPN 访问。</p>')+
+      split(box('4 种找回方式',methods),box('永久地址',`<div class="ih-mailrow">${out(permanent,'51sptv.com')}${clip(permanent)}</div><p class="ih-note">永久地址可能需要 VPN 访问。</p>`)+
       box('51视频 App',`<p>也可以在手机上通过 App 访问。</p>${buttons(link('download',glyph('Smartphone')+'下载 App','ih-btn')+out('https://51sp.co','永久下载地址'))}`)+box('商务合作',out(business,'Telegram · @niuniu3323')));
   }
   function about(){
