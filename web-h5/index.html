@@ -683,6 +683,193 @@ body .book-info .book-labels .chip,body.h5 .book-topic{min-width:0;width:fit-con
 .sign-out{display:flex;margin:22px auto 0;min-width:130px}
 
 </style>
+  <style>
+/* 求瓜心愿墙 — page surfaces, controls and type follow the existing site. */
+.wish-main,.wish-dialog,.wish-method,.wish-guide{--wish-accent:#007e6b;--wish-edge:#bce4da;--wish-copy:#596976;overflow-wrap:anywhere}
+.wish-main :is(a,button):hover,.wish-method a:hover{color:var(--wish-accent)}
+body:not(.h5) .wish-header+.wish-main{padding-top:92px}
+.wish-main .breadcrumb{display:flex;align-items:center;gap:9px;margin-bottom:22px}
+.wish-main .breadcrumb span{color:#a5afb7}
+.wish-main h1{font-size:28px;letter-spacing:.02em;line-height:1.38}
+.wish-intro{color:var(--wish-copy);margin:7px 0 22px}
+.wish-search{display:flex;align-items:center;background:var(--white);border:1px solid #dce3e6;border-radius:10px;padding-left:15px;gap:10px;min-height:48px;color:var(--muted)}
+.wish-search:focus-within,.wish-textbox:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px #009b8312}
+.wish-search .glyph{width:18px;height:18px;flex:none}
+.wish-search input{flex:1;min-width:0;outline:none;background:transparent;border:0;padding:0;color:var(--ink)}
+.wish-search input::placeholder,.wish-reply input::placeholder{color:#89949f}
+.wish-search button{color:var(--wish-accent);font-weight:600;padding:0 22px;height:42px;position:relative}
+.wish-search button:before{content:'';position:absolute;left:0;top:12px;bottom:12px;border-left:1px solid var(--line)}
+.wish-filter,.wish-filter nav,.wish-pager form,.wish-meta,.wish-actions,.wish-button,.wish-vote,.wish-follow,.wish-summary,.wish-comment,.wish-reply,.wish-bottom,.wish-anon,.wish-types{display:flex;align-items:center}
+.wish-filter{justify-content:space-between;border-bottom:1px solid #dce2e6;margin:12px 0 24px;color:var(--wish-copy)}
+.wish-filter a{display:block;white-space:nowrap}
+.wish-filter nav:first-child a{position:relative;padding:17px 18px;min-width:80px;text-align:center;font-size:15px}
+.wish-filter .current{color:var(--wish-accent);font-weight:600}
+.wish-filter nav:first-child .current:after{content:'';position:absolute;bottom:-1px;left:7px;right:7px;height:3px;border-radius:3px;background:var(--brand)}
+.wish-filter nav:last-child a{padding:10px 0 10px 16px}
+.wish-filter nav:last-child a+a:before{content:'';display:inline-block;height:12px;border-left:1px solid #c8d0d8;margin-right:16px;vertical-align:-1px}
+.wish-list,.wish-card,.wish-related,.wish-discuss{display:grid;grid-template-columns:minmax(0,1fr)}
+.wish-list{gap:22px}
+.wish-card{position:relative;background:var(--white);border:1px solid var(--line);box-shadow:0 3px 12px #142f3904;border-radius:12px;padding:28px 24px 24px;gap:17px}
+.wish-ribbon{position:absolute;inset:0 auto auto 0;width:65px;height:65px;overflow:hidden;border-radius:11px 0 0 0;pointer-events:none}
+.wish-ribbon:before{content:'';position:absolute;inset:0;clip-path:polygon(0 56%,56% 0,100% 0,0 100%);background:#dc8509}
+.stage-2 .wish-ribbon:before{background:var(--brand)}
+.stage-3 .wish-ribbon:before{background:var(--muted)}
+.wish-ribbon span{position:absolute;top:16px;left:-15px;width:80px;line-height:18px;text-align:center;font-size:11px;font-weight:600;color:#fff;letter-spacing:1px;transform:rotate(-45deg)}
+.wish-head{display:flex;align-items:center;justify-content:space-between;gap:16px;min-width:0}
+.wish-info{min-width:0;flex:1}
+.wish-info h2,.wish-title{display:flex;align-items:baseline;gap:10px;min-width:0;font-size:clamp(17px,1.38vw,21px);line-height:1.55;text-align:left;font-weight:600}
+.wish-tag,.wish-comment b{flex:none;display:inline-block;background:var(--brand);color:white;font-weight:500;border-radius:5px;font-size:13px;line-height:24px;padding:0 10px;vertical-align:1px;white-space:nowrap}
+.wish-tag{margin-left:3px;align-self:flex-start;margin-top:4px}
+.wish-meta{gap:9px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:10px}
+.wish-follow{padding:1px 0;color:var(--wish-accent);font-size:13px;gap:3px;margin-left:4px}
+.wish-follow[aria-pressed=true]{color:var(--wish-copy)}
+.wish-follow .glyph{width:14px;height:14px}
+.wish-actions{gap:10px;flex:none}
+.wish-button{height:40px;justify-content:center;background:var(--white);padding:0 16px;font-size:13px;border:1px solid #dce3e6;color:var(--wish-copy);border-radius:8px;white-space:nowrap;gap:6px}
+.wish-main .wish-reward,.wish-main .wish-button:hover,.wish-main .wish-like[aria-pressed=true]{color:var(--wish-accent);background:var(--soft);border-color:var(--wish-edge)}
+.wish-main .wish-reward:hover{border-color:var(--brand)}
+.wish-like{min-width:106px}
+.wish-heart,.wish-send,.wish-actions .glyph,.wish-vote .glyph{width:16px;height:16px;display:inline-block;background-size:contain;flex:none;fill:currentColor}
+.wish-heart{background-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJoZWFydC0zLWxpbmUiPgo8cGF0aCBpZD0iVmVjdG9yIiBkPSJNMTAuOTk5NyAyQzEzLjAyNDcgMiAxNC42NjYzIDMuNjY2NjcgMTQuNjY2MyA2QzE0LjY2NjMgMTAuNjY2NyA5LjY2NjM0IDEzLjMzMzMgNy45OTk2NyAxNC4zMzMzQzYuMzMzMDEgMTMuMzMzMyAxLjMzMzAxIDEwLjY2NjcgMS4zMzMwMSA2QzEuMzMzMDEgMy42NjY2NyAyLjk5OTY3IDIgNC45OTk2NyAyQzYuMjM5NjUgMiA3LjMzMzAxIDIuNjY2NjcgNy45OTk2NyAzLjMzMzMzQzguNjY2MzQgMi42NjY2NyA5Ljc1OTY3IDIgMTAuOTk5NyAyWk04LjYyMjI3IDEyLjQwMjVDOS4yMTAwMSAxMi4wMzIzIDkuNzM5NjcgMTEuNjYzNyAxMC4yMzYzIDExLjI2ODZDMTIuMjIyMSA5LjY4ODY3IDEzLjMzMyA3Ljk2MjMzIDEzLjMzMyA2QzEzLjMzMyA0LjQyNzE3IDEyLjMwODMgMy4zMzMzMyAxMC45OTk3IDMuMzMzMzNDMTAuMjgyNCAzLjMzMzMzIDkuNTA1ODcgMy43MTI3NCA4Ljk0MjQ3IDQuMjc2MTRMNy45OTk2NyA1LjIxODk1TDcuMDU2ODcgNC4yNzYxNEM2LjQ5MzQ2IDMuNzEyNzQgNS43MTY5NCAzLjMzMzMzIDQuOTk5NjcgMy4zMzMzM0MzLjcwNTcxIDMuMzMzMzMgMi42NjYzNCA0LjQzNzY3IDIuNjY2MzQgNkMyLjY2NjM0IDcuOTYyMzMgMy43NzcxOSA5LjY4ODY3IDUuNzYzMSAxMS4yNjg2QzYuMjU5NjcgMTEuNjYzNyA2Ljc4OTM0IDEyLjAzMjMgNy4zNzcwNyAxMi40MDI1QzcuNTc2MDcgMTIuNTI3OSA3Ljc3Mzc0IDEyLjY0ODYgNy45OTk2NyAxMi43ODM1QzguMjI1NjEgMTIuNjQ4NiA4LjQyMzI3IDEyLjUyNzkgOC42MjIyNyAxMi40MDI1WiIgZmlsbD0iI0E2QTdBRiIvPgo8L2c+Cjwvc3ZnPgo=");filter:brightness(.72)}
+.wish-send{background-image:url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSImIzIzMDsmIzEzODsmIzE0OTsmIzIzMTsmIzE2ODsmIzE5MTsgMSI+CjxwYXRoIGlkPSJWZWN0b3IiIGQ9Ik0xNS4xOTg0IDEuNDVWMS4yN0wxNS4xMDg0IDEuMThMMTUuMDE4NCAxLjA5QzE1LjAxODQgMS4wOSAxNC45Mjg0IDEuMDkgMTQuOTI4NCAxSDE0LjgzODRDMTQuNjU4NCAxIDE0LjQ3ODQgMSAxNC4zODg0IDEuMDlMMS4xNTg0IDcuNzVDMC44ODgzOTggNy44NCAwLjc5ODM5OCA4LjExIDAuNzk4Mzk4IDguMjlDMC43MDgzOTggOC41NiAwLjc5ODM5OCA4LjgzIDEuMDY4NCA4LjkyTDQuOTM4NCAxMC4zNkM1LjIwODQgMTAuNDUgNS40Nzg0IDEwLjM2IDUuNTY4NCAxMEM1LjY1ODQgOS43MyA1LjU2ODQgOS40NiA1LjI5ODQgOS4zN0wyLjMyODQgOC4yOUwxMi40OTg0IDMuMTZMNi4xOTg0IDEwLjE4QzYuMTk4NCAxMC4xOCA2LjE5ODQgMTAuMjcgNi4xMDg0IDEwLjI3QzYuMDE4NCAxMC4zNiA1LjkyODQgMTAuNTQgNS45Mjg0IDEwLjYzVjE0Ljg2QzYuMDE4NCAxNS4xMyA2LjE5ODQgMTUuNCA2LjQ2ODQgMTUuNEM2LjczODQgMTUuNCA3LjAwODQgMTUuMTMgNy4wMDg0IDE0Ljg2VjEwLjcyTDEzLjc1ODQgMy4xNkwxMS44Njg0IDExLjhMOC41Mzg0IDEwLjU0QzguMjY4NCAxMC40NSA3Ljk5ODQgMTAuNTQgNy45MDg0IDEwLjlDNy44MTg0IDExLjE3IDcuOTA4NCAxMS40NCA4LjE3ODQgMTEuNTNMMTIuMDQ4NCAxMi45N0MxMi4zMTg0IDEzLjA2IDEyLjU4ODQgMTIuOTcgMTIuNjc4NCAxMi42MUwxNS4xOTg0IDEuNDVDMTUuMTk4NCAxLjU0IDE1LjE5ODQgMS41NCAxNS4xOTg0IDEuNDVaIiBmaWxsPSIjMUFCQzlEIi8+CjwvZz4KPC9zdmc+Cg==");filter:brightness(.75)}
+.wish-summary,.wish-discuss{border-top:1px solid var(--line);padding-top:17px;gap:14px;color:var(--wish-copy)}
+.wish-view,.wish-back{color:var(--wish-accent);font-size:14px}
+.wish-back{margin:0 0 18px;display:inline-block}
+.wish-comments,.wish-note,.wish-related{padding:12px 15px;border-radius:9px;background:#f7f9fa}
+.wish-comments{display:grid;gap:6px}
+.wish-comment{font-size:14px;gap:12px;justify-content:space-between;line-height:1.75;color:#384751}
+.wish-comment b{margin-right:9px;padding:0 6px;font-size:11px;line-height:20px;border-radius:4px}
+.wish-vote{gap:6px;flex:none;font-size:13px;padding:3px 0 3px 6px;color:var(--muted)}
+.wish-vote[aria-pressed=true]{color:var(--wish-accent)}
+.wish-related{gap:10px;padding:14px}
+.wish-story{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:9px;align-items:center;padding:13px 16px;border:1px solid #caebe2;border-radius:8px;background:#ebf8f4;line-height:1.65}
+.wish-story:hover{border-color:var(--brand)}
+.wish-story .glyph,.wish-story b,.wish-pending small{color:var(--wish-accent)}
+.wish-story .glyph{width:18px;height:18px}
+.wish-story b{font-size:13px;font-weight:500}
+.wish-help,.wish-closed,.wish-note{color:var(--wish-copy);font-size:13px;line-height:1.75}
+.wish-closed{text-align:right}
+.wish-discuss h3{font-size:15px;font-weight:500}
+.wish-pending{background:#edf8f5;border-radius:9px;padding:15px;line-height:1.8}
+.wish-pending p{margin-top:4px;color:var(--ink)}
+.wish-reply{gap:10px;margin-top:5px}
+.wish-reply input,.wish-pager input{background:#f8fafb;border:1px solid var(--line);padding:10px 12px;min-width:0;height:44px;border-radius:8px;color:var(--ink)}
+.wish-reply input:first-child{width:16%}
+.wish-reply input+input{flex:1}
+.wish-reply .btn{height:44px;padding-inline:28px}
+.wish-main .btn:hover{color:white}
+.wish-pager{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:24px 0 0}
+.wish-pager form{gap:10px;white-space:nowrap;color:var(--wish-copy);font-size:14px}
+.wish-pager input{width:60px;text-align:center;background:white;appearance:textfield;height:40px}
+.wish-pager input::-webkit-inner-spin-button{appearance:none}
+.wish-pager a:first-child{justify-self:start}
+.wish-pager a:last-child{justify-self:end}
+.wish-no-data{text-align:center;color:var(--wish-copy);padding:14px 12px 30px;line-height:1.85}
+.wish-no-data i{display:block;width:102px;height:102px;margin:0 auto 10px;background:url("data:image/png;base64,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") center/contain no-repeat;opacity:.76}
+.wish-no-data a{display:inline-block;margin-top:6px;font-size:13px}
+.wish-guide{display:grid;gap:10px;border:1px solid var(--wish-edge);padding:22px;width:100%;text-align:left;border-radius:12px;background:linear-gradient(110deg,#e8f8f3,#f2fbf8)}
+.wish-guide>span{font-size:13px;color:var(--wish-accent)}
+.wish-guide strong{font-size:18px;line-height:1.6}
+.wish-guide p{line-height:1.7;color:var(--wish-copy);font-size:14px;margin:0 0 4px}
+.wish-guide .search-recovery{display:flex;gap:10px;max-width:none}
+.wish-guide .btn{min-height:40px}
+.wish-guide .btn.white:hover{color:var(--wish-accent)}
+body.h5 .wish-guide{padding:15px;gap:9px}
+body.h5 .wish-guide strong{font-size:16px}
+body.h5 .wish-guide p{font-size:13px}
+body.h5 .wish-guide .btn{flex:auto;min-height:36px;font-size:13px;padding:8px 5px}
+body.h5 .wish-no-data{padding:0 12px 22px;font-size:13px}
+body.h5 .wish-no-data i{width:88px;height:88px}
+.wish-fab{width:80px;height:80px;background:var(--brand);color:white;box-shadow:0 5px 15px #007e6b30;border-radius:50%;display:grid;place-items:center;align-content:center;gap:3px;font-size:15px;font-weight:600}
+.wish-fab .wish-send{width:29px;height:29px;filter:brightness(0) invert(1)}
+.wish-tools{align-items:center;bottom:32px}
+.wish-tools .wish-fab{margin-top:8px}
+.wish-dialog{width:680px}
+.wish-source{padding:13px 16px;line-height:1.7;border-radius:8px;border:1px solid var(--wish-edge);background:var(--soft);color:var(--wish-copy)}
+.wish-source strong,.wish-pay strong{color:var(--wish-accent);font-weight:500}
+.wish-dialog p{margin:14px 0 17px;color:var(--wish-copy)}
+.wish-dialog fieldset{border:0;padding:0;margin:0 0 18px;min-width:0}
+.wish-dialog legend,.wish-dialog label{font-size:14px;padding:0}
+.wish-types{gap:8px;flex-wrap:wrap;margin-top:10px}
+.wish-types label{position:relative;cursor:pointer}
+.wish-types input{position:absolute;opacity:0;width:1px;height:1px}
+.wish-types span{display:block;border:1px solid var(--line);border-radius:22px;background:var(--page);padding:8px 15px;font-size:14px;color:var(--wish-copy)}
+.wish-types input:checked+span{background:var(--soft);color:var(--wish-accent);border-color:var(--brand)}
+.wish-types input:focus-visible+span{outline:2px solid var(--brand);outline-offset:2px}
+.wish-publish small{display:block;margin-top:4px;color:var(--muted);line-height:1.7}
+.wish-publish .short{color:#b4601a}
+.wish-textbox{margin:10px 0 16px;border:1px solid var(--line);border-radius:9px;background:var(--page);padding:12px}
+.wish-textbox textarea{font-size:15px;resize:none;margin:0;min-height:96px;padding:0;border:0;outline:0;line-height:1.65;background:none}
+.wish-textbox output{display:block;text-align:right;font-size:13px;color:var(--muted)}
+.wish-anon{gap:8px;cursor:pointer;width:fit-content;margin-bottom:16px;color:var(--wish-copy)}
+.wish-anon input{accent-color:var(--brand);width:16px;height:16px;margin:0}
+.wish-name input:not([type=checkbox]){margin:9px 0 11px}
+.wish-bottom{gap:10px;justify-content:flex-end;margin-top:18px}
+.wish-bottom .btn{min-width:86px;height:42px}
+.wish-bottom .white{color:var(--ink)}
+.wish-pay ol{color:var(--wish-copy);padding-left:22px;line-height:1.85;margin:14px 0 22px}
+.wish-pay li+li{margin-top:8px}
+.wish-pay a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:1150px){
+  .wish-head{flex-wrap:wrap;gap:10px}
+  .wish-info{flex-basis:100%}
+  .wish-actions{margin-left:auto}
+}
+body.h5 .main.wish-main{padding:16px 14px 32px}
+body.h5 .wish-main>.breadcrumb{display:flex;gap:6px;margin-bottom:18px}
+body.h5 .wish-main h1{font-size:20px}
+body.h5 .wish-intro{font-size:13px;margin:9px 0 16px;line-height:1.7}
+body.h5 .wish-search{padding-left:10px;gap:7px;min-height:40px;font-size:13px}
+body.h5 .wish-search .glyph{width:15px;height:15px}
+body.h5 .wish-search button{height:38px;padding:0 13px}
+body.h5 .wish-filter{margin:8px 0 14px;font-size:12px;gap:5px}
+body.h5 .wish-filter nav:first-child{flex:auto;max-width:68%}
+body.h5 .wish-filter nav:first-child a{min-width:0;flex:1;font-size:13px;padding:14px 0}
+body.h5 .wish-filter nav:last-child a{padding-left:9px}
+body.h5 .wish-filter nav:last-child a+a:before{margin-right:9px}
+body.h5 .wish-list{gap:14px}
+body.h5 .wish-card{padding:51px 12px 15px;gap:12px;border-radius:10px}
+body.h5 .wish-ribbon{transform:scale(.86);transform-origin:0 0}
+body.h5 .wish-head{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+body.h5 .wish-info h2,body.h5 .wish-title{font-size:16px;gap:7px;line-height:1.5}
+body.h5 .wish-tag{font-size:11px;line-height:19px;margin:2px 0 0;padding:0 6px;border-radius:4px}
+body.h5 .wish-meta{margin-top:8px;gap:6px;font-size:12px}
+body.h5 .wish-follow{font-size:12px;padding:3px 0}
+body.h5 .wish-actions{justify-self:end;gap:7px}
+body.h5 .wish-button{height:34px;min-width:auto;font-size:12px;padding:0 11px;border-radius:6px;gap:4px}
+body.h5 .wish-summary,body.h5 .wish-discuss{font-size:12px;padding-top:12px;gap:10px}
+body.h5 .wish-view,body.h5 .wish-closed,body.h5 .wish-note,body.h5 .wish-help{font-size:12px}
+body.h5 .wish-comment{font-size:13px;line-height:1.65;gap:6px}
+body.h5 .wish-comment b{margin-right:5px;padding:0 4px;font-size:10px;line-height:17px}
+body.h5 .wish-vote{font-size:12px;gap:4px;padding:4px 0 4px 4px}
+body.h5 :is(.wish-comments,.wish-note,.wish-related,.wish-pending){padding:9px;gap:7px}
+body.h5 .wish-story{font-size:13px;grid-template-columns:16px minmax(0,1fr);padding:10px 9px;align-items:start;gap:5px 6px}
+body.h5 .wish-story .glyph{width:16px;margin-top:2px}
+body.h5 .wish-story b{grid-column:2;font-size:12px;justify-self:end}
+body.h5 .wish-reply{gap:6px;font-size:13px;scroll-margin-bottom:74px}
+body.h5 .wish-reply input{height:38px;padding:7px}
+body.h5 .wish-reply input:first-child{width:24%}
+body.h5 .wish-reply .btn{height:38px;min-height:38px;padding:0 12px}
+body.h5 .wish-pager{gap:6px;margin-top:15px}
+body.h5 .wish-pager form{gap:6px;font-size:12px}
+body.h5 .wish-pager input{height:34px;width:40px;padding:4px}
+body.h5 .wish-pager .wish-button{padding:0 9px}
+body.h5 #phone-tools:has(.wish-fab){right:12px;bottom:calc(14px + env(safe-area-inset-bottom))}
+body.h5 .wish-fab{width:48px;height:48px;gap:1px;font-size:11px;line-height:1.2}
+body.h5 .wish-fab .wish-send{width:19px;height:19px}
+body.h5 #app-scroll:has(.wish-reply :focus)~#phone-tools .wish-fab{visibility:hidden}
+body.h5 #overlay:has(.wish-dialog,.wish-method){padding:12px}
+body.h5 :is(.wish-dialog,.wish-method){padding:20px 16px;width:366px;max-height:calc(100dvh - 38px);border-radius:14px}
+body.h5 :is(.wish-dialog,.wish-method) h2{font-size:19px;margin-bottom:12px}
+body.h5 .wish-dialog p,body.h5 .wish-dialog label,body.h5 .wish-dialog legend{font-size:13px}
+body.h5 .wish-dialog p{margin:10px 0 12px}
+body.h5 .wish-types{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+body.h5 .wish-types span{font-size:12px;padding:7px 0;text-align:center;white-space:nowrap}
+body.h5 .wish-textbox textarea{font-size:14px;min-height:80px}
+body.h5 .wish-bottom .btn{flex:1}
+body.h5 .wish-source{padding:9px 10px;font-size:13px}
+
+</style>
 </head>
 <body>
   <div class="demo-chrome">
@@ -695,7 +882,7 @@ body .book-info .book-labels .chip,body.h5 .book-topic{min-width:0;width:fit-con
       <option value="search">搜索</option><option value="search?q=城柿夜航">搜索无结果</option>
       <option value="search?trends=1">实时热点</option><option value="ranking">榜单</option><option value="detail?id=1">帖子详情</option><option value="author">发帖人主页</option>
       <option value="community">社区</option><option value="discussion?id=c2">社区详情</option><option value="acg">ACG</option>
-      <option value="category?name=官方信息&sub=官方公告">官方公告</option><option value="products">精品导航</option>
+      <option value="category?name=官方信息&sub=官方公告">官方公告</option><option value="category?name=官方信息&sub=求瓜心愿墙">求瓜心愿墙</option><option value="products">精品导航</option>
       <option value="download">下载 App</option><option value="account?tab=wallet">个人中心</option><option value="account?tab=history">浏览历史</option>
     </select></label>
     <span class="demo-brand"><i></i> 51视频 <span> / 交互演示</span></span>
@@ -1078,8 +1265,7 @@ function searchEmpty(word){
     <p>没有找到与“${esc(word)}”相关的内容。<br>${phone?'检查拼写，或换个简短的关键词试试。':'检查一下拼写，或换个更简短的关键词试试。'}</p>
     <hr><strong>是不是想搜</strong>${searchChips(['城市夜行','城市夜景','夜行计划'],'corrections')}
     <small>${phone?'也可以搜索作品名、作者名或内容分类':'还可以试试作品名称、作者名称或相关内容分类'}</small>
-    <div class="search-recovery">${link('category','去求瓜','btn',{name:'官方信息',sub:'求瓜心愿墙'})}${action('retry-search',phone?'重新搜索':'返回搜索','btn white')}</div>
-    <small>${phone?'还没找到想看的？去求瓜，<br>告诉我们你的内容心愿。':'没有找到想看的？去求瓜，告诉我们你想看的内容。'}</small></section>
+    ${wall.guide(word)}</section>
     ${postAd(2,'feed-ad single-ad')}<div class="search-alternatives"><h3>也可以从热门内容开始</h3>${searchChips(['原创混剪','AI短剧','电影推荐'])}</div>`;
 }
 function search(){
@@ -1607,6 +1793,247 @@ function updateFollowing(on){
   <script>
 'use strict';
 
+// Wall links retain the existing official-information category URL.
+const wall=(()=>{
+  const active=()=>route==='category'&&q.get('name')==='官方信息'&&q.get('sub')==='求瓜心愿墙';
+  const params=extra=>({name:'官方信息',sub:'求瓜心愿墙',...extra});
+  const types=['社会热门','明星曝光','网黄新作','成人短剧'];
+  const stages=['全部','征集中','已圆梦','已结束'];
+  const size=4;
+  const db=read('wall-v1',{mine:[],likes:['w3'],follows:[],pending:[]});
+  const examples=[
+    ['想看跨年晚会从第一次彩排到直播的完整时间线','瓜友阿茶',128,1,2,[['瓜友A','希望按时间顺序整理',26],['小夏','幕后准备也想看',19],['追光的人','想听导播讲讲临时换场的故事。',9]]],
+    ['想看一座城市从落日到天亮的街头故事','匿名',86,2,20,[['路人甲','原来夜里还有这么多忙碌的人。',14],['瓜妹','圆梦了，来看一眼！',5]],[1,11,19]],
+    ['想看 2026 年晚会即兴救场名场面合集','晚会观众K',64,1,25,[['小满','最好带上前后片段，想看完整的现场。',12]]],
+    ['想看本届电影节的红毯和颁奖礼回顾','匿名',54,3,28,[],[],'本期选题征集已结束，感谢参与讨论。'],
+    ['求一份本周末露天音乐节的观演攻略','风铃',43,3,34,[['阿南','下次开票前再约！',6]]],
+    ['想看小剧场乐队从排练到演出的全过程','雨巷',41,2,30,[['回声','不插电那段循环了好几次。',8]],[15,5]],
+    ['想知道电影里的雨夜街景是怎么拍出来的','蓝莓',38,1,1,[]],
+    ['能不能整理一下老街拆迁前后的影像对比','北城',35,1,36,[['小敏','想看过去的公交线路。',9]]],
+    ['想知道怎么用一张地图找回消失的街名','一颗青柠',34,2,63,[],[16]],
+    ['想看舞台散场之后工作人员的一天','小风',31,2,72,[],[10,0]],
+    ['求整理本季新剧完结后的主创公开访谈','星光',26,3,79,[],[],'本季访谈征集已截止。'],
+    ['想看 AI 短剧的角色如何从草图走到成片','橘子汽水',24,1,13,[]],
+    ['想看海边小镇的声音和日常生活记录','灯塔',23,2,81,[],[4,14]],
+    ['想了解本地早市里经营了三十年的小店','匿名',21,1,65,[]],
+    ['求上个月院线新片的导演见面会回顾','芝麻',16,3,89,[]],
+    ['想找一些适合长假看的短篇故事','七月',15,2,106,[],[12,17,2]],
+    ['求一份今年开播的短剧片单和更新时间表','不熬夜',12,1,94,[]],
+    ['想看老城区里一年四季不同的街道变化','一叶',10,2,117,[],[6,7]],
+    ['求上期城市摄影征集的幕后花絮','米米',8,3,135,[]],
+    ['想看看不同城市的夜班公交司机怎么过年','晚安',6,1,53,[]]
+  ].map(([title,name,base,stage,hours,comments,articles=[],note],i)=>({id:'w'+(i+1),title,name,base,stage,comments,articles,note,created:-hours}));
+  const all=()=>[...db.mine,...examples];
+  const liked=id=>db.likes.includes(id);
+  const count=w=>w.base+Number(liked(w.id));
+  const age=w=>{
+    const h=w.created<0?-w.created:Math.floor((Date.now()-w.created)/3600000);
+    return h<1?'刚刚':h<24?h+'小时前':h<48?'昨天':Math.floor(h/24)+'天前';
+  };
+  function commit(change,message='保存失败，请重试'){
+    const next={...db,...change};
+    try{localStorage.setItem('51-demo-wall-v1',JSON.stringify(next))}
+    catch{toast(message);return false}
+    Object.assign(db,next);return true;
+  }
+  function listing(extra={}){
+    const out={};
+    for(const key of ['word','stage','sort','page'])if(q.get(key))out[key]=q.get(key);
+    Object.assign(out,extra);
+    for(const key of Object.keys(out))if(!out[key]||key==='page'&&out[key]===1)delete out[key];
+    return params(out);
+  }
+  const itemLink=(w,label,cls)=>link('category',label,cls,listing({wish:w.id}));
+  const fab=()=>action('wish-new','<i class="wish-send"></i>求瓜','wish-fab','aria-label="发布吃瓜心愿"');
+  function likeBtn(id,base,small=false){
+    const on=liked(id),label=on?'已点赞':'点赞';
+    const heart=on?glyph('Heart'):'<i class="wish-heart"></i>';
+    const n=base+Number(on);
+    return action('wish-like',small?heart+n:`${n} ${heart} ${label}`,small?'wish-vote':'wish-button wish-like',`data-key="${id}" aria-pressed="${on}" aria-label="${small?'评论':''}${label} ${n}"`);
+  }
+  function followBtn(w){
+    const on=db.follows.includes(w.id);
+    return action('wish-follow',on?glyph('Check')+'已关注':'+ 关注','wish-follow',`aria-label="${on?'取消关注':'关注'}这条心愿" aria-pressed="${on}"`);
+  }
+  function related(w){
+    const posts=[...new Set(w.articles)].map(id=>POSTS.find(p=>p.id===id)).filter(Boolean).slice(0,3);
+    return posts.length?`<section class="wish-related" aria-label="圆梦内容">${posts.map(p=>link('detail',`${glyph('Newspaper')}<span>${esc(p.detailTitle||p.title)}</span><b>查看内容 →</b>`,'wish-story',{id:p.id})).join('')}</section>`:'';
+  }
+  function commentList(w,detail){
+    const rows=w.comments.map(([name,text,base],i)=>({name,text,base,key:w.id+'-'+i}));
+    if(!rows.length)return '';
+    const ordered=detail?rows:rows.sort((a,b)=>b.base+Number(liked(b.key))-a.base-Number(liked(a.key))).slice(0,2);
+    return `<div class="wish-comments">${ordered.map(({name,text,base,key},i)=>`<div class="wish-comment"><span>${i<2&&(!detail||!i)?`<b>${i?'热门':'神评'}</b>`:''}${esc(name)}：${esc(text)}</span>${likeBtn(key,base,true)}</div>`).join('')}</div>`;
+  }
+  function discuss(w){
+    const pending=db.pending.filter(c=>c.id===w.id);
+    return `<section class="wish-discuss"><h3>全部评论（${w.comments.length}）</h3>${commentList(w,true)}
+      ${w.stage===3?'':`<p class="wish-help">${w.comments.length?'':'还没有评论，来说两句吧。'}评论审核通过后公开，待审评论不计入公开评论数。</p>
+      ${pending.map(c=>`<div class="wish-pending"><small>审核中 · 仅自己可见</small><p>${esc(c.name)}：${esc(c.text)}</p></div>`).join('')}
+      <form class="wish-reply" data-wall="reply"><input name="nickname" placeholder="昵称" aria-label="评论昵称" maxlength="20"><input name="content" placeholder="说两句…" aria-label="评论内容" maxlength="500" required><button class="btn">发送</button></form>`}
+    </section>`;
+  }
+  function card(w,detail=false){
+    const closed=w.stage===3;
+    const extra=w.stage===2?related(w):closed&&w.note?`<p class="wish-note">结束备注：${esc(w.note)}</p>`:'';
+    const title=`<span class="wish-tag">求瓜</span><span>${esc(w.title)}</span>`;
+    return `<article class="wish-card stage-${w.stage}" data-wish="${w.id}">
+      <span class="wish-ribbon"><span>${stages[w.stage]}</span></span>
+      <div class="wish-head"><div class="wish-info"><h2>${detail?title:itemLink(w,title,'wish-title')}</h2>
+        <div class="wish-meta"><span>${esc(w.name)}</span><time>· ${age(w)}</time>${w.type?`<span>· ${esc(w.type)}</span>`:''}${followBtn(w)}</div></div>
+        <div class="wish-actions">${w.stage===1?action('wish-reward','<i class="wish-send"></i>有偿投稿','wish-button wish-reward'):''}${likeBtn(w.id,w.base)}</div>
+      </div>
+      ${detail?extra+discuss(w):`<div class="wish-summary">评论 ${w.comments.length} ${itemLink(w,!w.comments.length&&!closed?'抢首评 →':'查看全部评论 →','wish-view')}</div>${commentList(w,false)}${extra}`}
+      ${closed?'<p class="wish-closed">征集已结束，不再接收新评论</p>':''}
+    </article>`;
+  }
+  function guide(word=''){
+    const cta=word?link('category','去求瓜心愿墙 →','btn',params({source:word})):action('wish-new','去求瓜心愿墙 →','btn');
+    return `<div class="wish-guide"><span>求瓜心愿墙</span><strong>没有找到想看的内容？${state.mode==='h5'?'<br>':''}去墙上喊一声</strong><p>发布想看的方向，和其他瓜友一起点赞评论攒热度。</p>
+      <div class="search-recovery">${cta}${word?action('retry-search',state.mode==='h5'?'重新搜索':'返回搜索','btn white'):''}</div></div>`;
+  }
+  function list(){
+    const word=(q.get('word')||'').trim(),stage=stages[Number(q.get('stage'))]?Number(q.get('stage')):0;
+    const recent=q.get('sort')==='new';
+    const items=all().filter(w=>(!stage||w.stage===stage)&&[w.title,w.type,w.name].some(t=>t?.toLowerCase().includes(word.toLowerCase())));
+    items.sort((a,b)=>(recent?0:count(b)-count(a))||b.created-a.created);
+    const pages=Math.ceil(items.length/size),current=Math.max(1,Math.min(pages,Math.trunc(Number(q.get('page')))||1));
+    const empty=`<section class="wish-empty"><div class="wish-no-data"><i aria-hidden="true"></i>
+      <p>${word?`您搜索的“${esc(word)}”暂无内容，<br>请输入其他关键词尝试～`:'暂无这类心愿'}</p>${link('category','查看全部心愿','brand',params())}</div>${guide()}</section>`;
+    return `<div class="breadcrumb">${link('home','首页')} <span>›</span> ${link('category','官方信息','',noticeParams)} <span>›</span> 求瓜心愿墙</div>
+      <h1>求瓜心愿墙</h1><p class="wish-intro">想看的内容还没有？发布心愿，让好选题被看见。</p>
+      <form class="wish-search" data-wall="search">${glyph('Search')}<input name="word" maxlength="120" type="search" placeholder="搜搜有没有人提过你想看的瓜" aria-label="搜索心愿" value="${esc(word)}"><button>搜索</button></form>
+      <div class="wish-filter"><nav aria-label="心愿状态">${stages.map((s,i)=>link('category',s,stage===i?'current':'',listing({stage:i,page:1}))).join('')}</nav>
+        <nav aria-label="心愿排序">${link('category','最热',recent?'':'current',listing({sort:null,page:1}))}${link('category','最新',recent?'current':'',listing({sort:'new',page:1}))}</nav>
+      </div>
+      ${items.length?`<div class="wish-list">${items.slice((current-1)*size,current*size).map(w=>card(w)).join('')}</div>`:empty}
+      ${pages>1?`<div class="wish-pager">${current>1?link('category','上一页','wish-button',listing({page:current-1})):'<span></span>'}
+      <form data-wall="jump">${current} / ${pages}<input type="number" inputmode="numeric" name="page" aria-label="跳转页码" min="1" max="${pages}" required><button class="wish-button">跳转</button></form>
+      ${current<pages?link('category','下一页','wish-button',listing({page:current+1})):'<span></span>'}</div>`:''}`;
+  }
+  const selected=()=>all().find(w=>w.id===q.get('wish'));
+  function page(){
+    const w=selected();
+    const back=link('category','← 求瓜心愿墙','wish-back',listing());
+    return `<main class="main official-main wish-main">${q.has('wish')?back+(w?card(w,true):'<div class="wish-empty">未找到这条心愿，请返回心愿墙。</div>'):list()}</main>`;
+  }
+  // Don't reopen a search-triggered dialog on refresh or presentation mode changes.
+  function onEntry(){
+    const source=q.get('source');
+    if(source){
+      q.delete('source');history.replaceState(history.state,'',href(route,q));
+      publish(source);
+    }
+  }
+  function placeFab(){
+    const fab=$('#phone-tools .wish-fab');
+    if(!fab)return;
+    const home=fab.parentElement.getBoundingClientRect();
+    let top=home.top;
+    const targets=document.querySelectorAll('.wish-reply,.wish-pager a,.wish-vote,.wish-like,.wish-story b,.wish-info h2,.wish-search button,.wish-filter nav:last-child,.wish-guide .btn,.wish-pending p');
+    for(const target of [...targets].reverse()){
+      const box=target.getBoundingClientRect();
+      if(box.right>home.left-4&&box.top<top+home.height+5&&box.bottom>top-5)top=box.top-home.height-7;
+    }
+    top=Math.max(top,$('#app-scroll').getBoundingClientRect().top+65);
+    fab.style.transform='translateY('+Math.round(top-home.top)+'px)';
+  }
+  const limit=120;
+  const chars=s=>Array.from(s);
+  function publish(source=''){
+    const seed=chars(source||q.get('word')||'').slice(0,limit).join('');
+    modal('发布吃瓜心愿',`<form class="wish-publish" data-wall="publish">
+      ${source?`<div class="wish-source">来自搜索：<strong>${esc(source)}</strong></div>`:''}
+      <p>说清楚想看的内容方向，让大家一起点赞讨论。</p>
+      <fieldset><legend>求瓜类型</legend><div class="wish-types">${types.map((t,i)=>`<label><input type="radio" name="type" value="${t}" ${i===0?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>
+      <label for="wish-text">想看什么瓜</label><small id="wish-hint">内容至少 10 个字，最多 120 个字</small>
+      <div class="wish-textbox"><textarea id="wish-text" name="title" rows="4" placeholder="请输入至少 10 个字的具体内容" aria-describedby="wish-hint" required>${esc(seed)}</textarea><output for="wish-text"></output></div>
+      <label class="wish-anon"><input type="checkbox" name="anonymous">匿名提交</label>
+      <label class="wish-name">昵称<input name="nickname" placeholder="怎么称呼你" maxlength="20" value="${state.login?'星河漫游者':''}"></label>
+      <small>只征集选题方向，请勿提交未经证实的爆料、造谣或人身攻击。</small>
+      <div class="wish-bottom">${action('close','取消','btn white')}<button type="submit" disabled class="btn">发布</button></div></form>`,'wish-dialog');
+    validate($('.wish-publish'));
+    requestAnimationFrame(()=>$('#wish-text')?.focus({preventScroll:true}));
+  }
+  function validate(form){
+    const field=form.elements.title;
+    const value=chars(field.value);
+    if(value.length>limit)field.value=value.slice(0,limit).join('');
+    const n=chars(field.value.trim()).length,ok=n>=10&&n<=limit;
+    form.querySelector('output').textContent=n+' / '+limit;
+    form.querySelector('[type=submit]').disabled=!ok;
+    const hint=form.querySelector('#wish-hint');
+    hint.classList.toggle('short',!!n&&!ok);
+    hint.textContent=n&&!ok?`还差 ${10-n} 个字即可发布`:'内容至少 10 个字，最多 120 个字';
+    return ok;
+  }
+  function reward(){
+    modal('吃瓜投稿方法',`<div class="wish-pay"><strong>投稿过审后，有现金奖励</strong>
+      <ol><li>写明选题标题和内容说明，附上可核验的来源。</li><li>准备有权使用的图片、视频和文案，避免泄露他人隐私。</li><li>通过${link('category','求瓜投稿','brand',{name:'官方信息',sub:'求瓜投稿'})}联系运营，投稿奖励以实际审核结果为准。</li></ol>
+      ${action('close','知道了','btn full')}</div>`,'wish-method');
+  }
+  document.addEventListener('input',e=>{
+    if(e.target.id==='wish-text'&&!e.isComposing)validate(e.target.form);
+  });
+  document.addEventListener('change',e=>{
+    if(e.target.matches('.wish-anon input')){
+      e.target.form.querySelector('.wish-name').hidden=e.target.checked;
+      e.target.form.elements.nickname.disabled=e.target.checked;
+    }
+  });
+  document.addEventListener('submit',e=>{
+    const form=e.target,kind=form.dataset.wall;
+    if(!kind)return;
+    e.preventDefault();
+    const data=new FormData(form);
+    const field=key=>String(data.get(key)||'').trim();
+    const name=field('nickname')||(state.login?'星河漫游者':'匿名瓜友');
+    if(kind==='search')navigate('category',listing({word:field('word'),page:1}));
+    if(kind==='jump')navigate('category',listing({page:Number(field('page'))}));
+    if(kind==='publish'&&validate(form)){
+      const created=Date.now();
+      const w={id:'u'+created,title:form.elements.title.value.trim(),name:data.has('anonymous')?'匿名':name,type:field('type'),created,stage:1,base:0,comments:[]};
+      if(!commit({mine:[w,...db.mine]}))return;
+      closeModal();navigate('category',params({sort:'new'}));toast('心愿已发布');
+    }
+    if(kind==='reply'){
+      const w=selected(),text=field('content');
+      if(!w||w.stage===3)return;
+      if(!text){toast('请输入评论内容');return}
+      if(!commit({pending:[...db.pending,{id:w.id,name,text}]}))return;
+      $('.wish-discuss').outerHTML=discuss(w);
+      if(state.mode==='h5')placeFab();
+      $('.wish-reply').scrollIntoView({block:'nearest',behavior:'smooth'});toast('评论已提交，审核通过后公开');
+    }
+  });
+  document.addEventListener('click',e=>{
+    const button=e.target.closest('[data-action^="wish-"]');
+    if(!button)return;
+    const {action:key,key:id}=button.dataset;
+    if(key==='wish-new')return publish();
+    if(key==='wish-reward')return reward();
+    const w=all().find(item=>item.id===button.closest('[data-wish]')?.dataset.wish);
+    if(!w)return;
+    const toggle=(arr,value)=>arr.includes(value)?arr.filter(k=>k!==value):[...arr,value];
+    if(key==='wish-follow'){
+      const on=db.follows.includes(w.id);
+      if(!commit({follows:toggle(db.follows,w.id)},on?'取消关注失败，请重试':'关注失败，请重试'))return;
+      button.outerHTML=followBtn(w);toast(on?'已取消关注':'已关注这条心愿');
+    }
+    if(key==='wish-like'){
+      if(!commit({likes:toggle(db.likes,id)}))return;
+      const small=id!==w.id;
+      const base=small?w.comments[Number(id.split('-')[1])][2]:w.base;
+      button.outerHTML=likeBtn(id,base,small);
+    }
+  });
+  return {active,params,page,fab,onEntry,placeFab,guide};
+})();
+
+</script>
+  <script>
+'use strict';
+
 function glyph(key){
   const nodes=localIcons[key].map(([tag,attrs])=>`<${tag} ${Object.entries(attrs).map(([k,v])=>`${k}="${v}"`).join(' ')}/>`).join('');
   return `<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${nodes}</svg>`;
@@ -1650,12 +2077,12 @@ const noticeParams={name:'官方信息',sub:'官方公告'};
 const isOfficial=()=>route==='notice'||route==='category'&&q.get('name')==='官方信息';
 function official(){
   const sub=q.get('sub')||'官方公告';
-  const items={'回家的路':9,'最新地址':9,'关于我们':2,'官方活动':2,'加入我们':6,'求瓜投稿':6,'求瓜心愿墙':5};
+  if(wall.active())return wall.page();
+  const items={'回家的路':9,'最新地址':9,'关于我们':2,'官方活动':2,'加入我们':6,'求瓜投稿':6};
   const info={
     '关于我们':['51视频汇集原创影像、热点资讯、ACG 作品与社区动态。','编辑每天挑选十条作品，创作者也可以在社区分享自己的故事。'],
     '官方活动':['本期活动：我与城市的一个瞬间','带上「街巷日常」话题，分享你身边的新鲜事。文字、图片和视频都可以参与。'],
-    '加入我们':['欢迎喜欢影像和文字的创作者加入社区。','在 App 里登录后进入社区，用第一条动态介绍自己和喜欢的题材。'],
-    '求瓜心愿墙':['想看更多哪个话题？','在社区「资源互动」频道发起讨论，和大家一起收集下一期的选题。']
+    '加入我们':['欢迎喜欢影像和文字的创作者加入社区。','在 App 里登录后进入社区，用第一条动态介绍自己和喜欢的题材。']
   };
   const id=route==='notice'?Number(q.get('id')):items[sub];
   const article=route!=='notice'&&Object.hasOwn(info,sub)?[sub,...info[sub]]:notices[id];
@@ -1698,6 +2125,7 @@ function header(){
   if(state.mode==='h5')return `<header class="mobile-header"><div class="mobile-default">${back?action('back','‹ 返回','back-btn'):action('drawer',icon('menu'),'menu-btn','aria-label="打开侧边导航"')}${back?`<h2>${route==='account'?'个人中心':esc(pageLabel())}</h2>`:action('search',icon('search')+'<span>搜索你感兴趣的内容</span>','mobile-search','aria-label="搜索内容"')}${back?link('home','首页','home-btn'):me}</div>
     <div class="mobile-compact">${back?action('back','‹','back-btn','aria-label="返回"'):''}${logo}${menu}${action('search',glyph('Search')+'搜索','mobile-search','aria-label="搜索内容"')}${me}</div></header>`;
   const links=NAV.map(d=>`<div class="nav-item">${link(d.page,esc(d.name)+(d.items?icon('down'):''),'nav-link'+(isNavActive(d)?' active':''),navParams(d))}${d.items?`<div class="nav-menu">${d.items.map(sub=>link(d.page,esc(sub),'',navParams(d,sub))).join('')}</div>`:''}</div>`).join('');
+  if(wall.active())return `<header class="compact-header wish-header"><div class="compact-inner">${logo}<nav aria-label="快捷分类">${links}</nav>${searchBox}${me}</div></header>`;
   return `<header class="site-hero">${bannerArt(false)}<div class="hero-top">${searchBox}<div class="account-entry">${me}</div></div></header>
     <nav class="site-nav" aria-label="主导航"><div class="nav-inner">${links}</div></nav>
     <header class="compact-header" hidden><div class="compact-inner">${logo}<nav aria-label="快捷分类">${links}</nav>${me}</div></header>`;
@@ -1712,12 +2140,14 @@ function tools(phone=false){
   const cls=phone?'phone-tool':'tool-button';
   const downloadBtn=route==='download'?'':action('download',glyph('Download')+'<span>下载</span>',cls+' download-tool','aria-label="下载 App" title="下载 App"');
   const top=action('top',glyph('ArrowUp'),cls,'aria-label="回到顶部" title="回到顶部"');
+  if(phone&&wall.active())return wall.fab();
   if(phone)return (route==='detail'?action('feedback',icon('comment'),'phone-tool','aria-label="反馈"'):'')+(downloadBtn&&!isOfficial()?phoneSpot():'')+downloadBtn+top;
-  return `<aside class="fixed-tools">${isOfficial()?'':action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}${historyTool()}${action('feedback',glyph('MessageCircle')+'<span>反馈</span>','tool-button feedback-tool','aria-label="问题反馈"')}${downloadBtn}${top}</aside>`;
+  return `<aside class="fixed-tools${wall.active()?' wish-tools':''}">${isOfficial()?'':action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}${historyTool()}${action('feedback',glyph('MessageCircle')+'<span>反馈</span>','tool-button feedback-tool','aria-label="问题反馈"')}${downloadBtn}${top}${wall.active()?wall.fab():''}</aside>`;
 }
 function syncNavigation(){
   const phone=state.mode==='h5';
   if(phone){
+    if(wall.active())wall.placeFab();
     const threshold=$('.mobile-banner')?.offsetHeight||60,y=scrollYNow();
     $('.mobile-header')?.classList.toggle('condensed',y>=threshold);
     $('#phone-tools').classList.toggle('show',y>=threshold&&y<($('.footer-ads')?.offsetTop||Infinity)-$('#app-scroll').clientHeight+60);
@@ -1769,10 +2199,10 @@ function render(preserve=false){
   app.innerHTML=header()+(routeViews[route]||home)()+(showFooterAds()?footerAds():'')+footer()+(phone?'':tools());
   $('#phone-bar').innerHTML=article&&phone?`<nav class="phone-actions" aria-label="帖子互动">${actionButtons(currentPost())}</nav>`:'';
   $('#phone-tools').innerHTML=phone?tools(true):'';
-  $('#page-jump').value=route==='search'?(q.has('trends')?'search?trends=1':q.get('q')==='城柿夜航'?'search?q=城柿夜航':'search'):route==='account'&&q.get('tab')==='history'?'account?tab=history':route==='category'?(isOfficial()?jumps.notice:q.get('name')==='每日推荐'?'category?name=每日推荐':q.get('name')==='精品导航'?'products':'home'):jumps[route]||route;
+  $('#page-jump').value=route==='search'?(q.has('trends')?'search?trends=1':q.get('q')==='城柿夜航'?'search?q=城柿夜航':'search'):route==='account'&&q.get('tab')==='history'?'account?tab=history':route==='category'?(wall.active()?'category?name=官方信息&sub=求瓜心愿墙':isOfficial()?jumps.notice:q.get('name')==='每日推荐'?'category?name=每日推荐':q.get('name')==='精品导航'?'products':'home'):jumps[route]||route;
   document.title=(article?currentPost().detailTitle||currentPost().title:route==='discussion'?currentDiscussion().title||'社区详情':pageLabel())+' · 51视频';
   if($('#demo-player')){updatePlayback();if(state.playing){state.playing=false;startPlayback()}}
-  startBanner();pairAds();if(preserve)scrollToY(y);syncNavigation();
+  startBanner();pairAds();if(wall.active()&&!preserve)wall.onEntry();if(preserve)scrollToY(y);syncNavigation();
 }
 function returnFromPage(){
   if(route==='account'){
