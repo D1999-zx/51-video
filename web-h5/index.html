@@ -870,6 +870,164 @@ body.h5 .wish-bottom .btn{flex:1}
 body.h5 .wish-source{padding:9px 10px;font-size:13px}
 
 </style>
+  <style>
+/* Official information: shared structure, brand palette and responsive cards. */
+.ih-main,.ih-dialog{--accent:#007963;--copy:#52636d;--rim:#d6e6e2;--pad:clamp(18px,1.6vw,28px);overflow-wrap:anywhere}
+body:not(.h5) .wish-header+.ih-main{padding-top:84px}
+.ih-main .breadcrumb{display:flex;align-items:center;gap:7px;margin-bottom:16px}
+.ih-main .breadcrumb .glyph,.ih-topic .glyph:last-child{width:14px;height:14px;color:#8a999e}
+.ih-main .breadcrumb span{color:var(--ink)}
+.ih-main .breadcrumb a:hover,.ih-more:hover,.ih-shortcut:hover b,.ih-topic:hover b{color:var(--accent)}
+.ih-main p,.ih-dialog p{color:var(--copy);line-height:1.8}
+.ih-main small,.ih-main .ih-note,.ih-main .ih-terms{color:#677582;font-size:13px;line-height:1.65}
+.ih-hero{background:radial-gradient(circle at 88% 14%,transparent 134px,#ffffff98 135px,#ffffff32 136px 176px,#ffffff21 177px 212px,transparent 213px),radial-gradient(circle at 70% 140%,transparent 130px,#ffffff98 131px,transparent 132px),linear-gradient(110deg,#e5f8f2,#d5f5eb 58%,#beeee1);border:1px solid #c7ebdf;border-radius:18px;min-height:164px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;padding:27px 4%;margin-bottom:20px;isolation:isolate;overflow:hidden}
+.ih-hero>div{min-width:0;flex:1}
+.ih-hero h1{font-size:clamp(26px,2vw,34px);line-height:1.3;color:#11463f;letter-spacing:.025em}
+.ih-hero p{color:#406c65;margin-top:8px;font-size:15px;max-width:38em}
+.ih-art{width:30%;max-width:235px;margin:-13px 0;flex:none}
+.ih-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,32%);align-items:start;gap:20px;container-type:inline-size}
+.ih-stack{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr);container-type:inline-size}
+.ih-box,.ih-shortcut{border:1px solid var(--line);background:white;border-radius:15px;padding:var(--pad);box-shadow:0 3px 8px #16392e03;min-width:0}
+.ih-heading,.ih-shortcut,.ih-more,.ih-job summary,.ih-line,.ih-meter,.ih-mailrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ih-heading{margin-bottom:15px;flex-wrap:wrap}
+.ih-heading h2{font-size:19px;line-height:1.45}
+.ih-main h3,.ih-job summary b,.ih-steps b,.ih-shortcut b{font-size:16px;line-height:1.55}
+.ih-buttons{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ih-hero .ih-buttons{margin-top:20px}
+.ih-btn,.ih-quiet,.ih-text,.ih-tabs a,.ih-filters a{display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.5;font-weight:500;max-width:100%;border-radius:8px;min-height:38px;padding:8px 14px;font-size:14px}
+.ih-btn{background:#008974;color:white;border:1px solid transparent}
+.ih-btn:hover{background:#007963}
+.ih-quiet{background:white;color:var(--accent);border:1px solid var(--rim)}
+.ih-text{padding:2px 0;color:var(--accent);min-height:28px;vertical-align:middle;text-align:left}
+.ih-text:hover,.info-domain{text-decoration:underline;text-underline-offset:3px}
+.ih-btn .glyph,.ih-quiet .glyph,.ih-text .glyph{width:16px;height:16px}
+.ih-quiet:hover,.ih-topic:hover,.ih-shortcut:hover{border-color:#8acdbc;background:#f6fcfa}
+.ih-tabs,.ih-filters{display:flex;flex-wrap:wrap;gap:4px}
+.ih-tabs{padding:4px;background:#ffffffbd;border:1px solid #ffffffae;border-radius:11px;color:#306059}
+.ih-tabs a{min-height:32px;padding:6px 15px}
+.ih-tabs a.selected{background:#008974;color:white;box-shadow:0 2px 5px #0e725a1c}
+.ih-filters{gap:8px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+.ih-filters a{background:var(--page);color:var(--copy);font-size:13px;padding:6px 12px;min-height:34px}
+.ih-filters a.selected{background:var(--soft);color:var(--accent);font-weight:600}
+.ih-line,.ih-job,.ih-entry,.ih-more+.ih-more,.ih-domain+.ih-domain{border-top:1px solid var(--line)}
+.ih-line{padding:18px 0;gap:12px}
+.ih-line>div:first-child{min-width:0}
+.ih-line h3{margin-bottom:4px}
+.ih-line span,.ih-contact strong,.ih-inbox strong{font-size:15px;line-height:1.6;letter-spacing:.01em}
+.ih-line span{color:var(--copy)}
+.ih-line .ih-buttons{flex:none;gap:8px;margin:0}
+.ih-line .ih-buttons>*{padding:7px 11px}
+.ih-lines .ih-note{padding-top:12px;border-top:1px solid var(--line)}
+.ih-note .ih-text{font-size:inherit}
+.ih-inbox{margin-top:10px}
+.ih-inbox strong,.ih-contact strong{display:block}
+.ih-inbox .ih-buttons>*,.ih-entry .ih-buttons>*:not(.ih-mailrow),.ih-contact .ih-buttons>*{padding:7px 10px;font-size:13px}
+.ih-stack:is(aside) .ih-heading+.ih-buttons>.ih-quiet{flex:1 1 96px;padding:8px 6px;font-size:13px;white-space:nowrap}
+.ih-terms{margin:22px 0 0;text-align:center}
+.ih-shortcut{display:flex;gap:12px}
+.ih-box .ih-shortcut{border:0;border-top:1px solid var(--line);box-shadow:none;border-radius:0;padding:18px 0 0;margin-top:20px}
+.ih-entry,.ih-person,.ih-more{display:flex;align-items:center;gap:13px}
+.ih-entry{align-items:flex-start;padding:22px 0}
+.ih-entry:last-child{padding-bottom:0}
+.ih-entry>div,.ih-shortcut span{flex:1;min-width:0}
+.ih-entry i,.ih-shortcut i,.ih-person>.glyph{display:grid;place-items:center;border-radius:12px;background:var(--soft);width:40px;height:40px;color:var(--accent);flex:none}
+.ih-entry i .glyph,.ih-shortcut i .glyph{width:20px;height:20px}
+.ih-entry p,.ih-shortcut small,.ih-job summary small,.ih-person small{display:block;margin-top:4px}
+.ih-mailrow{width:100%;flex-wrap:wrap;gap:6px}
+.ih-mailrow button,.ih-domain button{min-height:32px;font-size:12px;padding:6px 9px}
+.ih-domain{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 10px;padding:11px 0}
+.ih-domain small{grid-column:1/-1}
+.ih-domain .ih-text{justify-self:start}
+.ih-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px;gap:12px}
+.ih-topic{display:grid;grid-template-columns:auto 1fr auto;gap:7px;align-items:center;border-radius:12px;background:#f7faf9;padding:15px;border:1px solid #edf3f1}
+.ih-topic span{grid-column:1/-1;color:var(--copy);font-size:13px;line-height:1.65}
+.ih-topic .glyph:first-child,.ih-more .glyph:first-child{color:var(--brand)}
+.ih-topic .glyph:last-child{grid-area:1/3}
+.ih-more{font-size:15px;font-weight:600;padding-block:12px}
+.ih-more .glyph:last-child{margin-left:auto}
+.ih-more:first-child{padding-top:0}.ih-more:last-child{padding-bottom:0}
+.ih-person{margin-bottom:12px;background:#f5faf9;padding:13px;border-radius:12px}
+.ih-person>.glyph{padding:10px}.ih-person strong{font-size:16px}
+.ih-job{scroll-margin-top:150px}
+.ih-filters+.ih-job{border-top:none}
+.ih-job summary{list-style:none;cursor:pointer;padding:16px 0}
+.ih-job summary::-webkit-details-marker{display:none}
+.ih-job summary:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+.ih-job[open] summary,.ih-job summary:hover{color:var(--accent)}
+.ih-job[open] summary .glyph{transform:rotate(90deg)}
+.ih-job:last-child:not([open]) summary{padding-bottom:0}
+.ih-jobinfo{padding-bottom:20px}
+.ih-jobinfo h3{font-size:14px;margin:4px 0 5px}
+.ih-jobinfo p{margin-bottom:14px}
+.ih-contact{background:#f3faf8;padding:14px 16px;border-radius:10px}
+.ih-steps{list-style:none;padding:0;margin:0;counter-reset:guide}
+.ih-steps li{position:relative;counter-increment:guide;padding:0 0 26px 41px}
+.ih-steps li:before{content:counter(guide);position:absolute;left:0;top:0;background:var(--soft);color:var(--accent);border-radius:50%;display:grid;place-items:center;width:28px;height:28px;font-weight:bold}
+.ih-steps li:not(:last-child):after{content:'';position:absolute;left:13px;top:35px;bottom:7px;border-left:1px dashed #9edbca}
+.ih-steps p{margin:6px 0 0}
+.ih-steps li:last-child{padding-bottom:0}
+.ih-stack:is(aside) .ih-steps b{font-size:15px}
+.ih-stack:is(aside) .ih-steps p{font-size:13px}
+.ih-form{margin-top:20px}
+.ih-form label{display:block;font-weight:600;margin-top:14px}
+.ih-form input,.ih-form textarea{font:inherit;font-weight:400;border:1px solid #d9e1e3;background:#fafbfc;border-radius:9px;padding:11px 12px;display:block;margin:8px 0;width:100%;resize:vertical;line-height:1.7}
+.ih-form textarea{min-height:118px}
+.ih-form input:focus,.ih-form textarea:focus{outline:2px solid #009b831f;outline-offset:0;border-color:var(--brand);background:#fff}
+.ih-form .ih-meter,.dialog.ih-dialog p{font-size:12px;color:var(--copy);margin:6px 0 14px}
+.ih-meter output{white-space:nowrap}
+.ih-preview{text-align:center}
+.ih-preview img{margin:14px auto 10px;border-radius:12px;max-height:min(52vh,480px);width:auto;max-width:100%}
+.ih-dialog .ih-form .ih-btn,.ih-preview .ih-btn{width:100%}
+.ih-dialog .ih-form textarea{min-height:88px}
+.site-footer .service-links button:nth-last-child(-n+3){grid-column:span 3}
+@container (max-width:475px){
+  .ih-line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding-block:12px}
+  .ih-line>div:first-child{display:contents}.ih-line>div:first-child h3{margin:0}.ih-line>div:first-child span{grid-column:1/-1}
+  .ih-line .ih-buttons{grid-area:1/2}
+  .ih-line h3{font-size:15px}.ih-line span{font-size:14px}
+  .ih-line .ih-buttons>*{min-height:35px;font-size:13px;padding:6px 10px}
+  .ih-topics{grid-template-columns:1fr;gap:8px}
+  .ih-topic{padding:12px;gap:5px 8px}
+  .ih-contact{padding:12px}.ih-contact .ih-buttons,.ih-steps .ih-buttons{gap:8px}
+  .ih-entry i{width:32px;height:32px;border-radius:9px}.ih-entry{gap:10px;padding-top:18px}
+  .ih-entry i .glyph{width:18px;height:18px}
+  .ih-entry .ih-mailrow .ih-text{font-size:13px;padding-inline:0}
+  .ih-filters{gap:5px}.ih-filters a{padding:6px 9px}
+  .ih-steps .ih-buttons>*{padding-inline:9px;font-size:13px}
+}
+@media(max-width:1320px){
+  .ih-split{gap:16px;grid-template-columns:minmax(0,1fr) minmax(252px,33%)}
+  .ih-hero{padding:22px 3.5%}
+  .ih-hero p{font-size:14px}
+  .ih-art{width:26%}
+}
+@media(max-width:1100px){
+  .ih-split{grid-template-columns:minmax(0,1fr)}
+  body:not(.h5) .ih-stack:is(aside){grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  body:not(.h5) .ih-stack:is(aside)>:only-child{grid-column:1/-1}
+}
+body.h5 .main.ih-main{--pad:16px;padding-top:12px}
+body.h5 .ih-main .breadcrumb{display:none}
+body.h5 .ih-main .ih-hero{min-height:130px;padding:20px 16px;margin-bottom:12px;border-radius:14px}
+body.h5 .ih-hero>div{position:relative;z-index:1}
+body.h5 .ih-hero h1{font-size:24px;max-width:68%}
+body.h5 .ih-hero p{font-size:13px;max-width:70%;line-height:1.65}
+body.h5 .ih-hero .ih-buttons{margin-top:16px;gap:8px}
+body.h5 .ih-hero .ih-buttons>a,body.h5 .ih-hero .ih-buttons>button{padding:8px 10px;font-size:13px}
+body.h5 .ih-art{position:absolute;top:17px;right:4px;width:31%;margin:0}
+body.h5 .ih-split,body.h5 .ih-stack{grid-template-columns:minmax(0,1fr);gap:12px}
+body.h5 .ih-heading h2{font-size:17px}
+body.h5 .ih-heading{margin-bottom:12px}
+body.h5 .ih-main .ih-terms{font-size:12px;margin:16px 6px 0;text-align:left}
+body.h5 .ih-job{scroll-margin-top:65px}
+body.h5 .ih-steps li{padding-left:34px}
+body.h5 .ih-steps li:before{width:25px;height:25px}
+body.h5 .ih-shortcut,body.h5 .ih-box{border-radius:12px}
+body.h5 .ih-box .ih-shortcut{border-radius:0}
+body.h5 .ih-entry h3,body.h5 .ih-job summary b,body.h5 .ih-steps b{font-size:15px}
+@media(max-width:360px){body.h5 .main.ih-main{--pad:12px}body.h5 .ih-main .ih-hero{padding:16px 12px}body.h5 .ih-art{top:10px}body.h5 .ih-main .ih-hero .ih-buttons>*{padding-inline:8px}body.h5 .ih-filters a{padding-inline:6px}body.h5 .ih-entry .ih-mailrow{display:grid;justify-items:start}}
+
+</style>
 </head>
 <body>
   <div class="demo-chrome">
@@ -882,7 +1040,8 @@ body.h5 .wish-source{padding:9px 10px;font-size:13px}
       <option value="search">搜索</option><option value="search?q=城柿夜航">搜索无结果</option>
       <option value="search?trends=1">实时热点</option><option value="ranking">榜单</option><option value="detail?id=1">帖子详情</option><option value="author">发帖人主页</option>
       <option value="community">社区</option><option value="discussion?id=c2">社区详情</option><option value="acg">ACG</option>
-      <option value="category?name=官方信息&sub=官方公告">官方公告</option><option value="category?name=官方信息&sub=求瓜心愿墙">求瓜心愿墙</option><option value="products">精品导航</option>
+      <option value="category?name=官方信息&sub=官方公告">官方公告</option><option value="category?name=官方信息&sub=回家的路">回家的路</option><option value="category?name=官方信息&sub=最新地址">最新地址</option><option value="category?name=官方信息&sub=关于我们">关于我们</option><option value="category?name=官方信息&sub=加入我们">加入我们</option><option value="category?name=官方信息&sub=求瓜投稿">求瓜投稿</option>
+      <option value="category?name=官方信息&sub=求瓜心愿墙">求瓜心愿墙</option><option value="products">精品导航</option>
       <option value="download">下载 App</option><option value="account?tab=wallet">个人中心</option><option value="account?tab=history">浏览历史</option>
     </select></label>
     <span class="demo-brand"><i></i> 51视频 <span> / 交互演示</span></span>
@@ -936,7 +1095,7 @@ function currentPost(){const p=POSTS[q.has('id')?Number(q.get('id')):1]||POSTS[1
 function unread(){return MESSAGES.length-state.readMessages.length}
 function navParams(d,sub){return d.page==='acg'?{type:sub||'小说'}:d.page==='category'?{name:d.name,...(sub?{sub}: {})}: {}}
 function isNavActive(d){return (route==='discussion'&&d.page==='community')||(route==='notice'&&d.name==='官方信息')||(route===d.page&&(!['category','acg'].includes(route)||route==='acg'||q.get('name')===d.name))||(d.name==='首页'&&['detail','author','account','search'].includes(route))||(d.name==='ACG'&&['book','reader'].includes(route))}
-function footer(){let links=['商务合作','往期内容','常见问题','投稿方式','回家的路','加入我们','关于我们'];return `<footer class="site-footer"><div class="footer-inner"><div class="quick-links">${link('home',icon('home')+'视频首页')}${action('download',icon('app')+'官方 App')}${link('products',icon('gift')+'精品导航')}${action('service',icon('people')+'吃瓜 QQ 群','','data-label="吃瓜 QQ 群"')}</div><div class="footer-about"><div><h3>51视频 · 看片吃瓜，发现更多精彩</h3><p>51视频一直致力于为广大瓜友提供优质内容，<br>欢迎分享给你的小伙伴们。</p><p class="domain">牢记永久域名 51sptv.com · 访问异常时查看最新地址</p></div><div><strong class="small">服务与站点</strong><div class="service-links">${links.map(t=>action('service',esc(t)+icon('arrow'),'','data-label="'+t+'"')).join('')}</div></div></div><div class="socials">${[[A.home.imgTg,'官方TG群'],[A.home.img3,'官方推特'],[A.home.imgGitHub,'GitHub'],[A.home.img4,'邮箱']].map(([src,label])=>action('service',`<img src="${src}" alt=""><span>${label}</span>`,'',`data-label="${label}"`)).join('')}</div><div class="legal"><div class="legal-links">${['用户协议','隐私政策','DMCA','2257 合规声明'].map((t,i)=>(i?' · ':'')+action('service',t,'',`data-label="${t}"`)).join('')}</div>Copyright © 2026 51视频网 | All Rights Reserved.<br>Powered by 51sptv.com</div></div></footer>`;}
+function footer(){let links=['商务合作','往期内容','常见问题','求瓜投稿','回家的路','最新地址','加入我们','关于我们'];return `<footer class="site-footer"><div class="footer-inner"><div class="quick-links">${link('home',icon('home')+'视频首页')}${action('download',icon('app')+'官方 App')}${link('products',icon('gift')+'精品导航')}${action('service',icon('people')+'吃瓜 QQ 群','','data-label="吃瓜 QQ 群"')}</div><div class="footer-about"><div><h3>51视频 · 看片吃瓜，发现更多精彩</h3><p>51视频一直致力于为广大瓜友提供优质内容，<br>欢迎分享给你的小伙伴们。</p><p class="domain">牢记永久域名 51sptv.com · 访问异常时${infoHub.go('最新地址','查看最新地址','info-domain')}</p></div><div><strong class="small">服务与站点</strong><div class="service-links">${links.map(t=>action('service',esc(t)+icon('arrow'),'','data-label="'+t+'"')).join('')}</div></div></div><div class="socials">${[[A.home.imgTg,'官方TG群'],[A.home.img3,'官方推特'],[A.home.imgGitHub,'GitHub'],[A.home.img4,'邮箱']].map(([src,label])=>action('service',`<img src="${src}" alt=""><span>${label}</span>`,'',`data-label="${label}"`)).join('')}</div><div class="legal"><div class="legal-links">${['用户协议','隐私政策','DMCA','2257 合规声明'].map((t,i)=>(i?' · ':'')+action('service',t,'',`data-label="${t}"`)).join('')}</div>Copyright © 2026 51视频网 | All Rights Reserved.<br>Powered by 51sptv.com</div></div></footer>`;}
 function pagination(total=2,page=Number(q.get('page'))||1){const max=Math.min(total,3);return `<div class="pagination">${action('page','上一页','','data-page="'+(page-1)+'" '+(page<=1?'disabled':''))}${Array.from({length:max},(_,i)=>action('page',String(i+1),page===i+1?'active':'',`data-page="${i+1}" aria-label="第 ${i+1} 页" ${page===i+1?'aria-current="page"':''}`)).join('')}${total>3?'<span class="muted">…</span>'+action('page',total,page===total?'active':'',`data-page="${total}"`):''}${action('page','下一页 →','','data-page="'+(page+1)+'" '+(page>=total?'disabled':''))}</div>`;}
 function categoryNav(){if(route!=='category')return '';const d=NAV.find(d=>d.name===q.get('name'));return d?.items?`<nav class="subnav"><div class="subnav-inner">${d.items.map(t=>link('category',t,q.get('sub')===t?'active':'',{name:d.name,sub:t})).join('')}</div></nav>`:'';}
 function mobileRank(p){return `<article><div class="rank-row mobile-rank"><div class="mobile-rank-top"><span class="rank-number">${p.rank}</span>${link('detail','<img class="rank-thumb" src="'+p.cover+'" alt="">','',{id:p.id})}<div class="grow">${link('detail','<h3>'+esc(p.title)+'</h3>','',{id:p.id})}<p class="rank-mobile-heat">${p.heat}万热度</p></div></div><div class="rank-byline">${chip(p.category)}${link('author',p.author,'',{name:p.author})}</div><div class="rank-extra"><time>上传于 2026.12.${7+p.rank%2} 10:30</time><span>${p.comments}条评论</span></div></div></article>`;}
@@ -1019,7 +1178,7 @@ function startPlayback(){const player=$('#demo-player');if(!player)return;state.
 function updatePlayback(){if(!$('#video-time'))return;$('#video-time').textContent=String(Math.floor(state.seconds/60)).padStart(2,'0')+':'+String(state.seconds%60).padStart(2,'0')+' / 03:24';$('#video-progress').value=state.seconds;}
 document.addEventListener('click',e=>{
  const modeButton=e.target.closest('[data-mode]');if(modeButton){state.mode=modeButton.dataset.mode;save('mode',state.mode);closeModal();render();scrollToY(0);return}
- const button=e.target.closest('[data-action]');if(!button){if(e.target===$('#overlay'))closeModal();if(e.target.closest('#overlay a'))closeModal();return}const d=button.dataset,key=d.action;
+ const button=e.target.closest('[data-action]');if(!button){if(e.target===$('#overlay'))closeModal();if(e.target.closest('#overlay a:not([download])'))closeModal();return}const d=button.dataset,key=d.action;
  if(key==='close'){closeModal();return}if(key==='top'){scrollToY(0,'smooth');return}if(key==='back'){if(returnFromPage())return;if(route==='reader')navigate('book',{id:getBook().id});else if(route==='book')navigate('acg',{type:getBook().type});else navigate('home');return}
  if(key==='drawer'){drawer();return}if(key==='search'){navigate('search');return}if(key==='account'){navigate('account');return}if(key==='orders'){navigate('account',{tab:'orders'});return}
  if(key==='sign-out'){state.login=false;save('login',false);navigate('following');return}
@@ -1039,7 +1198,7 @@ document.addEventListener('click',e=>{
  if(key==='feedback'){closeModal();modal('问题反馈',`<form data-form="feedback"><label>反馈类型<select name="kind"><option>内容问题</option><option>播放问题</option><option>功能建议</option><option>其他问题</option></select></label><label>反馈详情<textarea name="content" maxlength="1000" required placeholder="请描述你遇到的问题或建议…"></textarea></label><button class="btn full" type="submit">提交反馈</button></form>`);return}
  if(key==='ad'){modal('品牌合作推广',`<p>发现更多精彩，与51视频一起探索丰富内容。</p><div class="article-ad">品牌推广展示区域<small>广告内容由合作方提供</small></div><p class="small">当前为交互演示，推广链接尚未配置。</p>${action('close','我知道了','btn full')}`);return}
  if(key==='download'){navigate('download');return}
- if(key==='service'){const t=d.label||'服务与站点',content={'常见问题':'可通过顶部导航发现内容，使用搜索查找关键词，在帖子详情中评论、收藏或关注作者。Web 与 H5 版本可随时切换。','关于我们':'51视频一直致力于为广大瓜友提供优质内容。每天发现精彩内容，和同好分享新鲜事。','商务合作':'欢迎内容创作者和品牌合作伙伴。本演示暂未配置真实的商务联系方式。','投稿方式':'进入「社区」点击「我要发帖」，下载 51视频 App 后即可在社区发布动态。','回家的路':'牢记永久域名 51sptv.com，建议收藏以便下次访问。','最新地址':'永久域名：51sptv.com。演示版不会跳转至外部网站。','金币充值服务协议':'金币用于站内内容体验，不支持提现或转赠。本交互演示的充值不会产生真实扣款，余额与订单仅保存在当前浏览器。','用户协议':'欢迎使用51视频。请尊重原创内容，友善交流。本文件为离线产品演示，不提供真实账号或支付服务。','隐私政策':'本演示的收藏、评论、关注与体验订单使用浏览器本地存储，不会发送到外部服务器。'}[t]||'当前为离线交互演示，此服务的真实入口和联系方式尚未配置。';modal(t,`<p>${esc(content)}</p>${t==='回家的路'||t==='最新地址'?'<div class="share-url">https://51sptv.com</div>'+action('copy-domain','复制永久地址','btn full'):action('close','我知道了','btn full')}`);return}
+ if(key==='service'){const t=d.label||'服务与站点';if(infoHub.service(t))return;const content={'常见问题':'可通过顶部导航发现内容，使用搜索查找关键词，在帖子详情中评论、收藏或关注作者。Web 与 H5 版本可随时切换。','金币充值服务协议':'金币用于站内内容体验，不支持提现或转赠。本交互演示的充值不会产生真实扣款，余额与订单仅保存在当前浏览器。','用户协议':'欢迎使用51视频。请尊重原创内容，友善交流。本文件为离线产品演示，不提供真实账号或支付服务。','隐私政策':'本演示的收藏、评论、关注与体验订单使用浏览器本地存储，不会发送到外部服务器。'}[t]||'当前为离线交互演示，此服务的真实入口和联系方式尚未配置。';modal(t,`<p>${esc(content)}</p>${action('close','我知道了','btn full')}`);return}
 });
 document.addEventListener('submit',e=>{const form=e.target.closest('[data-form]');if(!form)return;e.preventDefault();const data=new FormData(form),type=form.dataset.form;
  if(type==='search'){closeSearchMenu();const word=String(data.get('keyword')||'').trim();if(word)navigate('search',{q:word});else navigate('search');return}
@@ -1918,7 +2077,10 @@ const wall=(()=>{
     return `<main class="main official-main wish-main">${q.has('wish')?back+(w?card(w,true):'<div class="wish-empty">未找到这条心愿，请返回心愿墙。</div>'):list()}</main>`;
   }
   // Don't reopen a search-triggered dialog on refresh or presentation mode changes.
+  let draft='';
+  function startWithDraft(value){draft=value;navigate('category',params())}
   function onEntry(){
+    if(draft){const value=draft;draft='';publish(value,'来自求瓜投稿');return}
     const source=q.get('source');
     if(source){
       q.delete('source');history.replaceState(history.state,'',href(route,q));
@@ -1940,10 +2102,10 @@ const wall=(()=>{
   }
   const limit=120;
   const chars=s=>Array.from(s);
-  function publish(source=''){
+  function publish(source='',origin='来自搜索'){
     const seed=chars(source||q.get('word')||'').slice(0,limit).join('');
     modal('发布吃瓜心愿',`<form class="wish-publish" data-wall="publish">
-      ${source?`<div class="wish-source">来自搜索：<strong>${esc(source)}</strong></div>`:''}
+      ${source?`<div class="wish-source">${origin}：<strong>${esc(source)}</strong></div>`:''}
       <p>说清楚想看的内容方向，让大家一起点赞讨论。</p>
       <fieldset><legend>求瓜类型</legend><div class="wish-types">${types.map((t,i)=>`<label><input type="radio" name="type" value="${t}" ${i===0?'checked':''}><span>${t}</span></label>`).join('')}</div></fieldset>
       <label for="wish-text">想看什么瓜</label><small id="wish-hint">内容至少 10 个字，最多 120 个字</small>
@@ -2027,7 +2189,182 @@ const wall=(()=>{
       button.outerHTML=likeBtn(id,base,small);
     }
   });
-  return {active,params,page,fab,onEntry,placeFab,guide};
+  return {active,params,page,fab,onEntry,placeFab,guide,startWithDraft};
+})();
+
+</script>
+  <script>
+'use strict';
+// Official information pages share site navigation and work without a network connection.
+const infoHub=(()=>{
+  const publisher='https://zhwazslpy.cc/', recovery='51shipinw@gmail.com', lineMail='51sp1@proton.me';
+  const lines=['line65c61fad.umnlirntc.cc','line14298d4a.umnlirntc.cc','line04db8a24.umnlirntc.cc','d1mpo7hcskrpu0.cloudfront.net'];
+  const channels={'官方推特':'https://x.com/eubiaprado','官方 QQ 群':'https://www.zydjznect.cc/t/wk2e0n','TG 频道 1':'https://telegram.me/https_51sp1_com','TG 频道 2':'https://telegram.me/shipin51_11','官方 TG 群':'https://telegram.me/cg52_app'};
+  const business='https://telegram.me/niuniu3323';
+  const pages={'回家的路':homeway,'最新地址':latest,'关于我们':about,'加入我们':careers,'求瓜投稿':contribute};
+  const active=()=>route==='category'&&q.get('name')==='官方信息'&&Object.hasOwn(pages,q.get('sub'));
+  const go=(sub,label=sub,cls='',extra={})=>link('category',label,cls,{name:'官方信息',sub,...extra});
+  const out=(url,text,cls='ih-text')=>`<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${text}${glyph('ArrowUpRight')}</a>`;
+  const mail=(to,text,subject='',cls='ih-text')=>`<a href="mailto:${to}${subject?'?subject='+encodeURIComponent(subject):''}" class="${cls}">${glyph('Send')}${esc(text)}</a>`;
+  const duplicate='<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8a2 2 0 0 0 2 2h1"/></svg>';
+  const clip=(value,label='复制',cls='ih-quiet')=>action('ih-copy',duplicate+label,cls,`data-value="${esc(value)}" aria-label="${esc(label+' '+value)}"`);
+  const buttons=html=>`<div class="ih-buttons">${html}</div>`;
+  const box=(title,html,more='',cls='')=>`<section class="ih-box ${cls}"><div class="ih-heading"><h2>${title}</h2>${more}</div>${html}</section>`;
+  const split=(main,aside)=>`<div class="ih-split"><div class="ih-stack">${main}</div><aside class="ih-stack">${aside}</aside></div>`;
+  const shortcut=(sub,key,subtitle)=>go(sub,`<i>${glyph(key)}</i><span><b>${sub}</b><small>${subtitle}</small></span>${glyph('ChevronRight')}`,'ih-shortcut');
+  const entry=(key,title,text,actions)=>`<div class="ih-entry"><i>${glyph(key)}</i><div><h3>${title}</h3><p>${text}</p>${actions?buttons(actions):''}</div></div>`;
+  const inbox=(address,subject='获取最新地址')=>`<div class="ih-inbox"><strong>${address}</strong>${buttons(mail(address,'写邮件',subject,'ih-btn')+clip(address,'复制邮箱'))}</div>`;
+  const social=()=>buttons(Object.entries(channels).filter(([name])=>!name.startsWith('TG 频道')).map(([name,url])=>out(url,name,'ih-quiet')).join(''));
+  function page(sub){
+    return `<main class="main ih-main"><nav class="breadcrumb" aria-label="面包屑">${link('home','首页')}${glyph('ChevronRight')}${go('官方公告','官方信息')}${glyph('ChevronRight')}<span aria-current="page">${sub}</span></nav>${pages[sub]()}</main>`;
+  }
+  function hero(title,subtitle,mark,cta=''){
+    return `<section class="ih-hero"><div><h1>${title}</h1><p>${subtitle}</p>${cta?buttons(cta):''}</div>${illustration(mark)}</section>`;
+  }
+  function illustration(key){
+    const drawings={
+      Users:`<g transform="rotate(-7 135 84)"><rect x="52" y="45" width="166" height="104" rx="15" fill="#62bdac"/><rect x="52" y="39" width="166" height="104" rx="15" fill="white" stroke="#64c7b4" stroke-width="2"/><rect x="119" y="52" width="32" height="7" rx="3.5" fill="#a5e0d3"/><path d="M130 18h11v37h-11z" fill="url(#ih-green)"/><circle cx="98" cy="93" r="31" fill="#d5f4e9"/><circle cx="98" cy="84" r="12" fill="#13b499"/><path d="M77 115c3-28 39-28 42 0a31 31 0 0 1-42 0" fill="#008b77"/><path d="M144 80h48m-48 15h31m-31 15h41" stroke="#6ac9b9" stroke-width="6" stroke-linecap="round"/></g><circle cx="213" cy="114" r="25" fill="url(#ih-green)" stroke="white" stroke-width="4"/><path d="M201 114h24m-12-12v24" stroke="white" stroke-width="5" stroke-linecap="round"/>`,
+      CirclePlay:`<g transform="rotate(-7 131 83)"><rect x="53" y="36" width="171" height="104" rx="14" fill="#008d75"/><rect x="48" y="29" width="171" height="104" rx="14" fill="url(#ih-green)" stroke="#007b6a" stroke-width="2"/><circle cx="134" cy="75" r="31" fill="#fff"/><path d="m126 61 22 14-22 14z" fill="#079b82" stroke="#079b82" stroke-width="3" stroke-linejoin="round"/><path d="M66 117h134" stroke="#a8f0e1" stroke-width="4" stroke-linecap="round"/><path d="M66 117h34" stroke="white" stroke-width="4" stroke-linecap="round"/><circle cx="101" cy="117" r="6" fill="#ffbd65"/></g><path d="m61 25 22-12m-32 2 7 9" stroke="#05a585" stroke-width="4" stroke-linecap="round"/>`,
+      PenLine:`<path d="M44 93 226 20 181 147l-47-29-31 25-7-40z" fill="#078b78" stroke="#078b78" stroke-width="5" stroke-linejoin="round"/><path d="m44 88 182-68-45 120-62-35 107-85-128 83z" fill="#fff" stroke="#62c7b5" stroke-width="2" stroke-linejoin="round"/><path d="m98 103 128-83-107 85-16 38z" fill="#6ad9c4"/><path d="m119 105 20 12-36 26z" fill="#0ca98e"/><path d="M57 120 31 130m37 1-17 11" stroke="#099c82" stroke-width="4" stroke-linecap="round"/>`
+    };
+    if(drawings[key])return `<svg viewBox="0 0 270 168" fill="none" class="ih-art" aria-hidden="true"><defs><linearGradient id="ih-green" x1="0" y1="0" x2="0.8" y2="1"><stop stop-color="#17ceaa"/><stop offset="1" stop-color="#008875"/></linearGradient></defs><ellipse cx="138" cy="149" rx="88" ry="10" fill="#90d8c6" opacity=".48"/><path d="M13 97c44 0 15-61 91-44s69 48 102 35 28-40 59-33" stroke="#6ac0ad" stroke-width="2" stroke-dasharray="5 6"/>${drawings[key]}<path d="m32 43 3 9 9 3-9 3-3 9-3-9-9-3 9-3zM233 64l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#ffae4b"/></svg>`;
+    return `<svg viewBox="0 0 270 168" fill="none" class="ih-art" aria-hidden="true">
+      <defs><linearGradient id="mapFace" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b7efdd"/></linearGradient><linearGradient id="mapPin" x2="0" y2="1"><stop stop-color="#14c9a0"/><stop offset="1" stop-color="#008873"/></linearGradient></defs>
+      <path d="M7 108C29 76 77 121 80 67S187 5 213 47s45 5 61 2" stroke="#72cdb6" stroke-dasharray="4 6" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="m30 134 65-32 64 10 63-17 31 32-70 31-78-11-57 3z" fill="#9bdcc8" opacity=".45"/>
+      <g stroke="#63bea8" stroke-width="1.7" stroke-linejoin="round"><path d="m29 135 41-54 48-8 50 11 44-14 34 47-61 31-80-14z" fill="url(#mapFace)"/><path d="m118 73-13 61 80 14-17-64z" fill="#99e4cc"/><path d="m48 110 63-9 70 22 48-24M86 79l-28 56m147-11-18-45" stroke="#fff" stroke-width="4"/></g>
+      <path d="M65 117c12-17 38 11 68 9s56-33 72-27" stroke="#0b967e" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/><circle cx="65" cy="117" r="5" fill="#ffad51" stroke="#fff" stroke-width="2"/>
+      <ellipse cx="141" cy="114" rx="20" ry="5" fill="#00836c" opacity=".22"/><path d="M141 115c-4 0-43-36-43-63a43 43 0 1 1 86 0c0 27-39 63-43 63Z" fill="url(#mapPin)" stroke="#007c6b" stroke-width="2"/><circle cx="141" cy="52" r="29" fill="white"/><g transform="translate(125 36) scale(1.33)" color="#008670">${glyph(key).replace('class="glyph"','width="24" height="24"')}</g>
+      <path d="m74 29 3 9 9 3-9 3-3 9-3-9-9-3 9-3zM215 38l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#ffae4b"/></svg>`;
+  }
+  function latest(){
+    const list=lines.map((host,i)=>`<div class="ih-line"><div><h3>线路${'一二三四'[i]}</h3><span>${host}</span></div>${buttons(clip('https://'+host)+out('https://'+host,'进入','ih-btn'))}</div>`).join('');
+    return hero('最新地址','选择一条线路进入 51视频。若无法打开，请换一条线路。','Compass',action('ih-save',glyph('Download')+'保存地址卡','ih-btn')+out(publisher,'查看发布页','ih-quiet'))+
+      split(box('访问线路',`${list}<p class="ih-note">线路可能变更，最新信息请以 ${out(publisher,'zhwazslpy.cc')} 为准。</p>`,clip(lines.map(h=>'https://'+h).join('\n'),'复制全部','ih-text'),'ih-lines'),
+      box('邮件获取新地址',`<p>向下方邮箱发送任意内容，即可通过邮件获取新地址。</p>${inbox(lineMail)}`)+box('其他找回方式',social()+shortcut('回家的路','Bookmark','备用域名与更多联系方式')))+
+      '<p class="ih-terms">仅向海外华人提供服务。未满 18 岁或所在地区法律不允许的用户请勿访问。</p>';
+  }
+  function saveCard(){
+    const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1380;
+    const ctx=canvas.getContext('2d');
+    function text(s,y,size,bold=false,color='#1d2630',x=90){ctx.fillStyle=color;ctx.font=`${bold?700:400} ${size}px "Microsoft YaHei","PingFang SC",sans-serif`;ctx.fillText(s,x,y,1080-2*x)}
+    ctx.fillStyle='#e4f5f0';ctx.fillRect(0,0,1080,1380);ctx.fillStyle='#fff';ctx.fillRect(46,230,988,1080);
+    text('51视频   /   回家的路',118,60,true,'#007966');text('请优先查看发布页，线路可能随时变更。',181,34);
+    const items=[['最新地址发布页',publisher],['邮件获取最新地址',lineMail],...lines.map((h,i)=>['线路'+'一二三四'[i],'https://'+h]),['备用找回邮箱',recovery]];
+    items.forEach(([title,value],i)=>{text(title,308+i*150,32,true,'#007966');text(value,366+i*150,39)});
+    const url=canvas.toDataURL('image/png');
+    modal('保存地址卡',`<div class="ih-preview"><img src="${url}" alt="51视频地址卡：发布页、邮箱和四条线路"><p>若浏览器未开始下载，可长按图片保存。</p><a href="${url}" download="51视频-地址卡.png" class="ih-btn">${glyph('Download')}下载图片</a></div>`,'ih-dialog');
+  }
+  function homeway(){
+    const domains=[['常用地址','51ship3.com'],['备用地址','51ship1.com'],['永久地址','51sptv.com']];
+    const methods=entry('Bookmark','收藏地址发布页','在浏览器里收藏 zhwazslpy.cc，线路变更时可以从这里找回。',out(publisher,'打开发布页','ih-quiet')+clip(publisher,'复制地址'))+
+    entry('Send','发邮件找回','任选一个邮箱，发送任意内容即可获取最新地址。', [recovery,'51sp@pm.me'].map(addr=>`<div class="ih-mailrow">${mail(addr,addr,'获取最新地址')}${clip(addr)}</div>`).join(''))+
+    entry('Users','加入 QQ 群','和其他用户保持联系。',out(channels['官方 QQ 群'],'官方 QQ 群','ih-quiet'))+
+    entry('Radio','关注官方 X（推特）','留意账号发布的网站动态。',out(channels['官方推特'],'@eubiaprado','ih-quiet'))+
+    entry('MessageCircle','加入 Telegram','选择一个频道接收更新，或加入群组交流。',Object.entries(channels).filter(([name])=>name.includes('TG')).map(([name,url])=>out(url,name,'ih-quiet')).join(''));
+    return hero('回家的路','提前存好地址和邮箱，下次换设备也能找到我们。','Bookmark',go('最新地址','查看最新地址'+glyph('ChevronRight'),'ih-btn')+action('ih-save',glyph('Download')+'保存地址卡','ih-quiet'))+
+      split(box('5 种找回方式',methods),box('常用域名',domains.map(([title,host])=>`<div class="ih-domain"><small>${title}</small>${out('https://'+host,host)}${clip('https://'+host)}</div>`).join('')+'<p class="ih-note">永久地址可能需要 VPN 访问。</p>')+
+      box('51视频 App',`<p>也可以在手机上通过 App 访问。</p>${buttons(link('download',glyph('Smartphone')+'下载 App','ih-btn')+out('https://51sp.co','永久下载地址'))}`)+box('商务合作',out(business,'Telegram · @niuniu3323')));
+  }
+  function about(){
+    const en=q.get('lang')==='en',t=(zh,eng)=>en?eng:zh;
+    const sections=[['Newspaper','每日推荐','Daily picks','每日挑选值得一看的热门事件。','A daily selection of trending stories.','每日推荐'],['Users','网红话题','Creators','关注社交平台上的创作者动态。','Updates from social media creators.','网红黑料'],['Star','明星动态','Celebrities','追踪影视、综艺与演艺圈近况。','Film, TV and entertainment news.','明星黑料'],['BookOpen','事件复盘','In focus','从起因到进展，理清事件时间线。','Follow a story from the start.','吃瓜爆料']];
+    const lang=`<div class="ih-tabs" aria-label="语言 / Language">${go('关于我们','中文',en?'':'selected')}${go('关于我们','English',en?'selected':'',{lang:'en'})}</div>`;
+    return `<div lang="${en?'en':'zh-CN'}">${hero(t('关于我们','About 51 Video'),t('51视频，关注娱乐资讯与网络热点。','Entertainment news and trending stories from across the web.'),'CirclePlay',lang)}
+      ${split(box(t('我们做什么','What we do'),`<p>${t('每天，我们从微博、小红书、抖音等公开平台梳理热门话题，追踪创作者和明星动态，把零散的消息整理成有时间线、有出处的故事。','Every day, we review public posts on Weibo, Xiaohongshu and Douyin. We bring together updates about creators and celebrities, with context, sources and a timeline.')}</p><div class="ih-topics">${sections.map(([key,zh,eng,desc,caption,sub])=>link('category',`${glyph(key)}<b>${t(zh,eng)}</b><span>${t(desc,caption)}</span>${glyph('ChevronRight')}`,'ih-topic',sub==='每日推荐'?{name:sub}:{name:'热点资讯',sub})).join('')}</div>`)+
+      box(t('编辑原则','Our approach'),`<p>${t('我们希望评论有观点，叙事保持中立。优先引用公开来源，区分事实与猜测。娱乐之余，也请理性讨论，尊重当事人。','We keep reporting neutral and commentary candid. We use public sources, distinguish facts from speculation and encourage respectful discussion.')}</p>`),
+      box(t('联系我们','Contact us'),`<p>${t('商务合作、内容投稿或侵权反馈，请来信说明事项并附上相关链接。','For partnerships, submissions or copyright concerns, email us with the relevant links.')}</p><div class="ih-inbox"><strong>${recovery}</strong>${buttons(mail(recovery,t('写邮件','Email us'),'','ih-btn')+clip(recovery,t('复制','Copy')))}</div>`)+
+      `<div class="ih-box">${go('加入我们',glyph('Users')+t('加入我们','Careers')+glyph('ChevronRight'),'ih-more')}${go('求瓜投稿',glyph('PenLine')+t('求瓜投稿','Submit a story')+glyph('ChevronRight'),'ih-more')}</div>`)}</div>`;
+  }
+  const recruiters=[['yanyan993','yanyan302108@gmail.com'],['sunyingsha69','haleejame77@gmail.com'],['tianyuhe2026','huibing72629@gmail.com']];
+  const jobs=[
+    ['AI 短剧制作','AI 短剧','初 / 中 / 高级',0,'根据分镜生成人物、场景、道具和动态镜头。优化提示词与参数，修复素材，配合导演及后期补镜、归档。','大专及以上，有 AI 视觉制作经验，熟练使用至少两类生成工具。能处理人物一致性、动作与闪烁问题。有成片或 ComfyUI、LoRA 经验优先。'],
+    ['AI 短剧剪辑师','AI 短剧','中级 · 成人向',0,'独立完成剪辑、字幕、配音、配乐与版本输出。处理口型与镜头衔接，结合留存和完播数据优化叙事节奏。','大专及以上，有短剧或 AI 视频作品，熟练使用剪映、Premiere 或 DaVinci Resolve。理解成人向内容尺度，具备调色或声音制作经验优先。'],
+    ['AI 短剧编剧','AI 短剧','项目统筹',0,'统筹剧本拆解、分镜、视觉设定、素材生成与后期交付，制定预算和排期，把控成片质量、版权与内容规范，复盘观看数据。','大专及以上，有导演及项目统筹经验，熟悉竖屏叙事、至少两类 AI 生成工具及制作成本管理。有上线作品或外包管理经验优先。'],
+    ['SEO 专员','内容运营','1–3 年经验',1,'负责白帽 SEO、关键词研究及内容规划，改善页面速度、内链和结构化数据。跟踪排名、自然流量与转化，协同产品和技术团队优化。','大专及以上，有中大型网站优化案例，熟悉主流搜索引擎、Ahrefs、Semrush、Google Analytics 和 Search Console，了解 HTML、CSS、JavaScript。'],
+    ['资料员','内容运营','1 年以上经验',0,'追踪公开平台上的热点，筛选和整理图文、视频资料，检查清晰度与完整性，补充标题、分类和标签。','大专及以上，熟悉不同平台与资料渠道，能处理成人向内容，注重时效和细节。有 Python 等数据整理工具经验优先。'],
+    ['初级编辑','内容运营','1 年以上或独立运营经验',2,'收集、撰写、剪辑和发布网站内容，持续跟进社交平台热榜，及时响应热门话题。','大专及以上，有内容运营经验或能独立运营网站、社媒账号。了解成人向内容，熟悉 Pr、Ps，能独立撰写文案并提炼标题与关键词。'],
+    ['产品质检员','产品质量','1 年以上经验',1,'负责 App、H5 和网站版本验收与巡检，跟踪上线风险，复现用户反馈并推动修复、复验，输出质量分析报告。','本科及以上，有互联网质检、测试或运营质控经验。具备数据分析、用户体验与跨团队协作能力，熟悉 Jira、TAPD、禅道或自动化巡检者优先。']
+  ];
+  function careers(){
+    const categories=['全部',...new Set(jobs.map(j=>j[1]))];
+    const filter=categories.includes(q.get('group'))?q.get('group'):'全部';
+    const list=jobs.filter(j=>filter==='全部'||j[1]===filter);
+    const options=categories.map(name=>go('加入我们',name,filter===name?'selected':'',name==='全部'?{}:{group:name})).join('');
+    const vacancies=list.map(([title,type,level,index,duty,skills])=>{
+      const [tg,email]=recruiters[index];
+      return `<details class="ih-job" name="job"><summary><span><b>${title}</b><small>${type}　·　${level}</small></span>${glyph('ChevronRight')}</summary>
+        <div class="ih-jobinfo"><h3>岗位职责</h3><p>${duty}</p><h3>任职要求</h3><p>${skills}</p>
+        <div class="ih-contact"><h3>投递此岗位</h3><strong>${email}</strong>${buttons(mail(email,'写邮件','应聘：'+title,'ih-btn')+clip(email,'复制邮箱')+out('https://t.me/'+tg,'@'+tg))}</div></div></details>`;
+    }).join('');
+    return hero('加入我们','我们正在招聘短剧创作、内容运营与产品质检伙伴。','Users')+split(box('开放岗位',`<nav class="ih-filters" aria-label="岗位方向">${options}</nav>${vacancies}`,`<small aria-live="polite">共 ${list.length} 个岗位</small>`),
+      box('如何投递',`<ol class="ih-steps"><li><b>选择岗位</b><p>展开职位，查看职责、要求和对应联系人。</p></li><li><b>准备资料</b><p>建议附上简历和相关作品，用岗位名称作为邮件主题。</p></li><li><b>联系招聘人</b><p>通过岗位内的邮箱或 Telegram 发送资料。</p></li></ol>`)+shortcut('关于我们','CirclePlay','了解团队和内容栏目'));
+  }
+  const pitchTemplate='选题标题：\n事件时间与背景：\n主要经过：\n公开来源链接：\n图片说明及视频资料：';
+  function contribute(){
+    const request=q.get('intent')==='wish';
+    const tabs=`<nav class="ih-tabs" aria-label="选择参与方式">${go('求瓜投稿','我要投稿',request?'':'selected')}${go('求瓜投稿','我要求瓜',request?'selected':'',{intent:'wish'})}</nav>`;
+    const intro=hero('求瓜投稿','有线索，发给编辑。想找内容，去心愿墙告诉大家。','PenLine',tabs);
+    if(request)return intro+split(box('说说你想找什么',`<p>写下你记得的关键词、时间或事件线索。已有相同心愿？可以关注它、点赞或在评论区补充信息。</p>
+      <form class="ih-form" data-form="ih-wish"><label for="ih-query">心愿描述</label><textarea id="ih-query" name="wish" maxlength="120" required placeholder="例如：想找上周城市音乐节的幕后花絮，特别是最后一场演出。"></textarea><div class="ih-meter"><span>10–120 字，可在下一步选择匿名</span><output>0 / 120</output></div>${buttons('<button class="ih-btn" type="submit">去发布心愿'+glyph('ChevronRight')+'</button>'+go('求瓜心愿墙','先逛心愿墙','ih-quiet'))}</form>`),box('求瓜须知','<p>请勿发布政治、血腥暴力或涉及未成年人的不当内容。避免留下个人联系方式及他人隐私。</p>')+shortcut('求瓜心愿墙','Heart','看看大家正在找什么'));
+    return intro+split(box('投稿流程',`<ol class="ih-steps"><li><b>准备标题和素材</b><p>写清时间、背景与经过，附上公开来源、图片说明和相关视频。</p>${buttons(action('ih-template',glyph('PenLine')+'整理投稿文案','ih-quiet')+clip(pitchTemplate,'复制模板','ih-text'))}</li>
+      <li><b>在 Telegram 找到投稿联系人</b><p>搜索用户名 <strong>@ningzhi001</strong>，核对后再发送材料。</p>${buttons(out('https://t.me/ningzhi001','联系编辑','ih-btn')+clip('@ningzhi001','复制账号'))}</li>
+      <li><b>发送文案与附件</b><p>把整理好的文字和有权使用的图片、视频一起发给联系人。请先遮挡个人隐私信息。</p></li></ol>`),
+      box('投稿联系人',`<div class="ih-person">${glyph('Send')}<div><strong>@ningzhi001</strong><small>Telegram</small></div></div>${out('https://telegram.org/','下载 Telegram')}`)+shortcut('求瓜心愿墙','Heart','查看征集中的心愿'));
+  }
+  function template(){
+    modal('整理投稿文案',`<form data-form="ih-pitch" class="ih-form"><label>选题标题<input name="title" maxlength="100" required placeholder="用一句话概括事件"></label><label>内容说明<textarea name="story" required maxlength="1800" placeholder="事情的时间、背景和主要经过"></textarea></label><label>来源和素材说明<textarea name="source" maxlength="900" placeholder="粘贴公开来源链接，说明图片、视频内容"></textarea></label><p>复制后请在 Telegram 自行发送并添加附件。</p><button type="submit" class="ih-btn">${duplicate}复制投稿文案</button></form>`,'ih-dialog');
+  }
+  function service(name){
+    if(name==='投稿方式')name='求瓜投稿';
+    if(Object.hasOwn(pages,name)){navigate('category',{name:'官方信息',sub:name});return true}
+    const url={'商务合作':business,'官方TG群':channels['官方 TG 群'],'官方推特':channels['官方推特'],'吃瓜 QQ 群':channels['官方 QQ 群']}[name];
+    if(name==='邮箱')modal('联系邮箱',inbox(recovery,''),'ih-dialog');
+    else if(url)modal(name,`<div class="ih-inbox"><b>${url}</b>${buttons(out(url,'打开链接','ih-btn')+clip(url,'复制链接'))}</div>`,'ih-dialog');
+    else return false;
+    return true;
+  }
+  // Keep the fixed H5 controls off tappable rows when scrolling.
+  function placeTools(){
+    const tool=$('#phone-tools');if(!tool)return;
+    const origin=tool.getBoundingClientRect();let top=origin.top;
+    for(const node of [...document.querySelectorAll('.ih-main :is(a,button,summary,textarea),.site-footer :is(a,button)')].reverse()){
+      const r=node.getBoundingClientRect();
+      if(r.width&&r.right>=origin.left-3&&r.bottom>top-4&&r.top<top+origin.height+4)top=r.top-origin.height-6;
+    }
+    if(top<$('#app-scroll').getBoundingClientRect().top+64)top=origin.top;
+    for(const el of tool.children)el.style.transform=`translateY(${Math.round(top-origin.top)}px)`;
+  }
+  document.addEventListener('click',e=>{
+    const d=e.target.closest('[data-action]')?.dataset;
+    if(d?.action==='ih-copy')copy(d.value);
+    if(d?.action==='ih-save')saveCard();
+    if(d?.action==='ih-template')template();
+  });
+  document.addEventListener('input',e=>{
+    if(e.target.id==='ih-query')e.target.form.querySelector('output').textContent=Array.from(e.target.value.trim()).length+' / 120';
+  });
+  document.addEventListener('toggle',e=>{
+    const row=e.target;if(!row.matches?.('.ih-job'))return;
+    if(row.open){
+      const upper=state.mode==='h5'?$('.mobile-header'):$('.compact-header');
+      if(row.getBoundingClientRect().top<upper.getBoundingClientRect().bottom+8||row.getBoundingClientRect().bottom>innerHeight)row.scrollIntoView({block:'start'});
+    }
+    if(state.mode==='h5')placeTools();
+  },true);
+  document.addEventListener('submit',e=>{
+    const form=e.target,kind=form.dataset.form;
+    if(kind==='ih-wish'){
+      e.preventDefault();const value=form.elements.wish.value.trim();
+      if(Array.from(value).length<10){toast('请至少写 10 个字，描述你想找的内容');form.elements.wish.focus();return}
+      wall.startWithDraft(value);
+    }else if(kind==='ih-pitch'){
+      e.preventDefault();const data=new FormData(form),get=k=>data.get(k).trim();
+      if(!get('title')||!get('story'))return toast('请填写标题和内容说明');
+      copy(`选题标题：${get('title')}\n内容说明：${get('story')}`+(get('source')?`\n来源和素材说明：${get('source')}`:''));
+    }
+  });
+  return {active,page,go,service,placeTools};
 })();
 
 </script>
@@ -2078,17 +2415,14 @@ const isOfficial=()=>route==='notice'||route==='category'&&q.get('name')==='官�
 function official(){
   const sub=q.get('sub')||'官方公告';
   if(wall.active())return wall.page();
-  const items={'回家的路':9,'最新地址':9,'关于我们':2,'官方活动':2,'加入我们':6,'求瓜投稿':6};
-  const info={
-    '关于我们':['51视频汇集原创影像、热点资讯、ACG 作品与社区动态。','编辑每天挑选十条作品，创作者也可以在社区分享自己的故事。'],
-    '官方活动':['本期活动：我与城市的一个瞬间','带上「街巷日常」话题，分享你身边的新鲜事。文字、图片和视频都可以参与。'],
-    '加入我们':['欢迎喜欢影像和文字的创作者加入社区。','在 App 里登录后进入社区，用第一条动态介绍自己和喜欢的题材。']
-  };
+  if(infoHub.active())return infoHub.page(sub);
+  const items={'官方活动':2};
+  const info={'官方活动':['本期活动：我与城市的一个瞬间','带上「街巷日常」话题，分享你身边的新鲜事。文字、图片和视频都可以参与。']};
   const id=route==='notice'?Number(q.get('id')):items[sub];
   const article=route!=='notice'&&Object.hasOwn(info,sub)?[sub,...info[sub]]:notices[id];
   return `${categoryNav()}<main class="main official-main">${article?`<div class="breadcrumb">${link('category','‹ 官方公告','brand',noticeParams)}</div><article class="panel article"><h1>${esc(route==='notice'?article[0]:sub)}</h1>
     <div class="article-meta"><span>51视频官方</span>${identity('51视频官方')}<time>12-${String(12-id).padStart(2,'0')}</time></div><div class="article-copy"><p>${article[1]}</p><p>${article[2]}</p></div>
-    <div>${id===9?action('copy-domain','复制永久地址','btn soft'):id===1?link('account','我的关注','btn soft',{tab:'subscriptions'}):id===0||id===6?link('download','下载 App','btn soft',{from:'community'}):link('home','返回首页','btn soft')}</div></article>`:
+    <div>${id===9?infoHub.go('回家的路','查看找回方式','btn soft'):id===1?link('account','我的关注','btn soft',{tab:'subscriptions'}):id===6?infoHub.go('求瓜投稿','查看投稿方式','btn soft'):id===0?link('download','下载 App','btn soft',{from:'community'}):link('home','返回首页','btn soft')}</div></article>`:
     `<div class="section-heading between"><h1>官方公告</h1><small class="muted">共 ${notices.length} 条</small></div><div class="notice-list">${notices.map(([title],i)=>link('notice',`${glyph('Bell')}<strong>${title}</strong><time>12-${String(12-i).padStart(2,'0')}</time>${glyph('ChevronRight')}`,'notice-link',{id:i})).join('')}</div>`}</main>`;
 }
 function postAd(i,extra='feed-ad single-ad'){
@@ -2125,7 +2459,7 @@ function header(){
   if(state.mode==='h5')return `<header class="mobile-header"><div class="mobile-default">${back?action('back','‹ 返回','back-btn'):action('drawer',icon('menu'),'menu-btn','aria-label="打开侧边导航"')}${back?`<h2>${route==='account'?'个人中心':esc(pageLabel())}</h2>`:action('search',icon('search')+'<span>搜索你感兴趣的内容</span>','mobile-search','aria-label="搜索内容"')}${back?link('home','首页','home-btn'):me}</div>
     <div class="mobile-compact">${back?action('back','‹','back-btn','aria-label="返回"'):''}${logo}${menu}${action('search',glyph('Search')+'搜索','mobile-search','aria-label="搜索内容"')}${me}</div></header>`;
   const links=NAV.map(d=>`<div class="nav-item">${link(d.page,esc(d.name)+(d.items?icon('down'):''),'nav-link'+(isNavActive(d)?' active':''),navParams(d))}${d.items?`<div class="nav-menu">${d.items.map(sub=>link(d.page,esc(sub),'',navParams(d,sub))).join('')}</div>`:''}</div>`).join('');
-  if(wall.active())return `<header class="compact-header wish-header"><div class="compact-inner">${logo}<nav aria-label="快捷分类">${links}</nav>${searchBox}${me}</div></header>`;
+  if(wall.active()||infoHub.active())return `<header class="compact-header wish-header"><div class="compact-inner">${logo}<nav aria-label="快捷分类">${links}</nav>${searchBox}${me}</div></header>`;
   return `<header class="site-hero">${bannerArt(false)}<div class="hero-top">${searchBox}<div class="account-entry">${me}</div></div></header>
     <nav class="site-nav" aria-label="主导航"><div class="nav-inner">${links}</div></nav>
     <header class="compact-header" hidden><div class="compact-inner">${logo}<nav aria-label="快捷分类">${links}</nav>${me}</div></header>`;
@@ -2148,6 +2482,7 @@ function syncNavigation(){
   const phone=state.mode==='h5';
   if(phone){
     if(wall.active())wall.placeFab();
+    if(infoHub.active())infoHub.placeTools();
     const threshold=$('.mobile-banner')?.offsetHeight||60,y=scrollYNow();
     $('.mobile-header')?.classList.toggle('condensed',y>=threshold);
     $('#phone-tools').classList.toggle('show',y>=threshold&&y<($('.footer-ads')?.offsetTop||Infinity)-$('#app-scroll').clientHeight+60);
@@ -2199,7 +2534,7 @@ function render(preserve=false){
   app.innerHTML=header()+(routeViews[route]||home)()+(showFooterAds()?footerAds():'')+footer()+(phone?'':tools());
   $('#phone-bar').innerHTML=article&&phone?`<nav class="phone-actions" aria-label="帖子互动">${actionButtons(currentPost())}</nav>`:'';
   $('#phone-tools').innerHTML=phone?tools(true):'';
-  $('#page-jump').value=route==='search'?(q.has('trends')?'search?trends=1':q.get('q')==='城柿夜航'?'search?q=城柿夜航':'search'):route==='account'&&q.get('tab')==='history'?'account?tab=history':route==='category'?(wall.active()?'category?name=官方信息&sub=求瓜心愿墙':isOfficial()?jumps.notice:q.get('name')==='每日推荐'?'category?name=每日推荐':q.get('name')==='精品导航'?'products':'home'):jumps[route]||route;
+  $('#page-jump').value=route==='search'?(q.has('trends')?'search?trends=1':q.get('q')==='城柿夜航'?'search?q=城柿夜航':'search'):route==='account'&&q.get('tab')==='history'?'account?tab=history':route==='category'?(wall.active()||infoHub.active()?'category?name=官方信息&sub='+q.get('sub'):isOfficial()?jumps.notice:q.get('name')==='每日推荐'?'category?name=每日推荐':q.get('name')==='精品导航'?'products':'home'):jumps[route]||route;
   document.title=(article?currentPost().detailTitle||currentPost().title:route==='discussion'?currentDiscussion().title||'社区详情':pageLabel())+' · 51视频';
   if($('#demo-player')){updatePlayback();if(state.playing){state.playing=false;startPlayback()}}
   startBanner();pairAds();if(wall.active()&&!preserve)wall.onEntry();if(preserve)scrollToY(y);syncNavigation();
