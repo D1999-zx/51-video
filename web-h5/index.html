@@ -1043,11 +1043,9 @@ body.h5 .ih-entry h3,body.h5 .ih-job summary b,body.h5 .ih-steps b{font-size:15p
 .ev-tabs,.ev-tabs a,.ev-flags,.ev-tag,.ev-kicker,.ev-kicker b,.ev-meta,.ev-date,.ev-count,.ev-actions,.ev-primary,.ev-light,.ev-foot,.ev-foot b,.ev-pick,.ev-back,.ev-signature,.ev-commands,.ev-record-status,.ev-controls,.ev-submit{display:flex;align-items:center}
 .ev-tabs{border-bottom:1px solid #dbe3e6;gap:26px;margin:8px 0 22px}
 .ev-tabs a{gap:6px;min-height:48px;font-size:15px;color:#596770;position:relative;white-space:nowrap}
-.ev-tabs a:last-child{margin-left:auto}
 .ev-tabs a[aria-current],.ev-tabs a:hover,.ev-back:hover{color:var(--ev-green);font-weight:600}
 .ev-tabs [aria-current]:after{content:'';height:3px;border-radius:2px;background:var(--brand);position:absolute;bottom:-1px;left:0;right:0}
 .ev-tabs small{color:inherit;font-size:12px;opacity:.9}
-.ev-tabs .glyph{width:16px;height:16px}
 .ev-art,.ev-scene{position:relative;overflow:hidden;isolation:isolate}
 .ev-art{aspect-ratio:1.8}
 .ev-scene .ev-art,.ev-art>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -1094,7 +1092,7 @@ body.h5 .ih-entry h3,body.h5 .ih-job summary b,body.h5 .ih-steps b{font-size:15p
 .ev-content h2{font-size:17px;line-height:1.5;margin:5px 0 8px}
 .ev-content .ev-date{margin-bottom:14px}
 .ev-foot{margin-top:auto;border-top:1px solid #edf0f2;justify-content:space-between;width:100%;gap:6px;flex-wrap:wrap;padding-top:13px}
-.ev-foot b{color:var(--ev-green);font-size:13px;gap:2px}
+.ev-foot b{margin-left:auto;color:var(--ev-green);font-size:13px;gap:2px}
 .ev-empty{text-align:center;padding:54px 18px;border-radius:16px;background:white}
 .ev-empty>.glyph{width:40px;height:40px;color:var(--brand)}
 .ev-empty :is(h1,h2){margin:16px 0 22px;font-size:19px}
@@ -1164,7 +1162,7 @@ body.h5 .ih-entry h3,body.h5 .ih-job summary b,body.h5 .ih-steps b{font-size:15p
   .ev-heading h1{font-size:22px}
   .ev-tabs{gap:0;justify-content:space-between;margin:4px 0 14px}
   .ev-tabs a{font-size:13px;min-height:42px;gap:3px}
-  .ev-tabs a:last-child{margin-left:0}.ev-tabs a small,.ev-tabs .glyph{display:none}
+  .ev-tabs a small{display:none}
   .ev-feature{grid-template-columns:minmax(0,1fr);margin-bottom:14px}
   .ev-feature .ev-scene{min-height:0;aspect-ratio:2.3}
   .ev-copy{padding:15px;gap:6px}
@@ -2384,7 +2382,7 @@ const eventHub=(()=>{
   const clock=()=>new Date(Date.now()+8*3600000).toISOString().slice(0,10);
   const day=(base,offset)=>new Date(Date.parse(base)+offset*86400000).toISOString().slice(0,10);
   const stage=e=>clock()<e.start?'soon':clock()>e.end?'past':'live';
-  const labels={all:'全部活动',live:'进行中',soon:'即将开始',past:'已结束',mine:'我的活动'};
+  const labels={all:'全部活动',live:'进行中',soon:'即将开始',past:'已结束'};
   const themes={city:'城市影像',vinyl:'音乐现场',camera:'镜头故事',gift:'福利特辑',space:'灵感星球',book:'阅读时光',mountain:'山野旅行'};
   const types=['摄影征集','视频创作','话题互动','社区福利','故事征集','线上分享','其他活动'];
   const dateRange=e=>`${e.start.replaceAll('-','.')} – ${(e.start.slice(0,4)===e.end.slice(0,4)?e.end.slice(5):e.end).replaceAll('-','.')}`;
@@ -2392,8 +2390,8 @@ const eventHub=(()=>{
     ['city','我与城市的一个瞬间',0,-12,17,3286,'记录街巷日常，分享一张照片背后的故事。','清晨的第一班车、雨后亮起的招牌，或是每天路过的那家小店。选一个让你驻足的瞬间，告诉大家这座城市对你意味着什么。','用手机或相机记录一个城市瞬间，照片或短视频均可。\n在 App 社区带上 #街巷日常，写下拍摄地点和背后的故事。','入选作品将在「每日推荐」集中展示。'],
     ['vinyl','把这首歌拍成 15 秒',1,-5,9,1268,'用一段短片，拍出你听到的画面。','从最喜欢的旋律开始，用一次转场或一组有节奏的镜头，拍下你心里的音乐现场。','选择一段有权使用的音乐，剪辑约 15 秒的短片。\n在 App 社区添加 #听见画面，写下歌名与创作灵感。','优秀短片将收录进本期混剪合辑。'],
     ['camera','周末随手拍挑战',2,-4,4,862,'晒出你的周末，和同好交换生活灵感。','不用特意出远门。早餐、散步路线、和朋友的一盘棋，都是这次想收集的周末片段。','挑选一至三张本周末拍摄的原创照片。\n在 App 社区带上 #周末日常，向大家推荐你的周末计划。','精选分享将登上社区话题推荐位。'],
-    ['gift','七日签到福利周',3,2,8,524,'每天相约社区，点亮七枚纪念印章。','连续七天记录一件当天的小事，把平凡的一周装进自己的纪念册。','活动开始后，在 App 社区找到 #七日签到。\n每天分享一条原创日常，连续七天完成签到。','完成七天签到可获得本期纪念徽章。'],
-    ['space','下一幕，由你来写',4,6,20,305,'用三句话，给故事续写一个新结局。','如果一觉醒来，整座城市只剩下一盏灯，接下来会发生什么？我们想看看你的想象力。','以最后一盏灯为起点，用三句话写出后续。\n在 App 社区带上 #下一幕，发布你的原创结局。','入选故事将由创作团队改编为短剧分镜。'],
+    ['gift','七日签到福利周',3,2,8,0,'每天相约社区，点亮七枚纪念印章。','连续七天记录一件当天的小事，把平凡的一周装进自己的纪念册。','活动开始后，在 App 社区找到 #七日签到。\n每天分享一条原创日常，连续七天完成签到。','完成七天签到可获得本期纪念徽章。'],
+    ['space','下一幕，由你来写',4,6,20,0,'用三句话，给故事续写一个新结局。','如果一觉醒来，整座城市只剩下一盏灯，接下来会发生什么？我们想看看你的想象力。','以最后一盏灯为起点，用三句话写出后续。\n在 App 社区带上 #下一幕，发布你的原创结局。','入选故事将由创作团队改编为短剧分镜。'],
     ['book','深夜书单交换会',5,-25,-3,1492,'和 1,492 位读者一起，交换睡前的好故事。','这场书单交换从一本枕边书开始。有人带来了短篇小说，也有人用旅行随笔陪伴陌生人度过睡前的一小时。','选一本近期读完的书，写下推荐理由。\n在社区 #深夜书单 分享你的阅读感受。','本期精选书单已整理完毕，感谢每一位分享阅读体验的朋友。'],
     ['mountain','山海之间的秋天',0,-43,-12,2184,'从山顶到海岸，回看大家镜头里的秋色。','沿着大家的足迹，我们看过林间升起的晨雾、海边落下的夕阳，也看见了藏在日常里的秋意。','拍摄旅途中的自然风景。\n在社区 #山海之间 留下旅行地点和拍摄手记。','本期共收到来自 2,184 位参与者的旅行故事，精选片段已收录至秋日影像合辑。']
   ];
@@ -2401,8 +2399,13 @@ const eventHub=(()=>{
   const init=()=>({featured:'city',items:seed.map(([id,title,type,start,end,count,summary,body,steps,reward])=>({id,title,type:types[type],theme:id,start:day(clock(),start),end:day(clock(),end),count,summary,body,steps,reward,visible:true}))});
   let catalog=read(storeKey,null);
   if(!catalog||!Array.isArray(catalog.items)){catalog=init();save(storeKey,catalog)}
-  let joined=read('event-entries',{});
-  const entry=e=>joined[e.id];
+  const joined=read('event-entries',{});
+  // Older demos stored entries from before the opening date alongside registrations.
+  for(const e of catalog.items){
+    if(joined[e.id]<e.start)delete joined[e.id];
+    if(e.id==='gift'||e.id==='space')e.count=0;
+  }
+  const entry=e=>stage(e)!=='soon'&&joined[e.id]>=e.start&&joined[e.id]<=e.end;
   const byId=id=>catalog.items.find(e=>e.id===id);
   const visible=()=>catalog.items.filter(e=>e.visible);
   const current=()=>visible().find(e=>e.id===q.get('event'));
@@ -2410,11 +2413,11 @@ const eventHub=(()=>{
   const filter=()=>Object.hasOwn(labels,q.get('status'))?q.get('status'):'all';
   const urlParams=(status,id)=>({...params,...(status==='all'?{}:{status}),...(id?{event:id}:{})});
   const url=(status,id)=>href('category',urlParams(status,id));
-  const back=()=>`<a class="ev-back" href="${url(filter())}">${glyph('ChevronRight')}返回${filter()==='mine'?'我的活动':'活动列表'}</a>`;
+  const back=()=>`<a class="ev-back" href="${url(filter())}">${glyph('ChevronRight')}返回活动列表</a>`;
   const calendar='<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v5m10-5v5M3 11h18"/></svg>';
   const tag=e=>`<span class="ev-tag ev-${stage(e)}">${labels[stage(e)]}</span>`;
   const dates=e=>`<span class="ev-date">${calendar}${dateRange(e)}</span>`;
-  const members=e=>`<span class="ev-count">${glyph('Users')}${fmt(e.count+Number(!!entry(e)))} 人${stage(e)==='soon'?'预约':'参与'}</span>`;
+  const members=e=>stage(e)==='soon'?'':`<span class="ev-count">${glyph('Users')}${fmt(e.count+Number(entry(e)))} 人参与</span>`;
   const symbol=(key,x,y,size)=>`<g transform="translate(${x} ${y})" color="white">${glyph(key).replace('class="glyph"',`width="${size}" height="${size}"`).replace('stroke-width="2"','stroke-width="1.6"')}</g>`;
   // Local cover illustrations use a shared 360 × 200 artboard.
   let art;
@@ -2443,34 +2446,39 @@ const eventHub=(()=>{
     return visible().sort((a,b)=>rank[stage(a)]-rank[stage(b)] || (stage(a)==='soon'?a.start.localeCompare(b.start):stage(a)==='past'?b.end.localeCompare(a.end):b.start.localeCompare(a.start)));
   }
   const featured=items=>items.find(e=>e.id===catalog.featured&&stage(e)!=='past');
-  const mineLabel=e=>stage(e)==='past'?'已参加':stage(e)==='soon'?'已预约':'已报名';
-  const status=(e)=>`<div class="ev-flags">${tag(e)}<span>${esc(e.type)}</span>${entry(e)?`<strong>${glyph('Check')}${mineLabel(e)}</strong>`:''}</div>`;
+  const joinedLabel=e=>stage(e)==='past'?'已参加':'已报名';
+  const viewLabel=e=>stage(e)==='past'?'活动回顾':stage(e)==='soon'?'查看预告':'查看详情';
+  const status=(e)=>`<div class="ev-flags">${tag(e)}<span>${esc(e.type)}</span>${entry(e)?`<strong>${glyph('Check')}${joinedLabel(e)}</strong>`:''}</div>`;
   function spotlight(e,detail=false){
     const heading=detail?'h1':'h2';
     const content=`<div class="ev-scene">${cover(e)}${detail?'':`<span class="ev-pick">${glyph('Star')}本期主推</span>`}</div>
       <div class="ev-copy">${status(e)}<${heading}>${esc(e.title)}</${heading}><p>${esc(e.summary)}</p>
         <div class="ev-meta">${dates(e)}${members(e)}</div>
-        ${detail?joinBar(e):`<span class="ev-primary">${stage(e)==='past'?'活动回顾':'查看详情'}${glyph('ChevronRight')}</span>`}</div>`;
+        ${detail?joinBar(e):`<span class="ev-primary">${viewLabel(e)}${glyph('ChevronRight')}</span>`}</div>`;
     return detail?`<section class="ev-feature ev-detail">${content}</section>`:`<a class="ev-feature" href="${url(filter(),e.id)}">${content}</a>`;
   }
   function card(e){
     return `<a class="ev-card" href="${url(filter(),e.id)}"><div class="ev-scene">${cover(e)}${tag(e)}</div>
-      <div class="ev-content"><div class="ev-kicker">${esc(e.type)}${entry(e)?`<b>${glyph('Check')}${mineLabel(e)}</b>`:''}</div><h2>${esc(e.title)}</h2>
-      ${dates(e)}<div class="ev-foot">${members(e)}<b>${stage(e)==='past'?'活动回顾':stage(e)==='soon'?'查看预告':'查看详情'}${glyph('ChevronRight')}</b></div></div></a>`;
+      <div class="ev-content"><div class="ev-kicker">${esc(e.type)}${entry(e)?`<b>${glyph('Check')}${joinedLabel(e)}</b>`:''}</div><h2>${esc(e.title)}</h2>
+      ${dates(e)}<div class="ev-foot">${members(e)}<b>${viewLabel(e)}${glyph('ChevronRight')}</b></div></div></a>`;
   }
   function listing(){
     const all=ordered(),s=filter(),hero=s==='all'?featured(all):null;
-    const subset=key=>all.filter(e=>key==='all'||(key==='mine'?entry(e):stage(e)===key));
+    const subset=key=>all.filter(e=>key==='all'||stage(e)===key);
     const items=subset(s).filter(e=>e!==hero);
-    const tabs=Object.entries(labels).map(([k,label])=>`<a href="${url(k)}" ${s===k?'aria-current="page"':''}>${k==='mine'?glyph('Bookmark'):''}${label}<small>${subset(k).length}</small></a>`).join('');
+    const tabs=Object.entries(labels).map(([k,label])=>`<a href="${url(k)}" ${s===k?'aria-current="page"':''}>${label}<small>${subset(k).length}</small></a>`).join('');
     return `<div class="ev-heading"><h1>官方活动</h1></div><nav class="ev-tabs" aria-label="筛选活动">${tabs}</nav>
-      ${hero?spotlight(hero):''}${items.length?`<div class="ev-grid">${items.map(card).join('')}</div>`:hero?'':`<div class="ev-empty">${glyph('Bookmark')}<h2>${s==='mine'?'还没有报名或预约的活动':'暂无'+(s==='all'?'':labels[s]+'的')+'活动'}</h2>${s!=='all'?`<a class="ev-primary" href="${url('all')}">浏览全部活动</a>`:''}</div>`}`;
+      ${hero?spotlight(hero):''}${items.length?`<div class="ev-grid">${items.map(card).join('')}</div>`:hero?'':`<div class="ev-empty">${glyph('Bookmark')}<h2>暂无${s==='all'?'':labels[s]+'的'}活动</h2>${s!=='all'?`<a class="ev-primary" href="${url('all')}">浏览全部活动</a>`:''}</div>`}`;
   }
   function joinBar(e){
-    const soon=stage(e)==='soon';
-    return `<div class="ev-actions">${stage(e)==='past'?'':action('event-join',entry(e)?(soon?'取消预约':'取消报名'):soon?glyph('Bell')+'预约活动':'立即报名',entry(e)?'ev-light':'ev-primary')}
-      ${entry(e)&&!soon&&stage(e)!=='past'?link('download','前往 App 参与','ev-primary'):''}
-      ${e.id.startsWith('local-')?'':action('share',glyph('Send')+'分享','ev-light')}</div>`;
+    const buttons=[];
+    if(stage(e)==='live'){
+      const registered=entry(e);
+      buttons.push(action('event-join',registered?'取消报名':'立即报名',registered?'ev-light':'ev-primary'));
+      if(registered)buttons.push(link('download','前往 App 参与','ev-primary'));
+    }
+    if(!e.id.startsWith('local-'))buttons.push(action('share',glyph('Send')+'分享','ev-light'));
+    return buttons.length?'<div class="ev-actions">'+buttons.join('')+'</div>':'';
   }
   function detail(e){
     if(!e)return `${back()}<section class="ev-empty"><h1>活动暂未开放或已下架</h1><a class="ev-primary" href="${url('all')}">浏览其他活动</a></section>`;
@@ -2486,16 +2494,16 @@ const eventHub=(()=>{
     return `<div class="ev-surface">${q.has('event')?detail(current()):listing()}</div>`;
   }
   function join(){
-    const e=current();if(!e||stage(e)==='past')return;
-    const op=stage(e)==='soon'?'预约':'报名',cancel=!!entry(e);
-    modal((cancel?'取消':'确认')+op,`<div class="ev-confirm"><h3>${esc(e.title)}</h3>${dates(e)}<p>${cancel?'取消后，该活动会从「我的活动」中移除。':`确认${op}后，可在「我的活动」中查看${op}记录。${op==='报名'?'请按详情页的参与方式完成活动。':''}`}</p>
-      <div class="ev-actions">${action('close','返回','ev-light')}${action('event-confirm',cancel?'确认取消':'确认'+op,'ev-primary',`data-id="${esc(e.id)}" data-cancel="${cancel}"`)}</div></div>`,'ev-dialog');
+    const e=current();if(!e||stage(e)!=='live')return;
+    const cancel=entry(e);
+    modal(cancel?'取消报名':'确认报名',`<div class="ev-confirm"><h3>${esc(e.title)}</h3>${dates(e)}<p>${cancel?'确定取消报名吗？活动结束前可重新报名。':'报名后，请按照活动详情中的参与方式完成活动。'}</p>
+      <div class="ev-actions">${action('close','返回','ev-light')}${action('event-confirm',cancel?'确认取消':'确认报名','ev-primary',`data-id="${esc(e.id)}" data-cancel="${cancel}"`)}</div></div>`,'ev-dialog');
   }
   function confirmJoin(d){
-    const e=current();if(!e||e.id!==d.id||stage(e)==='past')return;
+    const e=current();if(!e||e.id!==d.id||stage(e)!=='live')return;
     const cancel=d.cancel==='true';
     if(cancel)delete joined[e.id];else joined[e.id]=clock();
-    save('event-entries',joined);closeModal();render(true);toast((cancel?'已取消':'已成功')+(stage(e)==='soon'?'预约':'报名'));
+    save('event-entries',joined);closeModal();render(true);toast(cancel?'已取消报名':'报名成功');
   }
   function manage(){
     const top=featured(ordered());
