@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>头像气泡 · 抽屉收起动效</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      background-color: #f6f8fc;
+      background-image: radial-gradient(#dce1ec 0.8px, transparent 0.9px);
+      background-size: 18px 18px;
+      background-position: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+    .greeting {
+      --diameter: 64px;
+      --ink: #202335;
+      position: relative;
+      width: max-content;
+      filter: drop-shadow(0 9px 13px #25305021) drop-shadow(0 2px 3px #25305014);
+      pointer-events: none;
+    }
+    .window {
+      display: block;
+      overflow: hidden;
+      border-radius: var(--diameter);
+    }
+    .message {
+      height: var(--diameter);
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+      padding: 0 calc(var(--diameter) + 11px) 0 24px;
+      font-size: 17px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #fff;
+      background: var(--ink);
+      border-radius: var(--diameter);
+      will-change: transform;
+    }
+    /* Only the message moves. The avatar masks it and keeps its own touch target. */
+    .avatar {
+      position: absolute;
+      top: 0;
+      right: 0;
+      margin: 0;
+      width: var(--diameter);
+      height: var(--diameter);
+      padding: 3px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--ink);
+      color: inherit;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .avatar:focus-visible { outline: 3px solid #5650db; outline-offset: 5px; }
+    .avatar svg { display: block; width: 100%; height: 100%; border-radius: 50%; }
+    .avatar:active svg { opacity: .88; }
+    @media (max-width: 310px) {
+      .greeting { --diameter: 54px; }
+      .message { padding-left: 18px; padding-right: calc(var(--diameter) + 7px); font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="greeting" aria-label="客服问候">
+    <span class="window"><span class="message" id="message">嗨，需要帮忙吗？</span></span>
+    <button type="button" class="avatar" aria-label="重播问候动画" aria-controls="message">
+      <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="120" height="120" fill="#ffcb63"/>
+        <path d="M13 62Q18 62 20 53Q21 62 28 62Q21 64 20 71Q18 64 13 62M93 22Q99 21 100 14Q101 21 107 22Q101 23 100 30Q99 23 93 22" fill="#fff8ce"/>
+        <path fill="#302332" d="M28 58C24 32 36 13 62 13C93 12 99 37 97 62C96 76 104 79 105 87C106 103 81 108 57 106C31 107 13 97 20 83C23 77 29 71 28 58Z"/>
+        <path d="M17 125C21 101 35 97 50 93L69 92C87 96 103 103 105 125" fill="#7564ec"/>
+        <path d="M40 97Q55 87 77 96L68 116L58 108L48 116Z" fill="#faf5ff"/>
+        <path d="M49 81V96Q58 110 68 96V81" fill="#ffbf94"/>
+        <path d="M49 87L49 95Q59 99 68 89V85" fill="#ed906e"/>
+        <path d="M34 56C21 51 24 73 36 72M83 56C98 49 96 73 83 72" fill="#f4aa89"/>
+        <path d="M33 51C34 30 44 25 61 26C83 28 89 45 85 66Q84 91 57 92C40 90 32 80 32 65Z" fill="#ffd2ab"/>
+        <path d="M30 56C26 42 35 20 58 19C84 17 95 37 89 61C80 54 75 44 73 37C68 44 61 49 48 50Q55 45 57 39Q46 52 30 56" fill="#302332"/>
+        <path d="M37 38C43 28 55 23 65 25M74 26Q81 28 85 35" fill="none" stroke="#57404a" stroke-width="3.4" stroke-linecap="round"/>
+        <path d="M39 57Q43 54 48 56M64 56Q69 53 74 56" fill="none" stroke="#633d38" stroke-width="2.4" stroke-linecap="round"/>
+        <g fill="#312333"><ellipse cx="44" cy="64" rx="3.1" ry="4.5"/><ellipse cx="69" cy="64" rx="3.1" ry="4.5"/></g>
+        <g fill="#fff"><circle cx="45" cy="62.3" r="1.1"/><circle cx="70" cy="62.3" r="1.1"/></g>
+        <g fill="#fa907b" opacity=".74"><ellipse cx="39.5" cy="71" rx="5.5" ry="3.1"/><ellipse cx="74" cy="71" rx="5.5" ry="3.1"/></g>
+        <path d="M55 66L53.5 70L56.5 70" stroke="#dd8b69" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M49 75Q56 78 64 74Q62 83 56 83Q51 83 49 75" fill="#842f38"/>
+        <path d="M52 81Q56 77 61 80Q56 86 52 81" fill="#ff7c76"/>
+        <path d="M26 58C20 -4 103 -4 96 58" fill="none" stroke="#5142b9" stroke-width="7"/>
+        <path d="M26 56C21 -3 101 -4 96 56" fill="none" stroke="#fff9ed" stroke-width="4"/>
+        <rect x="20" y="52" width="12" height="23" rx="6" fill="#fff9ee"/>
+        <rect x="27" y="51" width="6" height="25" rx="3" fill="#7263eb"/>
+        <path d="M95 69C95 83 83 86 70 85" fill="none" stroke="#5142a7" stroke-width="4" stroke-linecap="round"/>
+        <rect x="85" y="51" width="15" height="25" rx="7.5" fill="#7564ec"/>
+        <rect x="90" y="52" width="12" height="23" rx="6" fill="#fff9ee"/>
+        <rect x="65" y="81.5" width="12" height="7" rx="3.5" fill="#3d3354"/>
+      </svg>
+    </button>
+  </main>
+  <script>
+    const message = document.querySelector('.message');
+    const avatar = document.querySelector('.avatar');
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const hold = 3000;
+    const slide = 560;
+    const tucked = 'translateX(calc(100% - var(--diameter) + 1px))';
+    let motion;
+
+    function play(replaying = false) {
+      const start = getComputedStyle(message).transform;
+      const reveal = replaying && !reduceMotion.matches && start !== 'none' ? 360 : 0;
+      const close = reduceMotion.matches ? 1 : slide;
+      const duration = reveal + hold + close;
+      const frames = [
+        { transform: 'translateX(0)', offset: reveal / duration },
+        { transform: 'translateX(0)', offset: (reveal + hold) / duration, easing: 'cubic-bezier(.57, 0, .23, 1)' },
+        { transform: tucked, offset: 1 }
+      ];
+      if (reveal) frames.unshift({ transform: start, offset: 0, easing: 'cubic-bezier(.2, .72, .24, 1)' });
+      motion?.cancel();
+      motion = message.animate(frames, { duration, fill: 'forwards' });
+    }
+
+    avatar.addEventListener('click', () => play(true));
+    document.addEventListener('visibilitychange', () => {
+      if (!motion || motion.playState === 'finished') return;
+      if (document.hidden) motion.pause();
+      else motion.play();
+    });
+    requestAnimationFrame(() => play());
+  </script>
+</body>
+</html>
