@@ -1508,6 +1508,55 @@ body.h5 .perk-dialog{width:min(100%,366px);padding:22px 18px}body.h5 .perk-dialo
 @media(max-width:359px){body.h5 .member-directory .perk-link{padding-left:9px;background-size:30%,auto,auto;background-position:right 3px center,center,center}.perk-link strong{font-size:14px}.perk-link small{font-size:11px}}
 
 </style>
+  <style>
+/* Account identity and a direct link to the wallet. */
+.vip-plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+.vip-lifetime{display:flex;align-items:center;gap:8px;padding:17px 14px;margin-top:12px;background:#fff6e3;border-radius:12px;color:#855814;font-weight:600}
+.member-profile{flex:none}
+body.h5 .member-directory .member-profile{border:1px solid #ccebe2;border-radius:16px;padding:15px 15px 14px;background:radial-gradient(ellipse at 100% 0%,#d1f6eb,transparent 70%),linear-gradient(120deg,#e9faf5,#fff)}
+body.h5 .member-directory .center-owner{background:none;border:none;padding:0}
+.owner-assets{display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center;border-top:1px solid #cce9e2;margin-top:14px;padding-top:13px;color:#123e38}
+body.h5 .owner-assets a.owner-coins{padding:0 8px 0 1px;align-items:flex-start;gap:4px;line-height:1.2;font-size:13px;border-radius:0}
+.owner-coins span,.tier-name{display:flex;align-items:center;gap:5px;font-weight:600}
+.owner-coins i{display:grid;place-items:center;border-radius:50%;width:17px;height:17px;color:#935218;background:#ffda75;box-shadow:inset 0 0 0 1px #eaa637;font:bold 10px Arial}
+.owner-coins .glyph,.profile-tier .tier-name:after{width:14px;height:14px;color:#508b80}
+.owner-coins b{font-size:24px;font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.profile-tier{display:grid;gap:6px;text-align:left;width:100%;color:#165448;font-size:13px;line-height:1.3;background:#f0f8f6;border-radius:9px;padding:9px 10px;margin-top:6px}
+.profile-tier .tier-name:after{content:'';width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin-left:1px}
+.owner-assets .profile-tier{margin:0;background:none;border-radius:0;border-left:1px solid #c5e6dd;padding:0 0 0 17px}
+.profile-tier:hover,.owner-coins:hover{color:#008873}.profile-tier small,.growth-level small,.weekly-perk small,.invite-bonus small{font-size:12px;color:#52716d;display:block}
+.tier-name .glyph{width:17px;height:17px;color:#00816d}.xp-track{display:block;background:#cde6e0;height:5px;border-radius:8px;overflow:hidden}.xp-track i{display:block;background:linear-gradient(90deg,#00927b,#21ba97);height:100%;border-radius:inherit}
+body.h5 .member-directory .center-section:has(>a:nth-of-type(3)):not(:has(>a:nth-of-type(4))){grid-template-columns:repeat(3,minmax(0,1fr))}
+/* Tasks and level rewards */
+.growth-panel{margin-top:14px}.growth-panel h3 small{color:#00816d;font-size:13px;margin-left:4px;font-weight:500}
+.level-wrap{margin:15px 0 16px;border-radius:13px;background:linear-gradient(115deg,#ecfbf6,#e2f6f2);padding:15px 16px;color:#12443c}
+.growth-level .between{font-size:13px;color:#126156}.growth-level .tier-name{font-size:15px}.growth-level .xp-track{margin:10px 0 7px;height:6px}
+.weekly-perk,.task-list li,.invite-bonus,.task-return{display:flex;align-items:center;gap:10px;font-size:14px}
+.weekly-perk,.invite-bonus,.task-return{justify-content:space-between}.weekly-perk{margin-top:12px;padding-top:12px;border-top:1px solid #cce8e1}
+.weekly-perk small,.task-list small,.invite-bonus small{margin-top:3px;display:block;line-height:1.5}
+.task-list li{padding:13px 0}.task-list li+li{border-top:1px solid var(--line)}.task-list li>i{display:grid;place-items:center;background:#e9f8f4;color:#07836f;width:38px;height:38px;flex:none;border-radius:12px}.task-list .glyph{width:20px;height:20px}.task-list small{font-size:12px;color:#007966}.task-list small b{color:#9a5a09;font-weight:500;margin-left:5px}
+.task-btn,.task-done{display:inline-flex;align-items:center;justify-content:center;gap:3px;margin-left:auto;flex:none;min-height:36px;min-width:75px;padding:7px 12px;background:#e6f7f2;border-radius:20px;font-size:13px;font-weight:600;line-height:1.45;color:#007460}
+.weekly-perk .task-btn,.invite-bonus .task-btn{background:#007f6b;color:white}.task-btn:not(:disabled):hover{background:#006a59;color:white}
+.task-done,.weekly-perk .task-btn:disabled{color:#56726c;background:transparent;font-weight:500;opacity:1;padding:5px}.task-done .glyph,.task-btn .glyph{width:15px;height:15px}
+.growth-panel p{font-size:12px;color:var(--dim);line-height:1.7}.reward-page .vip-invite+.reward-log{margin-top:18px}
+.invite-bonus,.task-return{padding:13px;margin-bottom:13px;border-radius:10px;background:#eff9f6;color:#165448}.task-return{font-size:13px;--deep:#006c5b;flex-wrap:wrap;gap:4px;margin-top:14px;line-height:1.5}
+.level-dialog .growth-level{padding:15px 16px;background:#edf9f5;border-radius:12px}.level-table{width:100%;border-collapse:collapse;margin:12px auto 0;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
+.level-table th,.level-table td{padding:12px 8px;font-weight:500}.level-table tr{border-bottom:1px solid #edf0f0}.level-table thead th{color:#657a80;font-size:13px}.level-table th:first-child{text-align:left}.level-table [aria-current=true]{color:#006e5c;background:#e9faf4}.level-table [aria-current=true]>*{font-weight:700}.level-dialog .weekly-perk{border:0;padding:6px 0}.dialog.level-dialog p{font-size:13px;line-height:1.7;margin:10px 0 18px}
+body.h5 .level-dialog{max-width:370px;padding:22px 16px}.level-dialog h2{font-size:20px}
+@media(max-width:380px){.level-table th,.level-table td{font-size:13px;padding:11px 4px}.level-table thead th{font-size:12px}.task-list li{gap:7px}.task-list li>i{width:34px;height:34px}.task-list small b{margin-left:1px}.invite-bonus{padding:10px}.invite-bonus .task-btn{padding-inline:9px}}
+/* Logged-out preview: no member name, IDs, balance or counts. */
+.guest-center{container-type:inline-size;padding:clamp(16px,2vw,28px)}
+.guest-hero{padding:32px 26px;display:flex;align-items:center;gap:18px;border-radius:16px;background:radial-gradient(ellipse at 98% -40%,#bcf0df 38%,transparent 38.3%),radial-gradient(ellipse at 110% 128%,#c9f4e7 35%,transparent 35.5%),linear-gradient(115deg,#ecfbf7,#d7f6ed);color:#11463f}
+.guest-icon{flex:none;display:grid;place-items:end center;background:white;width:72px;height:72px;border-radius:50%;border:3px solid white;color:#8ac9ba;overflow:hidden;box-shadow:0 3px 14px #00887510}.guest-icon svg{width:88%;margin-bottom:-2px}
+.guest-hero h1{font-size:22px;line-height:1.4}.guest-hero p{font-size:14px;margin-top:5px;color:#4f716a;line-height:1.6}
+.guest-actions{display:flex;gap:10px;margin-left:auto}.guest-actions .btn{min-height:42px;font-size:14px;border-radius:10px;padding:10px 18px;background:#00836e;color:white}.guest-actions .white{background:white;color:#007562;border-color:#d2e9e4}
+.guest-features{display:grid;grid-template-columns:repeat(6,1fr);padding:26px 0;gap:12px 0}.guest-features button,.guest-help{display:flex;flex-direction:column;gap:9px;align-items:center;justify-content:center;padding:10px 4px;font-size:14px;line-height:1.5;color:#354e4b;border-radius:10px}
+.guest-features button:hover,.guest-help:hover{background:#eef9f6}.guest-features .glyph,.guest-features .ico{color:#008570;width:25px;height:25px}.guest-features [data-service=vip] .glyph{color:#ad7529}
+.guest-help{border-top:1px solid #e9f0ef;flex-direction:row;border-radius:0;padding:19px 8px 4px;color:#007a68}.guest-help .glyph{width:19px;height:19px}.guest-help .glyph:last-child{width:15px;height:15px}
+@container (max-width:670px){.guest-hero{flex-direction:column;text-align:center;gap:14px;padding:30px 12px}.guest-actions{margin:4px 0 0}.guest-hero h1{font-size:20px}.guest-hero p{font-size:13px}.guest-features{grid-template-columns:repeat(3,1fr);padding:18px 0}.guest-features button{font-size:13px}}
+body.h5 .guest-center{padding:12px 12px 18px}.guest-main .guest-help{min-height:44px}
+
+</style>
 </head>
 <body>
   <div class="demo-chrome">
@@ -1522,7 +1571,7 @@ body.h5 .perk-dialog{width:min(100%,366px);padding:22px 18px}body.h5 .perk-dialo
       <option value="community">社区</option><option value="discussion?id=c2">社区详情</option><option value="acg">ACG</option>
       <option value="category?name=官方信息&sub=官方公告">官方公告</option><option value="category?name=官方信息&sub=官方活动">官方活动</option><option value="category?name=官方信息&sub=回家的路">回家的路</option><option value="category?name=官方信息&sub=最新地址">最新地址</option><option value="category?name=官方信息&sub=关于我们">关于我们</option><option value="category?name=官方信息&sub=加入我们">加入我们</option><option value="category?name=官方信息&sub=求瓜投稿">求瓜投稿</option>
       <option value="category?name=官方信息&sub=求瓜心愿墙">求瓜心愿墙</option><option value="products">精品导航</option>
-      <option value="download">下载 App</option><option value="account">个人中心</option><option value="account?tab=history">浏览历史</option>
+      <option value="download">下载 App</option><option value="account">个人中心</option><option value="account?tab=guest">个人中心（未登录）</option><option value="account?tab=history">浏览历史</option>
       <optgroup label="互动与服务">
         <option value="ranking?period=day">日榜 · 往期回看</option><option value="search?q=海">分类搜索</option>
         <option value="support">在线客服</option><option value="account?tab=messages">我的消息</option>
@@ -1649,7 +1698,7 @@ function parseRoute(){if($('#toast').dataset.origin!==location.hash)$('#toast').
   }
   if(route==='account'){
     const tab=q.get('tab'),phone=state.mode==='h5';
-    if(!SERVICES.some(s=>s[0]===tab)||(phone&&tab==='groups')){
+    if((tab!=='guest'&&!SERVICES.some(s=>s[0]===tab))||(phone&&tab==='groups')){
       q=new URLSearchParams(phone?{}:{tab:'wallet'});
       history.replaceState(history.state,'',href('account'));
     }else if(['ai','my-community'].includes(tab)&&q.has('filter')){
@@ -1657,7 +1706,7 @@ function parseRoute(){if($('#toast').dataset.origin!==location.hash)$('#toast').
     }
   }
   if(!unavailable())rememberVisit();
- if(route==='account'&&q.get('tab')==='messages'&&q.has('message'))markRead(Number(q.get('message')));
+ if(route==='account'&&!guestAccount()&&q.get('tab')==='messages'&&q.has('message'))markRead(Number(q.get('message')));
  resetComments();
   if(route==='search'&&q.get('q')){let word=q.get('q').trim();state.searches=[word,...state.searches.filter(w=>w!==word)].slice(0,10);save('searches',state.searches)}render();scrollToY(0);syncNavigation();if(!unavailable()&&route==='detail'&&q.has('comment'))locateComment(q.get('comment'));if(route==='search'&&!q.has('q')&&!q.has('trends'))$('.header-search input')?.focus({preventScroll:true});if(route==='discussion'&&!unavailable()&&q.has('comments'))requestAnimationFrame(()=>scrollToEl('#comments'));}
 function toast(text){clearTimeout(toastTimer);$('#toast').dataset.origin=location.hash;$('#toast').textContent=text;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,2600);}
@@ -1671,7 +1720,7 @@ function share(){let value=location.href;modal('分享给同好',`<p>把感兴�
 function recharge(){const p=PLANS[state.plan],vipGift=membership.topUp(p.coins);modal('确认充值',`<p>充值账号：星河漫游者<br>充值套餐：${fmt(p.coins)} + ${fmt(p.gift)} 金币${walletBonus()?'<br>卡券加赠：+'+walletBonus()+' 金币':''}${vipGift?'<br>VIP 加赠：+'+fmt(vipGift)+' 金币':''}<br>支付方式：${state.pay}</p><div class="pay-footer"><span>应付金额</span><strong>¥ ${p.price.toFixed(2)}</strong></div><p class="small">这是演示充值，不会产生真实扣款。确认后更新演示余额及订单。</p><div class="row">${action('close','取消','btn white grow')}${action('confirm-recharge','确认模拟充值','btn grow')}</div>`);}
 function confirmRecharge(){const p=PLANS[state.plan],extra=walletBonus(),total=p.coins+p.gift+extra+membership.topUp(p.coins);if(extra){save('usedCoupons',[...usedCoupons(),state.coupon]);state.coupon=''}state.balance+=total;const d=new Date(),time=d.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});state.orders.unshift({id:'51D'+Date.now(),price:p.price,coins:total,time,method:state.pay,status:'success'});save('balance',state.balance);save('orders',state.orders);render(true);modal('充值成功',`<div class="success-mark">✓</div><p style="text-align:center">${fmt(total)} 金币已到账<br>当前余额 <strong class="brand">${fmt(state.balance)}</strong> 金币</p><p class="small" style="text-align:center">模拟充值已完成，未产生真实扣款。</p><div class="row">${action('close','完成','btn soft grow')}${action('orders','查看订单','btn grow')}</div>`);}
 function confirmClear(key,title){modal(title,`<p>确认${title}？此操作会清除当前浏览器中的演示记录。</p><div class="row">${action('close','取消','btn white grow')}${action('confirm-clear','确认清空','btn grow',`data-key="${key}"`)}</div>`);}
-function startPlayback(){const player=$('#demo-player');if(!player)return;state.playing=!state.playing;player.classList.toggle('playing',state.playing);player.querySelector('.player-note').hidden=false;player.querySelector('.play').innerHTML=state.playing?'Ⅱ':icon('play');player.querySelector('.play').setAttribute('aria-label',state.playing?'暂停演示视频':'播放演示视频');player.querySelector('.player-toggle').textContent=state.playing?'Ⅱ':'▶';clearInterval(playTimer);if(state.playing){playTimer=setInterval(()=>{state.seconds=Math.min(204,state.seconds+1);updatePlayback();if(state.seconds===204){state.playing=false;clearInterval(playTimer);player.classList.remove('playing');player.querySelector('.player-toggle').textContent='▶';player.querySelector('.play').innerHTML=icon('play');}},1000)}}
+function startPlayback(){const player=$('#demo-player');if(!player)return;state.playing=!state.playing;player.classList.toggle('playing',state.playing);player.querySelector('.player-note').hidden=false;player.querySelector('.play').innerHTML=state.playing?'Ⅱ':icon('play');player.querySelector('.play').setAttribute('aria-label',state.playing?'暂停演示视频':'播放演示视频');player.querySelector('.player-toggle').textContent=state.playing?'Ⅱ':'▶';clearInterval(playTimer);if(state.playing){playTimer=setInterval(()=>{state.seconds=Math.min(204,state.seconds+1);const day=beijingTime().slice(0,10);if(state.login&&player.dataset.watched!==day){player.dataset.watched=day;growth.complete('watch')}updatePlayback();if(state.seconds===204){state.playing=false;clearInterval(playTimer);player.classList.remove('playing');player.querySelector('.player-toggle').textContent='▶';player.querySelector('.play').innerHTML=icon('play');}},1000)}}
 function updatePlayback(){if(!$('#video-time'))return;$('#video-time').textContent=String(Math.floor(state.seconds/60)).padStart(2,'0')+':'+String(state.seconds%60).padStart(2,'0')+' / 03:24';$('#video-progress').value=state.seconds;}
 document.addEventListener('click',e=>{
  const modeButton=e.target.closest('[data-mode]');if(modeButton){
@@ -1688,7 +1737,9 @@ document.addEventListener('click',e=>{
  if(key==='close'){closeModal();return}if(key==='top'){scrollToY(0,'smooth');return}if(key==='back'){if(returnFromPage())return;if(route==='reader')navigate('book',{id:getBook().id});else if(route==='book')navigate('acg',{type:getBook().type});else navigate('home');return}
  if(key==='drawer'){drawer();return}if(key==='search'){navigate('search');return}if(key==='account'){navigate('account');return}if(key==='orders'){navigate('account',{tab:'orders'});return}
  if(key==='sign-out'){state.login=false;save('login',false);navigate('following');return}
- if(key==='auth'||key==='login-tab'){auth();return}if(key==='register-tab'){auth(true);return}if(key==='demo-login'){state.login=true;save('login',true);closeModal();navigate(route==='following'?'following':'account');toast('已进入体验账号');return}
+ if(key==='guest-service'){auth(false,d.service);return}
+ if(key==='auth'||key==='login-tab'||key==='register-tab'){auth(key==='register-tab',button.closest('.auth-dialog')?.dataset.service);return}
+ if(key==='demo-login'){finishLogin('已进入体验账号');return}
  if(key==='shift-day'){navigate('ranking',{period:'day',date:d.date});return}
  if(key==='shuffle'){state.hotBatch=(state.hotBatch+1)%3;updateTrends();return}if(key==='page'){const n=Number(d.page);if(n<1)return;const params=Object.fromEntries(q);params.page=n;navigate(route,params);return}
  if(key==='author-sort'){state.sort=d.value;render(true);return}if(key==='subscribe'){const on=toggleList('subscriptions',d.name);if(route==='following')updateFollowing(on);else render(true);toast(on?'已关注 '+d.name:'已取消关注');return}
@@ -3185,7 +3236,16 @@ const chatPromo=(()=>{
 'use strict';
 // Form input is only used inside this open demo. No password is sent or saved.
 const sessionAccounts=new Map([['demo','demo51']]);
-function auth(register=false){
+function finishLogin(message){
+  const target=$('.auth-dialog')?.dataset.service;
+  state.login=true;save('login',true);closeModal();
+  if(route==='following')navigate('following');
+  else if(route==='account'&&target)navigate('account',{tab:target});
+  else if(route==='account'&&q.get('tab')!=='guest')parseRoute();
+  else navigate('account');
+  toast(message);
+}
+function auth(register=false,service=''){
   const passwordLabel=register?'设置密码':'密码';
   modal(register?'注册账号':'欢迎回来',`<div class="auth-tabs">${action('login-tab','登录',!register?'active':'')}${action('register-tab','注册',register?'active':'')}</div>
     <div class="password-note"><b>请妥善保管账号和密码</b>本站不支持找回或重置密码，遗忘后将无法恢复。</div>
@@ -3198,6 +3258,7 @@ function auth(register=false){
     </form>
     <p class="auth-help">${register?'仅供体验，请勿使用真实密码。注册账号仅在本次页面打开期间可用。':'演示账号 <b>demo</b>　密码 <b>demo51</b>，请勿输入真实密码。'}</p>
     ${action('demo-login',route==='following'?'使用体验账号登录':'以体验账号进入个人中心','btn soft full')}`,'auth-dialog');
+  $('.auth-dialog').dataset.service=service;
   const form=$('[data-form=auth]');
   form.oninput=()=>{$('#auth-error').hidden=true;form.querySelectorAll('[aria-invalid]').forEach(n=>n.removeAttribute('aria-invalid'))};
 }
@@ -3217,7 +3278,7 @@ function submitAuth(form){
   }else if(sessionAccounts.get(name)!==password.value){
     return error(password,'登录失败，账号或密码错误。请核对后重试。');
   }
-  state.login=true;save('login',true);closeModal();navigate(route==='following'?'following':'account');toast(register?'体验账号注册成功':'体验账号登录成功');
+  finishLogin(register?'体验账号注册成功':'体验账号登录成功');
 }
 
 const messageTargets=[
@@ -3394,7 +3455,7 @@ function locateComment(id){
 }
 function refreshThread(){
   const form=$('.comment-form'),draft=form.elements.content.value,name=form.elements.nickname.value;
-  $('#comments').outerHTML=comments(commentPost());syncNavigation();
+  $('#comments').outerHTML=comments(commentPost());if(q.get('task')==='comment')growth.focusTask(false);syncNavigation();
   $('.comment-form').elements.content.value=draft;$('.comment-form').elements.nickname.value=name;
   for(const item of document.querySelectorAll('.detail-actions [data-action=comments] span,#phone-bar [data-action=comments] span,.expanded .community-meta [data-action=comments]'))item.textContent='评论 '+totalComments(commentPost());
 }
@@ -3406,7 +3467,7 @@ function submitComment(form,data){
     c.parent=form.dataset.root;c.target=form.dataset.target;threads.expanded.add(c.parent);closeModal();
   }else {state.commentSort='最新';form.reset()}
   state.comments.push(c);save('comments',state.comments);
-  threads.highlight=c.id;refreshThread();locateComment(c.id);toast(isReply?'回复已发布':'评论已发布');
+  threads.highlight=c.id;refreshThread();locateComment(c.id);if(isReply||!growth.complete('comment'))toast(isReply?'回复已发布':'评论已发布');
 }
 function removeOwn(id){
   const post=commentPost().id,local=state.comments.find(c=>c.post===post&&c.id===id);
@@ -3538,10 +3599,115 @@ function liveTopics(){
 </script>
   <script>
 'use strict';
+// Experience is cumulative. Only daily completions and the Monday-based claim reset.
+const growth=(()=>{
+  const tiers=[
+    {name:'青铜',min:0,coins:0}, {name:'白银',min:100,coins:10},
+    {name:'黄金',min:200,coins:20}, {name:'白金',min:400,coins:40},
+    {name:'钻石',min:800,coins:80}
+  ];
+  const tasks=[
+    {key:'watch',name:'观看视频',icon:'CirclePlay',xp:2,cta:'去观看'},
+    {key:'comment',name:'评论帖子',icon:'MessageCircle',xp:2,cta:'去评论'},
+    {key:'invite',name:'邀请好友',icon:'Users',xp:10,coins:10,cta:'去邀请'}
+  ];
+  const today=()=>beijingTime().slice(0,10);
+  const monday=date=>dayOffset(date,-((new Date(date+'T00:00:00Z').getUTCDay()+6)%7));
+  const load=()=>read('growth',{xp:196,done:{},invites:[]});
+  function progress(data=load()){
+    const {xp}=data,level=tiers.findLast(t=>xp>=t.min),next=tiers[tiers.indexOf(level)+1];
+    const pct=next?100*(xp-level.min)/(next.min-level.min):100;
+    const claimed=data.week===monday(today());
+    return {level,next,pct,xp,claimed,amount:claimed?data.claimedCoins:level.coins};
+  }
+  const label=t=>t.name+'用户';
+  const award=task=>`+${task.xp} 经验${task.coins?' · +'+task.coins+' 金币':''}`;
+  function saveRewards(data,coins){
+    save('growth',data);
+    if(coins){state.balance=read('balance',state.balance)+coins;save('balance',state.balance)}
+  }
+  function complete(key){
+    if(!state.login)return false;
+    const data=load(),date=today(),task=tasks.find(t=>t.key===key);
+    if(!task||data.done[key]===date)return false;
+    const before=progress(data).level;
+    data.done[key]=date;data.xp+=task.xp;
+    if(key==='invite')data.invites.unshift(beijingTime());
+    saveRewards(data,task.coins);
+    const after=progress(data).level;
+    toast(`${key==='comment'?'评论已发布':key==='watch'?'观看任务完成':'好友已绑定'}，${award(task)}${before!==after?'，升至'+label(after)+'！':''}`);
+    const marker=$('.task-return');if(marker&&q.get('task')===key)marker.querySelector('span').textContent='任务已完成 · '+award(task);
+    return true;
+  }
+  const meter=({pct})=>`<span class="xp-track" aria-hidden="true"><i style="width:${pct}%"></i></span>`;
+  const levelName=p=>`<strong class="tier-name">${glyph('Trophy')}${label(p.level)}</strong>`;
+  function profile(phone){
+    const p=progress();
+    const info=action('levels',levelName(p)+meter(p)+`<small>${p.xp}${p.next?' / '+p.next.min:''} 经验${!p.next?' · 满级':''}</small>`,'profile-tier','aria-haspopup="dialog" aria-label="'+label(p.level)+'，'+p.xp+' 经验，查看等级福利"');
+    if(!phone)return info;
+    return `<div class="owner-assets">${toSection('wallet',`<span><i aria-hidden="true">51</i>金币余额${glyph('ChevronRight')}</span><b>${fmt(state.balance)}</b>`,'owner-coins')}${info}</div>`;
+  }
+  function levelBlock(p){
+    return `<div class="growth-level"><div class="between">${levelName(p)}<span>${fmt(p.xp)} 经验</span></div>${meter(p)}<small>${p.next?'再得 '+(p.next.min-p.xp)+' 经验升级为'+label(p.next):'恭喜你，已达到最高等级'}</small></div>`;
+  }
+  function weekly(p){
+    return `<div class="weekly-perk"><div><strong>每周福利</strong><small>${!p.amount?'白银起每周可领金币':p.claimed?'本周已领 '+p.amount+' 金币':'本周可领 '+p.amount+' 金币'}</small></div>${action('claim-week',p.claimed?glyph('Check')+' 已领取':p.amount?'领取金币':'待解锁','task-btn',p.claimed||!p.amount?'disabled':'')}</div>`;
+  }
+  function levels(){
+    const p=progress();
+    modal('用户等级与福利',`${levelBlock(p)}<table class="level-table"><thead><tr><th>等级</th><th>所需经验</th><th>每周可领金币</th></tr></thead><tbody>${tiers.map(t=>`<tr ${p.level===t?'aria-current="true"':''}><th scope="row">${label(t)}</th><td>${t.min} 经验</td><td>${t.coins} 金币</td></tr>`).join('')}</tbody></table>${weekly(p)}<p>完成每日任务可累积经验。每周一 00:00（北京时间）刷新，按领取时的等级发放，每周限领一次。</p>${q.get('tab')==='checkin'?action('close','知道了','btn full'):toSection('checkin','去做每日任务','btn full')}`,'level-dialog');
+  }
+  function claim(){
+    const data=load(),p=progress(data);
+    if(!state.login||p.claimed||!p.amount)return;
+    data.week=monday(today());data.claimedCoins=p.amount;
+    saveRewards(data,p.amount);closeModal();render(true);
+    toast('本周福利 +'+p.amount+' 金币，已存入钱包');
+  }
+  function panel(){
+    const data=load(),p=progress(data),date=today(),finished=tasks.filter(t=>data.done[t.key]===date).length;
+    const rows=tasks.map(t=>{
+      const done=data.done[t.key]===date;
+      const button=done?`<span class="task-done">${glyph('Check')}已完成</span>`:t.key==='invite'?toSection('invite',t.cta,'task-btn'):link('detail',t.cta,'task-btn',{id:1,task:t.key});
+      return `<li data-task="${t.key}"><i>${glyph(t.icon)}</i><div><strong>${t.name}</strong><small>+${t.xp} 经验${t.coins?` <b>+${t.coins} 金币</b>`:''}</small></div>${button}</li>`;
+    }).join('');
+    return `<section class="growth-panel"><div class="between"><h3>每日任务 <small>${finished} / ${tasks.length}</small></h3>${action('levels','等级福利'+glyph('ChevronRight'),'perk-text','aria-haspopup="dialog"')}</div>
+      <ul class="task-list">${rows}</ul><p>每项任务每天奖励一次，完成后自动到账。北京时间 00:00 刷新。</p><div class="level-wrap">${levelBlock(p)}${weekly(p)}</div></section>`;
+  }
+  function inviteDemo(){
+    const done=load().done.invite===today();
+    return `<div class="invite-bonus"><div><strong>${done?'今日邀请奖励已到账':'每日首次邀请成功'}</strong><small>+10 经验 · +10 金币</small></div>${done?toSection('checkin','查看任务','task-btn'):action('simulate-invite','模拟好友绑定','task-btn')}</div>`;
+  }
+  function inviteRows(){
+    const date=today(),list=load().invites;
+    return list.map((time,i)=>['小***光',String(310000+list.length-i).replace(/^(..)..(..)$/,'$1**$2'),(Date.parse(date)-Date.parse(time.slice(0,10)))/86400000,time.slice(11)]);
+  }
+  function focusTask(scroll){
+    const key=q.get('task');
+    if(route!=='detail'||!state.login||!['watch','comment'].includes(key))return;
+    const target=$(key==='watch'?'#demo-player':'.comment-form');if(!target)return;
+    const task=tasks.find(t=>t.key===key);
+    target.insertAdjacentHTML('beforebegin',`<div class="task-return"><span>${load().done[key]===today()?'任务已完成':task.name} · ${award(task)}</span>${toSection('checkin','返回签到'+glyph('ChevronRight'),'perk-text')}</div>`);
+    if(scroll)requestAnimationFrame(()=>{target.scrollIntoView({block:'center'});target.querySelector('textarea')?.focus({preventScroll:true})});
+  }
+  document.addEventListener('click',e=>{
+    const button=e.target.closest('[data-action]');if(!button||!state.login)return;
+    switch(button.dataset.action){
+      case 'levels':levels();break;
+      case 'claim-week':claim();break;
+      case 'simulate-invite':if(complete('invite'))render(true);break;
+    }
+  });
+  return {profile,panel,complete,inviteDemo,inviteRows,focusTask};
+})();
+
+</script>
+  <script>
+'use strict';
 // Demo membership: benefits and prices are denominated in the existing wallet's coins.
 const membership=(()=>{
   const rewards=[10,15,20,25,30,40,60];
-  const plans=[{name:'月卡',days:30,cost:980},{name:'季卡',days:90,cost:2580},{name:'年卡',days:365,cost:8880}];
+  const plans=[{name:'月卡',days:30,cost:980},{name:'永久卡',permanent:true,cost:8880}];
   const rechargeRate=0.1;
   const today=()=>beijingTime().slice(0,10);
   let displayedDate=today();
@@ -3549,7 +3715,8 @@ const membership=(()=>{
   function refreshDate(){
     const date=today();if(date===displayedDate)return;
     displayedDate=date;
-    if(route!=='account'||![null,'vip','wallet','checkin'].includes(q.get('tab')))return;
+    if(route!=='account'||![null,'vip','wallet','checkin','invite'].includes(q.get('tab')))return;
+    if($('.level-dialog'))closeModal();
     if($('[data-action=vip-confirm],[data-action=confirm-recharge]')){closeModal();toast('日期已更新，请重新确认权益和金额')}
     render(true);
   }
@@ -3560,9 +3727,11 @@ const membership=(()=>{
   scheduleDay();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDate()});
   window.addEventListener('storage',e=>{
-    if(!['51-demo-balance','51-demo-orders','51-demo-checkins'].includes(e.key))return;
+    if(!['51-demo-balance','51-demo-orders','51-demo-checkins','51-demo-growth','51-demo-login'].includes(e.key))return;
+    state.login=read('login',state.login);
     state.balance=read('balance',state.balance);state.orders=read('orders',state.orders);
-    if(route==='account'&&[null,'wallet','vip','checkin','orders'].includes(q.get('tab'))){
+    if(route==='account'&&(e.key==='51-demo-login'||[null,'wallet','vip','checkin','orders','invite'].includes(q.get('tab')))){
+      if(e.key==='51-demo-login'||$('.level-dialog'))closeModal();
       if($('[data-action=vip-confirm],[data-action=confirm-recharge]')){closeModal();toast('余额或权益已更新，请重新确认')}
       render(true);
     }
@@ -3575,8 +3744,9 @@ const membership=(()=>{
   };
   const mark=key=>`<svg class="glyph" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${iconPaths[key]}</svg>`;
   function status(){
-    const until=state.orders.find(o=>o.type==='vip'&&o.status==='success')?.until||'';
-    return {until,active:until>=today()};
+    const order=state.orders.find(o=>o.type==='vip'&&o.status==='success');
+    const until=order?.until||'',permanent=!!order?.permanent;
+    return {until,permanent,active:permanent||until>=today()};
   }
   const topUp=coins=>status().active?Math.round(coins*rechargeRate):0;
   function progress(){
@@ -3587,14 +3757,14 @@ const membership=(()=>{
     return {entries,date,done,streak,slot,amount};
   }
   function shortcuts(){
-    const {done,amount}=progress(),{active,until}=status();
+    const {done,amount}=progress(),{active,until,permanent}=status();
     const card=(key,label,tip)=>`<a class="perk-link perk-${key}" aria-label="${label}" href="${href('account',{tab:key})}"><strong>${label}${glyph('ChevronRight')}</strong><small>${tip}</small></a>`;
-    return `<div class="perk-shortcuts">${card('checkin',done?'今日已签到':'每日签到',done?`已领 ${amount} 金币`:`可领 ${amount} 金币`)}${card('vip','VIP 会员',active?until.slice(5).replace('-','/')+' 到期':until?'会员已到期':'签到金币翻倍')}</div>`;
+    return `<div class="perk-shortcuts">${card('checkin',done?'今日已签到':'每日签到',done?`已领 ${amount} 金币`:`可领 ${amount} 金币`)}${card('vip','VIP 会员',permanent?'永久有效':active?until.slice(5).replace('-','/')+' 到期':until?'会员已到期':'签到金币翻倍')}</div>`;
   }
   function checkin(){
     const {entries,done,date,streak,slot,amount}=progress(),vip=status();
     const start=dayOffset(date,-slot),next=dayOffset(date,1);
-    const futureAmount=(i,day)=>rewards[i]*(vip.until>=day?2:1);
+    const futureAmount=(i,day)=>rewards[i]*(vip.permanent||vip.until>=day?2:1);
     const days=rewards.map((_,i)=>{
       const day=dayOffset(start,i),earned=i<slot||i===slot&&done;
       const coins=earned?entries[slot-i-(done?0:1)].amount:futureAmount(i,day);
@@ -3605,60 +3775,65 @@ const membership=(()=>{
     return `<div class="reward-page">
       <section class="perk-hero streak-hero"><div class="perk-kicker">${mark('checkin')} ${dayText(date)}</div>
         <h2>连续签到 <em>${streak}</em> 天</h2>
-        <p>${done?'明天可领 '+futureAmount((slot+1)%rewards.length,next)+' 金币':'今天可领 '+amount+' 金币'}${(done?vip.until>=next:vip.active)?' · VIP 双倍':''}</p></section>
+        <p>${done?'明天可领 '+futureAmount((slot+1)%rewards.length,next)+' 金币':'今天可领 '+amount+' 金币'}${(done?vip.permanent||vip.until>=next:vip.active)?' · VIP 双倍':''}</p></section>
       <section class="reward-cycle"><div class="between"><h3>七日签到奖励</h3>${action('checkin-rules','签到规则','perk-text')}</div>
         <ol class="reward-days">${days}</ol>
         ${action('claim-daily',done?glyph('Check')+' 今日已签到':`立即签到，领取 ${amount} 金币`,'btn perk-primary',done?'disabled':'')}
         <div class="perk-balance">金币余额 <b>${fmt(state.balance)}</b>${toSection('wallet','我的钱包'+glyph('ChevronRight'),'perk-text')}</div>
       </section>
+      ${growth.panel()}
       ${toSection('vip',mark('vip')+`<span>${vip.active?'VIP 双倍签到奖励生效中':'开通 VIP，签到奖励翻倍'}</span>`+glyph('ChevronRight'),'vip-invite')}
       <section class="reward-log"><div class="between"><h3>签到记录</h3><small>最近 7 次</small></div>
         ${records?`<ul>${records}</ul>`:'<p>还没有签到记录，完成首次签到即可领取金币。</p>'}
       </section></div>`;
   }
   function claim(){
+    if(!state.login)return;
     const {entries,date,streak,done,amount}=progress();
     if(done){render(true);return}
     save('checkins',[{date,amount,streak:streak+1,double:status().active},...entries].slice(0,7));
     state.balance+=amount;save('balance',state.balance);render(true);
     modal('签到成功',`<div class="perk-success"><i>51</i><strong>+${amount} 金币</strong><p>已连续签到 ${streak+1} 天，奖励已存入钱包。</p></div><div class="row">${toSection('wallet','查看钱包','btn soft grow')}${action('close','完成','btn grow')}</div>`,'perk-dialog');
   }
-  const expires=plan=>{const vip=status();return dayOffset(vip.active?vip.until:today(),plan.days-(vip.active?0:1))};
+  const expires=plan=>{if(plan.permanent)return null;const vip=status();return dayOffset(vip.active?vip.until:today(),plan.days-(vip.active?0:1))};
   function vipPage(){
-    const {until,active}=status(),plan=plans[selected],enough=state.balance>=plan.cost;
-    const choices=plans.map((item,index)=>action('vip-plan',`<strong>${item.name}</strong><span><b>${fmt(item.cost)}</b> 金币</span><small>${item.days} 天</small>`,'vip-plan',`data-index="${index}" aria-pressed="${selected===index}"`)).join('');
+    const {until,active,permanent}=status(),plan=plans[selected],enough=state.balance>=plan.cost;
+    const choices=plans.map((item,index)=>action('vip-plan',`<strong>${item.name}</strong><span><b>${fmt(item.cost)}</b> 金币</span><small>${item.permanent?'一次开通，永久有效':item.days+' 天'}</small>`,'vip-plan',`data-index="${index}" aria-pressed="${selected===index}"`)).join('');
     const benefits=[['checkin','签到翻倍','每日领双倍金币'],['TrendingUp','充值加赠',`额外赠送 ${rechargeRate*100}%`],['vip','会员标识','专属皇冠徽标']];
     const perks=benefits.map(([key,title,sub])=>`<div>${iconPaths[key]?mark(key):glyph(key)}<strong>${title}</strong><small>${sub}</small></div>`).join('');
     return `<div class="reward-page">
       <section class="perk-hero vip-hero"><div class="perk-kicker">星河漫游者</div><h2>51 VIP <span>${active?'已开通':until?'已到期':'未开通'}</span></h2>
-        <p>${active?until+' 到期':until?'已于 '+until+' 到期':'开通会员，享受专属权益'}</p></section>
+        <p>${permanent?'永久会员 · 长期享受全部权益':active?until+' 到期':until?'已于 '+until+' 到期':'开通会员，享受专属权益'}</p></section>
       <div class="perk-benefits">${perks}</div>
-      <section class="vip-offers"><div class="between"><h3>选择会员时长</h3>${toSection('orders','我的订单'+glyph('ChevronRight'),'perk-text')}</div>
-        <div class="vip-plans" role="group" aria-label="会员套餐">${choices}</div>
+      <section class="vip-offers"><div class="between"><h3>${permanent?'我的永久卡':'选择会员套餐'}</h3>${toSection('orders','我的订单'+glyph('ChevronRight'),'perk-text')}</div>
+        ${permanent?'<div class="vip-lifetime">'+glyph('BadgeCheck')+'永久有效，无需续费</div>':`<div class="vip-plans" role="group" aria-label="会员套餐">${choices}</div>
         <div class="perk-balance">金币余额 <b>${fmt(state.balance)}</b>${toSection('wallet','去充值'+glyph('ChevronRight'),'perk-text')}</div>
-        <p class="vip-expiry" aria-live="polite">${enough?`${active?'续费':'开通'}后有效至 ${expires(plan)}，到期不自动续费。`:`还差 ${fmt(plan.cost-state.balance)} 金币，请先充值。`}</p>
-        ${enough?action('vip-review',`${active?'立即续费':'立即开通'} · ${fmt(plan.cost)} 金币`,'btn perk-primary'):toSection('wallet','余额不足，去充值','btn perk-primary')}
+        <p class="vip-expiry" aria-live="polite">${enough?plan.permanent?(active?'按永久卡全价升级，剩余天数不折抵金币。':'一次开通，会员权益永久有效。'):`${active?'续费':'开通'}后有效至 ${expires(plan)}，到期不自动续费。`:`还差 ${fmt(plan.cost-state.balance)} 金币，请先充值。`}</p>
+        ${enough?action('vip-review',`立即${purchaseVerb(plan)} · ${fmt(plan.cost)} 金币`,'btn perk-primary'):toSection('wallet','余额不足，去充值','btn perk-primary')}`}
       </section>
       <div class="vip-notes"><h3>会员说明</h3><p>签到奖励以领取时的会员状态为准，已领取的奖励不补发。充值额外赠送基础金币的 ${rechargeRate*100}%，可与加赠券叠加。</p>${toSection('checkin','去每日签到'+glyph('ChevronRight'),'perk-text')}</div>
     </div>`;
   }
+  const purchaseVerb=plan=>!status().active?'开通':plan.permanent?'升级':'续费';
   function review(){
-    const plan=plans[selected],renew=status().active;
-    modal(renew?'确认续费 VIP':'确认开通 VIP',`<dl class="vip-summary"><dt>会员套餐</dt><dd>VIP ${plan.name} · ${plan.days} 天</dd><dt>有效至</dt><dd>${expires(plan)}</dd><dt>支付金币</dt><dd>${fmt(plan.cost)} 金币</dd><dt>剩余余额</dt><dd>${fmt(state.balance-plan.cost)} 金币</dd></dl><p>本次仅扣除演示金币，不产生真实支付，不自动续费。</p><div class="row">${action('close','取消','btn white grow')}${action('vip-confirm',renew?'确认续费':'确认开通','btn grow')}</div>`,'perk-dialog');
+    if(status().permanent)return;
+    const plan=plans[selected],verb=purchaseVerb(plan);
+    modal('确认'+verb+' VIP',`<dl class="vip-summary"><dt>会员套餐</dt><dd>VIP ${plan.name}</dd><dt>有效期</dt><dd>${plan.permanent?'永久有效':plan.days+' 天 · 至 '+expires(plan)}</dd><dt>支付金币</dt><dd>${fmt(plan.cost)} 金币</dd><dt>剩余余额</dt><dd>${fmt(state.balance-plan.cost)} 金币</dd></dl><p>本次仅扣除演示金币，不产生真实支付，不自动续费。</p><div class="row">${action('close','取消','btn white grow')}${action('vip-confirm','确认'+verb,'btn grow')}</div>`,'perk-dialog');
   }
   function confirm(button){
-    if(!button.isConnected||button.disabled)return;
+    if(!state.login||!button.isConnected||button.disabled)return;
     button.disabled=true;
-    const plan=plans[selected],renew=status().active,until=expires(plan);
+    const plan=plans[selected],verb=purchaseVerb(plan),until=expires(plan);
+    if(status().permanent){closeModal();render(true);return}
     closeModal();
     if(state.balance<plan.cost){render(true);toast('金币不足，请先充值');return}
     state.balance-=plan.cost;
-    state.orders.unshift({type:'vip',id:'51V'+Date.now(),name:plan.name,cost:plan.cost,days:plan.days,renew,until,time:beijingTime(),status:'success'});
+    state.orders.unshift({type:'vip',id:'51V'+Date.now(),name:plan.name,cost:plan.cost,days:plan.days,permanent:!!plan.permanent,renew:verb==='续费',verb,until,time:beijingTime(),status:'success'});
     save('orders',state.orders);save('balance',state.balance);render(true);
-    modal(renew?'续费成功':'开通成功',`<div class="perk-success">${mark('vip')}<strong>51 VIP 会员</strong><p>会员有效至 ${until}<br>当前余额 ${fmt(state.balance)} 金币</p></div><div class="row">${toSection('orders','查看订单','btn soft grow')}${action('close','完成','btn grow')}</div>`,'perk-dialog');
+    modal(verb+'成功',`<div class="perk-success">${mark('vip')}<strong>51 VIP 会员</strong><p>${plan.permanent?'永久有效，无需续费':'会员有效至 '+until}<br>当前余额 ${fmt(state.balance)} 金币</p></div><div class="row">${toSection('orders','查看订单','btn soft grow')}${action('close','完成','btn grow')}</div>`,'perk-dialog');
   }
   function orderRow(o){
-    return `<div class="order-row vip-order"><div><strong>VIP ${esc(o.name)} · ${o.days} 天</strong><p>订单号 ${esc(o.id)}</p><p>${esc(o.time)} · 金币支付</p></div><div><strong>${fmt(o.cost)} 金币</strong><br><small>${o.renew?'续费':'开通'}成功</small></div></div>`;
+    return `<div class="order-row vip-order"><div><strong>VIP ${esc(o.name)} · ${o.permanent?'永久有效':o.days+' 天'}</strong><p>订单号 ${esc(o.id)}</p><p>${esc(o.time)} · 金币支付</p></div><div><strong>${fmt(o.cost)} 金币</strong><br><small>${esc(o.verb||(o.renew?'续费':'开通'))}成功</small></div></div>`;
   }
   document.addEventListener('click',e=>{
     const b=e.target.closest('[data-action]');if(!b)return;
@@ -3708,11 +3883,26 @@ function groupedEntries(){
     return `<section class="center-section"><h3>${name}</h3>${shown.map(key=>centerLink(key)).join('')}</section>`;
   }).join('');
 }
+const guestAccount=()=>route==='account'&&(!state.login||q.get('tab')==='guest');
+function guestCenter(){
+  const target=SERVICES.find(s=>s[0]===q.get('tab'));
+  const note=target&&target[0]!=='wallet'?'登录后即可查看「'+target[1]+'」':'登录后查看金币余额、等级和会员权益';
+  const entries=[['wallet','我的钱包','wallet'],['checkin','每日签到','checkin'],['vip','VIP 会员','vip'],['messages','我的消息','Bell'],['favorites','我的收藏','Heart'],['subscriptions','我的关注','Users']];
+  return `<main class="main wide account-main guest-main">
+    ${state.mode==='web'?'<div class="breadcrumb">'+link('home','首页')+'　/　个人中心</div>':''}
+    <section class="guest-center panel"><div class="guest-hero">
+      <div class="guest-icon"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="16" r="9"/><path d="M6 44v-2a18 14 0 0 1 36 0v2z"/></svg></div>
+      <div><h1>登录后开启个人中心</h1><p>${note}</p></div>
+      <div class="guest-actions">${action('auth','立即登录','btn')}${action('register-tab','注册账号','btn white')}</div>
+    </div><div class="guest-features">${entries.map(([key,title,image])=>action('guest-service',(key==='vip'||key==='checkin'?membership.mark(key):key==='wallet'?icon(image):glyph(image))+'<span>'+title+'</span>','','data-service="'+key+'"')).join('')}</div>
+    ${link('support',glyph('Headphones')+'在线客服'+glyph('ChevronRight'),'guest-help')}</section></main>`;
+}
 function account(){
+  if(guestAccount())return guestCenter();
   const tab=q.get('tab'),phone=state.mode==='h5';
   const signOut=state.login?action('sign-out','退出登录','btn white sign-out'):'';
   const supportLink=link('support',glyph('Headphones')+'<span>在线客服</span>'+glyph('ChevronRight'),'support-link center-support'+(phone?' mobile-support':''));
-  const owner=`<div class="center-owner${membership.status().active?' vip-owner':''}"><span class="owner-portrait">${phone?avatar('星'):selfAvatar()}${membership.status().active?'<span class="owner-crown" aria-label="VIP 会员">'+membership.mark('vip')+'</span>':''}</span><div><strong>星河漫游者</strong><small>ID 51008628</small></div>${phone?supportLink:''}</div>`;
+  const owner=`<div class="member-profile"><div class="center-owner${membership.status().active?' vip-owner':''}"><span class="owner-portrait">${phone?avatar('星'):selfAvatar()}${membership.status().active?'<span class="owner-crown" aria-label="VIP 会员">'+membership.mark('vip')+'</span>':''}</span><div><strong>星河漫游者</strong><small>ID 51008628</small></div>${phone?supportLink:''}</div>${growth.profile(phone)}</div>`;
   const content=tab?`<section class="panel account-content" data-area="${tab}">${accountContent(tab)}${!phone&&tab==='wallet'?signOut:''}</section>`:'';
   if(phone){
     if(tab)return `<main class="main wide account-main">${content}</main>`;
@@ -3725,7 +3915,7 @@ function account(){
     ${action('all-services',glyph('LayoutGrid')+'<span>全部功能</span>','all-services','aria-haspopup="dialog"')}</aside>${content}</div></main>`;
 }
 function syncAccountNav(){
-  if(state.mode==='h5')return;
+  if(state.mode==='h5'||guestAccount())return;
   const list=$('.account-nav nav'),active=list.querySelector('.active');
   if(active&&active.offsetTop+active.offsetHeight>list.clientHeight)list.scrollTop=active.offsetTop-list.clientHeight/2;
 }
@@ -3801,11 +3991,12 @@ function codePanel(redeem){
 }
 const personalCode='XH8628';
 function invitations(){
-  const records=[['夏***风','26**17',1,'18:32'],['木***鱼','78**63',3,'10:15'],['落***星','91**08',6,'20:41'],['柠***茶','58**31',12,'16:08'],['云***朵','35**62',21,'08:20'],['山***月','43**77',39,'11:45']];
+  const records=[...growth.inviteRows(),['夏***风','26**17',1,'18:32'],['木***鱼','78**63',3,'10:15'],['落***星','91**08',6,'20:41'],['柠***茶','58**31',12,'16:08'],['云***朵','35**62',21,'08:20'],['山***月','43**77',39,'11:45']];
   const today=beijingTime().slice(0,10),recent=q.get('filter')==='week';
   const shown=records.filter(([, ,days])=>!recent||days<7);
   return `<div class="invite-poster"><small>我的邀请码</small><b>${personalCode}</b>${action('copy-invite','复制邀请码','btn white')}</div>
     <p class="center-note invite-tip">将邀请码分享给好友。好友登录后，在「个人中心 → 邀请与推广 → 邀请码」完成绑定，就能在下方看到记录。</p>
+    ${growth.inviteDemo()}
     <div class="invite-links">${toSection('invite-code',glyph('PenLine')+(read('friendCode','')?'查看邀请码':'绑定邀请码')+glyph('ChevronRight'))}${toSection('redeem',glyph('LayoutGrid')+'使用兑换码'+glyph('ChevronRight'))}</div>
     <section class="invite-log"><div class="between"><h3>邀请记录 <span>${shown.length} 人</span></h3>${innerTabs([['all','全部'],['week','近 7 天']])}</div>
     ${shown.map(([name,id,days,time])=>`<div class="invite-row">${avatar(name)}<div><b>${name}</b><small>ID ${id}</small></div><div><span>${glyph('Check')}已绑定</span><small>${dayOffset(today,-days)} ${time}</small></div></div>`).join('')}
@@ -3813,7 +4004,7 @@ function invitations(){
 }
 function communityGroups(){return [['吃瓜 QQ 群','官方 QQ 群','和大家分享新鲜事、聊热门话题。'],['官方TG群','官方 TG 群','获取社区新动态，参与话题讨论。']].map(([key,title,body])=>`<div class="center-block social-item">${glyph('Users')}<div><h3>${title}</h3><p>${body}</p></div>${action('service','查看入口','btn compact soft',`data-label="${key}"`)}</div>`).join('')+'<p class="center-note">入群后请先阅读群公告，文明交流，请勿向他人透露密码或验证码。</p>'}
 function faq(){
-  const pairs=[['密码忘记了怎么办？','本站不提供密码找回或重置功能，请妥善保管账号和密码。'],['充值后在哪里查到账情况？','打开「我的订单」核对充值状态和到账金币，余额显示在「我的钱包」中。',toSection('orders','查看我的订单')],['购买过的作品可以再看吗？','可以。在「我的购买」里选择已解锁的作品，打开即可继续观看或阅读。',toSection('purchases','查看我的购买')],['怎样使用加赠券？','在「我的卡券」点击去使用，选择符合金额要求的充值套餐，确认充值即可获得额外金币。',toSection('coupons','查看我的卡券')],['如何在社区发布动态？','登录 App 后进入社区，点击「我要发帖」。在网页的「我的社区」里可以查看自己发布的帖子。',link('download','下载 App','brand')],['签到奖励在哪里领取？','打开「每日签到」领取金币。北京时间每天零点刷新，连续签到每七天一轮，漏签后重新开始。',toSection('checkin','去签到')],['VIP 到期会自动续费吗？','不会。有效期内手动续费，会员天数会从原到期日顺延。开通或续费记录可在「我的订单」查看。',toSection('vip','查看 VIP 会员')],['如何查看他人对我的回复？','在「我的消息」点击回复提醒，即可跳转到相应的评论位置。',toSection('messages','查看我的消息')]];
+  const pairs=[['密码忘记了怎么办？','本站不提供密码找回或重置功能，请妥善保管账号和密码。'],['充值后在哪里查到账情况？','打开「我的订单」核对充值状态和到账金币，余额显示在「我的钱包」中。',toSection('orders','查看我的订单')],['购买过的作品可以再看吗？','可以。在「我的购买」里选择已解锁的作品，打开即可继续观看或阅读。',toSection('purchases','查看我的购买')],['怎样使用加赠券？','在「我的卡券」点击去使用，选择符合金额要求的充值套餐，确认充值即可获得额外金币。',toSection('coupons','查看我的卡券')],['如何在社区发布动态？','登录 App 后进入社区，点击「我要发帖」。在网页的「我的社区」里可以查看自己发布的帖子。',link('download','下载 App','brand')],['签到奖励在哪里领取？','打开「每日签到」领取金币。北京时间每天零点刷新，连续签到每七天一轮，漏签后重新开始。',toSection('checkin','去签到')],['如何升级和领取每周金币？','在「每日签到」完成观看视频、评论帖子或邀请好友任务会自动获得经验。白银及以上用户每周可按等级领取一次金币，周一零点刷新。',toSection('checkin','查看每日任务')],['VIP 到期会自动续费吗？','月卡有效期为 30 天，不自动续费，手动续费从原到期日顺延。永久卡长期有效，无需续费。记录可在「我的订单」查看。',toSection('vip','查看 VIP 会员')],['如何查看他人对我的回复？','在「我的消息」点击回复提醒，即可跳转到相应的评论位置。',toSection('messages','查看我的消息')]];
   return pairs.map(([title,body,cta])=>`<details class="center-faq" name="faq"><summary>${title}${glyph('ChevronRight')}</summary><p>${body}</p>${cta||''}</details>`).join('')+`<div class="personal-actions">还有疑问？${link('support',glyph('Headphones')+' 在线客服','btn soft compact')}</div>`;
 }
 const personalPanels={checkin:membership.checkin,vip:membership.vipPage,purchases,'my-community':myCommunity,ai:aiGuide,verify:verification,coupons,redeem:()=>codePanel(true),invite:invitations,'invite-code':()=>codePanel(false),groups:communityGroups,faq};
@@ -3929,13 +4120,14 @@ function footerAds(){
 const titles={support:'在线客服',following:'关注',home:'首页',ranking:'热度榜单',detail:'帖子详情',author:'作者主页',community:'社区',discussion:'社区详情',acg:'ACG',account:'个人中心',search:'搜索',book:'作品详情',reader:'阅读',products:'精品导航',download:'下载 App',notice:'官方公告'};
 function pageLabel(){
   if(eventHub.active())return eventHub.title();
+  if(guestAccount())return '个人中心';
   if(route==='account'&&q.has('tab'))return SERVICES.find(s=>s[0]===q.get('tab'))?.[1]||'个人中心';
   return titles[route]||q.get('sub')||q.get('name')||'51视频';
 }
 function header(){
   const back=['support','ranking','detail','author','account','book','reader','discussion','notice','download','products','search'].includes(route);
   const logo=link('home','<b>51</b><span>视频</span>','logo');
-  const showAccount=state.login||route==='account';
+  const showAccount=state.login&&!guestAccount();
   const me=showAccount?selfAvatar('account-circle'):action('auth',icon('user'),'account-circle','aria-label="登录 / 注册" title="登录 / 注册"');
   const menu=action('drawer',glyph('Menu')+'分类','class-menu','aria-label="打开侧边导航"');
   const keyword=route==='search'?esc(q.get('q')||''):'';
@@ -4039,13 +4231,14 @@ function render(preserve=false){
   if(route==='account'&&q.has('tab')&&quick.querySelector('option[value="account?tab='+q.get('tab')+'"]'))quick.value='account?tab='+q.get('tab');
   document.title=(missing?$('.invalid-card h1').textContent:article?currentPost().detailTitle||currentPost().title:route==='discussion'?currentDiscussion().title||'社区详情':pageLabel())+' · 51视频';
   if($('#demo-player')){updatePlayback();if(state.playing){state.playing=false;startPlayback()}}
+  if(!missing)growth.focusTask(!preserve);
   startBanner();pairAds();if(wall.active()&&!preserve)wall.onEntry();if(preserve)scrollToY(y);syncNavigation();
 }
 function returnFromPage(){
   if(route==='account'){
     const prev=history.state?.previous;
     if(state.mode==='h5'){
-      if(q.has('tab')){
+      if(q.has('tab')&&!guestAccount()){
         if(prev&&new URL(prev).hash==='#/account')history.back();
         else navigate('account');
       }else if(prev&&!new URL(prev).hash.startsWith('#/account'))history.back();
