@@ -1444,6 +1444,70 @@ body.h5 .invite-poster{margin-top:0}body.h5 .invite-links a{font-size:13px;gap:4
 @container (width<290px){.invite-log .inner-tabs a{padding-inline:7px}.invite-log h3 span{margin-left:0}.invite-row .avatar{display:none}}
 
 </style>
+  <style>
+/* Account shortcuts, artwork shared with the two detail pages. */
+.owner-portrait{position:relative;flex:none;display:flex}
+.owner-crown{display:grid;place-items:center;position:absolute;right:-4px;bottom:-3px;width:20px;height:20px;border:2px solid white;background:#244544;color:#ffd37c;border-radius:50%;pointer-events:none}
+.owner-crown .glyph{width:12px;height:12px;stroke-width:2.4}
+.vip-owner .avatar{box-shadow:0 0 0 2px #eac37b}
+.center-sheet .center-section:first-child{grid-template-columns:repeat(5,minmax(0,1fr))}
+.perk-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.perk-checkin,.streak-hero{--perk-art:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTgyIDE0OCIgZmlsbD0ibm9uZSI+CiA8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9InBhcGVyIiB4Mj0iLjIiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmZmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYmJmOGU3Ii8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9InRvcCIgeDI9Ii45IiB5Mj0iLjYiPjxzdG9wIHN0b3AtY29sb3I9IiM0MWVlYzAiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDk2ODciLz48L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0ic2lkZSIgeDI9Ii42IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzAyYTY5NCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAyNTQ1MiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJnb2xkIiB4Mj0iLjg1IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjhiOSIvPjxzdG9wIG9mZnNldD0iLjYiIHN0b3AtY29sb3I9IiNmZmNlNTQiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNlNTgwMWIiLz48L2xpbmVhckdyYWRpZW50PgogIDxwYXRoIGlkPSJzcGFyayIgZD0iTTAtMTBRMS0xIDggMCAxIDEgMCAxMC0xIDEtOCAwLTEtMSAwLTEwIiBmaWxsPSIjZmZmYmQ4Ii8+CiAgPGcgaWQ9ImNvaW4iPjxjaXJjbGUgY3g9IjMiIGN5PSI0IiByPSIyMSIgZmlsbD0iI2M1NjcwZSIvPjxjaXJjbGUgcj0iMjEiIGZpbGw9InVybCgjZ29sZCkiIHN0cm9rZT0iI2ZmZjViYSIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSByPSIxNiIgc3Ryb2tlPSIjZWY5MzFmIiBzdHJva2Utd2lkdGg9IjEuNSIvPjxwYXRoIHN0cm9rZT0iI2U3OTIxNiIgc3Ryb2tlLXdpZHRoPSIzLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgZD0iTS0yLTdILTEwTC0xMSAwQzItMyAxIDExLTExIDdNMy0zIDgtN1Y4Ii8+PC9nPgogPC9kZWZzPgogPGVsbGlwc2UgY3g9Ijk1IiBjeT0iMTI4IiByeD0iNjQiIHJ5PSI4IiBmaWxsPSIjMDE1ODU0IiBvcGFjaXR5PSIuMTUiLz4KIDxnIHRyYW5zZm9ybT0icm90YXRlKDEwIDg4IDcyKSI+CiAgPHBhdGggZD0iTTQ5IDMwSDEyOEwxNTMgMTEyUTE1NSAxMjAgMTQ5IDEyMEg5MVoiIGZpbGw9InVybCgjc2lkZSkiLz4KICA8cmVjdCB4PSIzOSIgeT0iMzEiIHdpZHRoPSI5OSIgaGVpZ2h0PSI5NCIgcng9IjE0IiBmaWxsPSIjMGE5YzhmIi8+CiAgPHJlY3QgeD0iMzYiIHk9IjI3IiB3aWR0aD0iOTgiIGhlaWdodD0iOTMiIHJ4PSIxMyIgZmlsbD0idXJsKCNwYXBlcikiIHN0cm9rZT0iI2RkZmZmNyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTM2IDU1VjQwUTM2IDI3IDQ5IDI3SDEyMVExMzQgMjcgMTM0IDQwVjU1WiIgZmlsbD0idXJsKCN0b3ApIi8+CiAgPHBhdGggZD0iTTU4IDIwVjM3TTExMSAyMFYzNyIgc3Ryb2tlPSIjMDM2ZDY1IiBzdHJva2Utd2lkdGg9IjExIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNNTYgMThWMzVNMTA5IDE4VjM1IiBzdHJva2U9IiNmZmVkYWYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iODQiIGN5PSI4NyIgcj0iMjMiIGZpbGw9InVybCgjdG9wKSIvPjxwYXRoIGQ9Im03MiA4NyA4IDggMTYtMTciIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KIDwvZz4KIDx1c2UgeGxpbms6aHJlZj0iI2NvaW4iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDEzNCAxMDgpIHJvdGF0ZSgxMikgc2NhbGUoMS4xOCkiLz48dXNlIHhsaW5rOmhyZWY9IiNjb2luIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzMyA3MSkgcm90YXRlKC0yNikgc2NhbGUoLjcyIC44OCkiLz4KIDx1c2UgeGxpbms6aHJlZj0iI3NwYXJrIiB4PSIxNTEiIHk9IjM4Ii8+PHVzZSB4bGluazpocmVmPSIjc3BhcmsiIHg9IjI0IiB5PSIxMTIiLz48dXNlIHhsaW5rOmhyZWY9IiNzcGFyayIgeD0iODciIHk9IjEzIi8+Cjwvc3ZnPg0K")}
+.perk-vip,.vip-hero{--perk-art:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMTgyIDE0OCIgZmlsbD0ibm9uZSI+CiA8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgyPSIuOSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmY3YzgiLz48c3RvcCBvZmZzZXQ9Ii4zMiIgc3RvcC1jb2xvcj0iI2ZmZGI4MiIvPjxzdG9wIG9mZnNldD0iLjY4IiBzdG9wLWNvbG9yPSIjZWRhMzM3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjU2MDE4Ii8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImJlYW0iIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBzdG9wLWNvbG9yPSIjYWE1MzBlIi8+PHN0b3Agb2Zmc2V0PSIuMjciIHN0b3AtY29sb3I9IiNlODlhMmIiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2ZmZTI5MCIvPjxzdG9wIG9mZnNldD0iLjgyIiBzdG9wLWNvbG9yPSIjZmZmYmQ0Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZTlhNzM2Ii8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImJhc2UiIHgyPSIuOTciIHkyPSIuMTYiPjxzdG9wIHN0b3AtY29sb3I9IiNlYjllM2EiLz48c3RvcCBvZmZzZXQ9Ii4zMSIgc3RvcC1jb2xvcj0iI2ZmZjVjNyIvPjxzdG9wIG9mZnNldD0iLjY4IiBzdG9wLWNvbG9yPSIjZmNjOTU4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYjc2NTFmIi8+PC9saW5lYXJHcmFkaWVudD4KICA8cmFkaWFsR3JhZGllbnQgaWQ9ImxpZ2h0Ij48c3RvcCBzdG9wLWNvbG9yPSIjZmZmYmQxIi8+PHN0b3Agb2Zmc2V0PSIuNiIgc3RvcC1jb2xvcj0iI2ZmZDc2OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2M3NzkyMSIvPjwvcmFkaWFsR3JhZGllbnQ+CiAgPHBhdGggaWQ9InNwYXJrIiBkPSJNMC0xMFExLTEgOCAwIDEgMSAwIDEwLTEgMS04IDAtMS0xIDAtMTAiIGZpbGw9IiNmZmU3YTEiLz4KIDwvZGVmcz4KIDxnIHRyYW5zZm9ybT0icm90YXRlKDkgOTIgNzkpIj4KICA8ZWxsaXBzZSBjeD0iOTMiIGN5PSIxMTgiIHJ4PSI0OCIgcnk9IjgiIGZpbGw9IiMwZTI5MmIiIG9wYWNpdHk9Ii4zIi8+CiAgPHBhdGggZD0iTTI5IDUxIDY0IDY4IDkwIDI3IDExNiA2OCAxNTUgNDcgMTM3IDEwNlE5NiAxMTkgNDUgMTA3WiIgZmlsbD0idXJsKCNnb2xkKSIgc3Ryb2tlPSIjZmZmM2JiIiBzdHJva2Utd2lkdGg9IjIuNCIvPgogIDxwYXRoIGQ9Ik0zMCA1MSA3NCA3NyA0OCAxMDZaIiBmaWxsPSJ1cmwoI2JlYW0pIi8+PHBhdGggZD0iTTMwIDUxIDY0IDY4IDc0IDc3WiIgZmlsbD0iI2I4NzAyMCIvPgogIDxwYXRoIGQ9Ik00OCAxMDYgOTAgMjcgOTMgMTA5WiIgZmlsbD0idXJsKCNiZWFtKSIvPjxwYXRoIGQ9Ik05MCAyNyAxMzcgMTA2IDkzIDEwOVoiIGZpbGw9InVybCgjZ29sZCkiLz4KICA8cGF0aCBkPSJNMTU1IDQ3IDExMSA3OSAxMzcgMTA2WiIgZmlsbD0idXJsKCNiZWFtKSIvPjxwYXRoIGQ9Ik0xNTUgNDcgMTE2IDY4IDExMSA3OVoiIGZpbGw9IiNiNTYzMWEiLz4KICA8cGF0aCBkPSJNNDYgOThROTUgMTA4IDEzOCA5NkwxMzcgMTA4UTk2IDEyMCA0NyAxMDlaIiBmaWxsPSIjYjc2ZjIxIi8+CiAgPHBhdGggZD0iTTQ1IDEwMVE5MCAxMTIgMTM5IDk5TDEzNyAxMTRROTEgMTI3IDQ5IDExNloiIGZpbGw9InVybCgjYmFzZSkiIHN0cm9rZT0iI2ZmZTU5OCIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPHBhdGggZD0iTTkxIDU4IDEwNiA3OCA5MiA5NiA3NyA3OFoiIGZpbGw9IiNhOTZlMjUiIHN0cm9rZT0iI2ZmZjVjYSIgc3Ryb2tlLXdpZHRoPSIzIi8+CiAgPHBhdGggZD0iTTkxIDYyIDEwMiA3OCA5MiA5MiA4MSA3OFoiIGZpbGw9IiMwNDcyNjciLz48cGF0aCBkPSJNOTEgNjIgOTIgODEgODEgNzhaIiBmaWxsPSIjN2FmOGQyIi8+PHBhdGggZD0iTTkxIDYyIDEwMiA3OCA5MiA4MVoiIGZpbGw9IiMyM2I2OWEiLz4KICA8ZyBmaWxsPSJ1cmwoI2xpZ2h0KSIgc3Ryb2tlPSIjZmZmMmE4IiBzdHJva2Utd2lkdGg9IjEuNSI+PGNpcmNsZSBjeD0iOTAiIGN5PSIyNSIgcj0iOCIvPjxjaXJjbGUgY3g9IjI5IiBjeT0iNTAiIHI9IjciLz48Y2lyY2xlIGN4PSIxNTUiIGN5PSI0NiIgcj0iNyIvPjwvZz4KIDwvZz4KIDx1c2UgeGxpbms6aHJlZj0iI3NwYXJrIiB4PSI1MyIgeT0iMjMiLz48dXNlIHhsaW5rOmhyZWY9IiNzcGFyayIgeD0iMTU4IiB5PSIxMDUiLz48dXNlIHhsaW5rOmhyZWY9IiNzcGFyayIgeD0iMTgiIHk9IjkyIi8+PGNpcmNsZSBjeD0iMTM3IiBjeT0iMjMiIHI9IjIuNSIgZmlsbD0iI2ZmY2U4MSIvPgo8L3N2Zz4NCg==")}
+body.h5 .member-directory .perk-link{display:flex;flex-direction:column;gap:4px;align-items:flex-start;justify-content:center;padding:13px 0 13px 13px;min-height:76px;border-radius:12px;line-height:1.5;white-space:nowrap;background:var(--perk-art) no-repeat right 3px center / 36%,linear-gradient(110deg,#effffb,#bdeedf);color:#075e52;border:1px solid #d5f0e9}
+body.h5 .member-directory .perk-vip{background:var(--perk-art) no-repeat right 3px center / 40%,radial-gradient(circle at 90% 30%,#41655e,transparent 50%),#173534;color:#ffe1a5;border-color:#254441}
+.perk-link strong{display:flex;align-items:center;font-size:15px;gap:3px}.perk-link .glyph{width:13px;height:13px}.perk-link small{font-size:12px;opacity:.9}
+.reward-page{container-type:inline-size;margin-top:20px;--deep:#007966;--gold:#976323;--dim:#61757b}
+.reward-page h3{font-size:16px}.reward-page ul,.reward-page ol{list-style:none;padding:0;margin:0}
+.perk-hero{border-radius:16px;padding:clamp(18px,5cqi,30px);background:var(--perk-art) right 4% center / min(37%,195px) auto no-repeat,radial-gradient(ellipse at 75% 140%,#c6f6e6 44%,transparent 44.3%),linear-gradient(110deg,#e6faf5,#aaebd8);color:#035d51;display:flex;flex-direction:column;justify-content:center;min-height:clamp(142px,33cqi,196px)}
+.perk-kicker{display:flex;gap:6px;align-items:center;font-size:14px}.perk-kicker .glyph{width:17px;height:17px}
+.perk-hero h2{margin:7px 0;line-height:1.3;font-size:clamp(21px,5cqi,28px);display:flex;align-items:center;gap:8px;letter-spacing:.01em}
+.perk-hero h2 em{font-style:normal;font-size:1.42em;line-height:1.12;font-variant-numeric:tabular-nums}.perk-hero p{font-size:clamp(13px,3.4cqi,15px)}
+.vip-hero{color:#ffe6b9;background:var(--perk-art) right 5% center / min(37%,192px) auto no-repeat,radial-gradient(ellipse at 86% 8%,#b0a15c33,transparent 54%),radial-gradient(ellipse at 83% -32%,transparent 58%,#f7d99136 58.35%,transparent 58.7%,#fff3cd0d 68%,transparent 68.3%),linear-gradient(110deg,#142e2e,#245454)}
+.vip-hero h2{font-size:clamp(27px,7cqi,39px);font-weight:800;letter-spacing:.025em}.vip-hero h2 span{font-size:12px;line-height:1.5;background:#ffdfa61c;border:1px solid #ffe8bd55;border-radius:20px;padding:2px 8px;font-weight:500;letter-spacing:0}.vip-hero p,.vip-hero .perk-kicker{color:#fcf2dd}
+.reward-cycle,.reward-log,.vip-offers,.vip-notes{margin-top:22px}
+.perk-text{color:var(--deep);display:inline-flex;gap:3px;align-items:center;padding:4px 0;font-size:13px}.perk-text .glyph,.vip-invite .glyph:last-child{width:15px;height:15px}
+.reward-page .reward-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1.4cqi,10px);margin:14px 0 18px}
+.reward-days li{background:#f5f7f8;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 0;gap:9px;color:#4d636b;box-shadow:inset 0 0 0 1px #edf0f1;white-space:nowrap}
+.reward-days li:last-child{background:#fff6e3;color:#895617;box-shadow:inset 0 0 0 1px #faeac9}
+.reward-days li.collected{background:#f0faf6;color:#277969;box-shadow:none}
+.reward-days li.available{background:#e5f9f3;color:#006c5a;box-shadow:inset 0 0 0 1.5px #009a81;font-weight:600}
+.reward-days b{font-size:clamp(13px,3.6cqi,16px);line-height:1.3}.reward-days small{font-size:clamp(11px,3cqi,13px)}
+.reward-days i,.perk-success i{display:grid;place-items:center;width:clamp(22px,6cqi,31px);aspect-ratio:1;border-radius:50%;background:linear-gradient(150deg,#ffed9a,#ffc041);box-shadow:inset 0 0 0 2px #ffdc72,inset 0 0 0 3px #edab32,0 2px #e4941f;color:#9b590c;font:bold 12px Arial}
+.collected i{background:#009880;box-shadow:none;color:#fff}.collected i .glyph{width:15px;height:15px;stroke-width:3}.reward-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.perk-primary{width:100%;min-height:46px;border-radius:10px;color:white;background:#00846f;font-weight:600;font-size:15px}.perk-primary:disabled{background:#e3f5ef;color:#087363;opacity:1}
+.perk-balance{display:flex;align-items:center;gap:6px;font-size:13px;margin:11px 0;color:var(--dim)}.perk-balance b{color:#213f3e;font-size:15px}.perk-balance a{margin-left:auto}
+.vip-invite{background:#fff5df;color:#815211;display:flex;align-items:center;gap:8px;padding:13px 14px;border-radius:10px;font-size:14px}.vip-invite .glyph:last-child{margin-left:auto}
+.reward-log{border-top:1px solid var(--line);padding-top:18px}.reward-log small,.reward-log p{color:var(--dim);font-size:13px}.reward-log p{padding:16px 0 6px;line-height:1.75}
+.reward-log li{display:flex;justify-content:space-between;align-items:center;padding:14px 0;gap:10px}.reward-log li+li{border-top:1px solid var(--line)}.reward-log li small{display:block;margin-top:3px;font-size:12px}.reward-log li b{color:var(--deep)}
+.perk-benefits,.vip-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.perk-benefits{padding:22px 0;border-bottom:1px solid var(--line);gap:0}
+.perk-benefits>div{display:flex;align-items:center;flex-direction:column;gap:5px}.perk-benefits>div+div{border-left:1px solid var(--line)}
+.perk-benefits .glyph{width:26px;height:26px;color:var(--gold);margin-bottom:3px}.perk-benefits small{color:var(--dim);font-size:12px}
+.vip-plans{margin-top:14px}.vip-plan{border-radius:12px;padding:17px 2px 13px;display:grid;justify-items:center;gap:6px;position:relative;border:1px solid #e1e6e6;color:#38474d;white-space:nowrap}
+.vip-plan strong{font-size:15px}.vip-plan b{font-size:clamp(18px,4.3cqi,25px)}.vip-plan span{font-size:12px}.vip-plan small{color:var(--dim)}
+.vip-plan[aria-pressed=true]{border-color:#bb812f;box-shadow:inset 0 0 0 .5px #bb812f;color:#784811;background:linear-gradient(#fff9eb,#fff4dc)}
+.vip-plan[aria-pressed=true]:after{content:'✓';position:absolute;right:0;top:0;color:#fff;background:#a9752e;border-radius:0 10px 0 10px;line-height:18px;font-weight:bold;width:21px;font-size:12px}
+.vip-plan:hover{border-color:#c89b55}.vip-offers .perk-balance{margin:16px 0 6px}.vip-expiry{margin:0 0 16px;font-size:13px;color:var(--dim);line-height:1.75}
+.vip-notes{padding-top:18px;border-top:1px solid var(--line)}.vip-notes h3{font-size:15px}.vip-notes p{font-size:13px;color:var(--dim);line-height:1.8;margin:8px 0 6px}
+.vip-wallet-note{display:flex;align-items:center;gap:6px;color:#84500e;background:#fff4df;padding:9px 12px;border-radius:8px;font-size:13px;margin:-9px 0 20px}
+.vip-order>div:last-child{text-align:right}.vip-order>div:first-child>strong{color:#825414}
+.vip-summary{display:grid;grid-template-columns:auto 1fr;gap:12px;padding:16px;background:#f6f9f8;border-radius:10px;color:#526467;font-size:14px}.vip-summary dd{text-align:right;margin:0;font-weight:600;color:#163a36}
+.perk-success{display:flex;flex-direction:column;align-items:center;gap:15px;padding-top:6px;text-align:center}.perk-success strong{font-size:24px;color:#036f5c}.perk-success i{width:56px;font-size:24px}.perk-success>.glyph{width:52px;height:52px;color:#b67a26}.perk-success p{margin:0 0 20px}
+body.h5 .reward-page{margin:0}body.h5 .account-content:is([data-area=vip],[data-area=checkin]){padding:12px 12px 18px}
+body.h5 .perk-dialog{width:min(100%,366px);padding:22px 18px}body.h5 .perk-dialog .btn{padding-inline:9px}
+@container (max-width:380px){
+ .perk-hero{padding:16px;min-height:132px;background-position-x:97%,center,center,center}
+ .perk-hero h2{gap:5px}.perk-hero p,.perk-kicker{font-size:12px}
+ .perk-benefits{padding:18px 0}.perk-benefits small{font-size:11px}.perk-benefits strong{font-size:13px}
+ .vip-plans{gap:7px}.vip-plan{padding:16px 0 11px}.vip-plan b{font-size:17px}.vip-plan span{font-size:11px}
+ .reward-cycle,.vip-offers,.reward-log,.vip-notes{margin-top:18px}.reward-days li{gap:7px;padding:10px 0;border-radius:8px}.reward-days li i{font-size:10px}
+ .reward-page .reward-days{margin:10px 0 14px}.vip-invite{font-size:13px}.reward-page h3{font-size:15px}
+}
+@container (max-width:305px){.vip-plan span{display:grid}.reward-page .reward-days{gap:3px}.reward-days li small{font-size:10px}.reward-days li b{font-size:12px}.perk-hero{padding-left:12px}.perk-hero p{font-size:11px}}
+@media(max-width:359px){body.h5 .member-directory .perk-link{padding-left:9px;background-size:30%,auto,auto;background-position:right 3px center,center,center}.perk-link strong{font-size:14px}.perk-link small{font-size:11px}}
+
+</style>
 </head>
 <body>
   <div class="demo-chrome">
@@ -1465,7 +1529,7 @@ body.h5 .invite-poster{margin-top:0}body.h5 .invite-links a{font-size:13px;gap:4
         <option value="detail?id=1&comment=team-reply">评论与楼中楼</option>
       </optgroup>
       <optgroup label="个人中心功能">
-        <option value="account?tab=wallet">我的钱包</option>
+        <option value="account?tab=wallet">我的钱包</option><option value="account?tab=checkin">每日签到</option><option value="account?tab=vip">VIP 会员</option>
         <option value="account?tab=purchases">我的购买</option><option value="account?tab=my-community">我的社区</option><option value="account?tab=ai">我的 AI</option><option value="account?tab=verify">博主认证</option>
         <option value="account?tab=coupons">我的卡券</option><option value="account?tab=redeem">兑换码</option><option value="account?tab=invite">邀请好友</option><option value="account?tab=invite-code">邀请码</option><option value="account?tab=groups">官方吃瓜群</option><option value="account?tab=faq">常见问题</option>
       </optgroup>
@@ -1568,9 +1632,9 @@ function acg(){let type=q.get('type')||'小说',genre=q.get('genre'),tag=type===
 function getBook(){return [...BOOKS,...COMICS].find(b=>b.id===Number(q.get('id')))||BOOKS[0]}
 function book(){const b=getBook(),saved=state.favorites.includes('b'+b.id),unit=b.type==='漫画'?'话':'章',page=Number(q.get('page'))||1;return `${acgNav()}<main class="main wide"><div class="breadcrumb">${link('acg','ACG / '+b.type,'',{type:b.type})}</div><section class="panel book-details"><div class="row" style="align-items:flex-start;gap:24px">${bookCover(b)}<div class="grow"><h1>${esc(b.title)}</h1><div class="row wrap" style="margin:8px 0">${bookLabels(b)}<small class="muted">${b.complete?'已完结':'连载中'} · 共${b.chapters}${unit}</small></div><p>${b.type==='小说'?'她回到离开多年的海港小城，在旧街尽头的书店里遇见故人。那些未说出口的话，随着海风与潮汐再次浮现。':b.intro||'城市的夏天总是很长。某天，转学生遇见住在海边旧屋的少女，一段关于告别、约定与重新出发的故事就此展开。'}</p><p class="small" style="margin-top:12px">作者 · ${b.type==='漫画'?'夏日企划组':'海岸线'}　浏览 ${b.views}万　收藏 ${b.saved}万</p><div class="row wrap" style="margin-top:20px">${link('reader','开始阅读','btn',{id:b.id,chapter:1})}${action('favorite',icon('heart')+(saved?'已收藏':'收藏'),'btn soft',`data-id="b${b.id}"`)}${action('share','分享','btn white')}</div></div></div></section>${postAd(b.id,'paired')}<section class="panel"><div class="between section-heading"><h2>章节目录</h2><small class="muted">显示第${(page-1)*10+1}–${Math.min(page*10,b.chapters)}${unit} · 共${b.chapters}${unit}</small></div><div class="chapters">${Array.from({length:Math.min(10,b.chapters-(page-1)*10)},(_,i)=>{let n=(page-1)*10+i+1;return link('reader',`第${String(n).padStart(2,'0')}${unit} ${['旧街来信','海边的约定','重逢的午后','风铃与旧书','未寄出的信'][i%5]}`,'',{id:b.id,chapter:n})}).join('')}</div>${pagination(Math.ceil(b.chapters/10))}</section><h2 style="margin:28px 0 18px">相似作品推荐</h2><div class="chapters">${(b.type==='漫画'?COMICS:BOOKS).filter(v=>v.id!==b.id).slice(0,6).map(bookRow).join('')}</div></main>`;}
 function reader(){const b=getBook(),ch=Math.min(b.chapters,Math.max(1,Number(q.get('chapter'))||1)),unit=b.type==='漫画'?'话':'章';const paras=['海风吹过旧街时，潮声刚好漫过傍晚。林晚拖着行李箱停在那家旧书店门口，木招牌上褪色的字仍然清晰，像某个人从未离开。','推门时，风铃轻轻响了两声。柜台后的人抬起头，先是怔了一下，随后把手边的书合上。她想好的问候忽然全都忘了，只剩一句：「这条街变化不大。」','「你也没变。」他笑着说。窗外的光落在书页边缘，像一封迟到了很多年的信。林晚低头看见桌上那本旧日记，封面上还留着她当年写下的日期。','她伸手去拿，指尖却先碰到了另一只手。两个人同时停住，街道上的自行车铃声从门外掠过。许多年前没有说完的话，在这一刻重新有了开头。','书店里很安静，只有旧钟缓慢地走着。林晚翻开第一页，纸张之间夹着一张泛黄的明信片，背面只写着一句话：等海风再起时，回来看看。'];return `${acgNav()}<main class="main"><div class="reader-toolbar">${link('book','‹ 返回详情','btn white',{id:b.id})}<div class="row">${action('font-smaller','A−')}${action('font-larger','A＋')}${action('night',state.night?'日间模式':'夜间模式')}</div></div><article class="reader ${state.night?'night':''}" style="font-size:${state.bookFont}px"><h1>${esc(b.title)}<br>第${String(ch).padStart(2,'0')}${unit} ${ch===1?'旧街来信':'海边的约定'}</h1>${b.type==='漫画'?`<div class="comic-pages">${[1,2,3,4].map((n,i)=>`<figure class="comic-panel" style="background:${['#d9e8e5','#e6ded4','#d8dcea','#eee2d2'][i]}"><h3>${['夏日 · 海边的旧屋','「你还是回来了。」','远处的灯塔亮了','未完待续'][i]}</h3><figcaption>${['海风吹过窗边，带来咸咸的潮湿气味。','「你还是回来了。」','两个人都没有说话，只听见浪声一遍遍靠近。','下一话：旧书店的约定'][i]}</figcaption></figure>`).join('')}</div>`:paras.map(t=>'<p>'+t+'</p>').join('')}<div class="between" style="margin-top:40px">${ch>1?link('reader','‹ 上一'+unit,'btn white',{id:b.id,chapter:ch-1}):'<span></span>'}<small class="muted">第 ${ch} / ${b.chapters} ${unit}</small>${ch<b.chapters?link('reader','下一'+unit+' ›','btn',{id:b.id,chapter:ch+1}):link('book','返回作品','btn',{id:b.id})}</div><p class="muted" style="font-size:11px;text-align:center;text-indent:0">作品内容仅供阅读体验展示 · 请支持正版与原创作者</p></article></main>`;}
-function wallet(){let p=PLANS[state.plan];return `<h1>我的钱包</h1><p class="subtitle">充值金币，发现更多精彩内容</p><div class="wallet-balance"><small class="muted">当前金币余额</small><div><b>${fmt(state.balance)}</b>金币</div><p>金币可用于解锁付费内容，充值后实时到账</p></div><div class="between"><h3>选择充值套餐</h3><small class="muted">限时加赠 · 充值越多赠送越多</small></div><div class="plans">${PLANS.map((p,i)=>action('plan',`<span class="tag">${p.label}</span><strong>${fmt(p.coins)} 金币</strong><small>加赠 ${fmt(p.gift)} 金币</small><span class="price">¥ ${p.price.toFixed(2)}</span><del>¥ ${p.old.toFixed(2)}</del>`,'plan '+(i===state.plan?'active':''),`data-index="${i}" aria-pressed="${i===state.plan}"`)).join('')}</div>${walletCoupon()}<h3>选择支付方式</h3><div class="pay-methods">${['支付宝','微信支付','银行卡'].map(t=>action('payment',(state.pay===t?'◉　':'○　')+t,state.pay===t?'active':'',`data-value="${t}"`)).join('')}</div><div class="pay-footer"><div><p class="small brand">预计到账 ${fmt(p.coins+p.gift+walletBonus())} 金币（含赠送 ${fmt(p.gift+walletBonus())}）</p><p>应付金额 <strong>¥ ${p.price.toFixed(2)}</strong></p></div>${action('recharge','立即充值','btn')}</div><small class="muted">点击充值即表示您已阅读并同意${action('service','《金币充值服务协议》','brand','data-label="金币充值服务协议"')}</small><div class="tips"><strong>温馨提示</strong><br>1. 充值成功后金币自动到账，可在“我的订单”查看充值记录。<br>2. 支付遇到延迟时，请勿重复付款；可稍后刷新余额或联系在线客服。<br>3. 金币仅限本站消费使用，不支持提现、转赠。<br>4. 本演示中的充值为模拟操作，不产生真实扣款。</div>`;}
+function wallet(){const p=PLANS[state.plan],vipGift=membership.topUp(p.coins);return `<h1>我的钱包</h1><p class="subtitle">充值金币，发现更多精彩内容</p><div class="wallet-balance"><small class="muted">当前金币余额</small><div><b>${fmt(state.balance)}</b>金币</div><p>金币可用于解锁内容和开通 VIP，充值后实时到账</p></div><div class="between"><h3>选择充值套餐</h3><small class="muted">限时加赠 · 充值越多赠送越多</small></div><div class="plans">${PLANS.map((p,i)=>action('plan',`<span class="tag">${p.label}</span><strong>${fmt(p.coins)} 金币</strong><small>加赠 ${fmt(p.gift)} 金币</small><span class="price">¥ ${p.price.toFixed(2)}</span><del>¥ ${p.old.toFixed(2)}</del>`,'plan '+(i===state.plan?'active':''),`data-index="${i}" aria-pressed="${i===state.plan}"`)).join('')}</div>${walletCoupon()}${vipGift?`<p class="vip-wallet-note">${membership.mark('vip')}VIP 额外加赠 ${fmt(vipGift)} 金币</p>`:''}<h3>选择支付方式</h3><div class="pay-methods">${['支付宝','微信支付','银行卡'].map(t=>action('payment',(state.pay===t?'◉　':'○　')+t,state.pay===t?'active':'',`data-value="${t}"`)).join('')}</div><div class="pay-footer"><div><p class="small brand">预计到账 ${fmt(p.coins+p.gift+walletBonus()+vipGift)} 金币（含赠送 ${fmt(p.gift+walletBonus()+vipGift)}）</p><p>应付金额 <strong>¥ ${p.price.toFixed(2)}</strong></p></div>${action('recharge','立即充值','btn')}</div><small class="muted">点击充值即表示您已阅读并同意${action('service','《金币充值服务协议》','brand','data-label="金币充值服务协议"')}</small><div class="tips"><strong>温馨提示</strong><br>1. 充值成功后金币自动到账，可在“我的订单”查看充值记录。<br>2. 支付遇到延迟时，请勿重复付款；可稍后刷新余额或联系在线客服。<br>3. 金币仅限本站消费使用，不支持提现、转赠。<br>4. 本演示中的充值为模拟操作，不产生真实扣款。</div>`;}
 function accountContent(tab){if(tab==='wallet')return wallet();if(tab==='messages')return messageCenter();const service=SERVICES.find(x=>x[0]===tab)||SERVICES[0];let result=`<div class="between"><h1>${service[1]}</h1>${['history','favorites'].includes(tab)?action(tab==='history'?'clear-history':'manage-favorites',tab==='history'?'清空历史':'清空收藏','text-btn'):''}</div>${service[2]?`<p class="subtitle">${service[2]}</p>`:''}`;
-if(tab==='orders'){let list=[...state.orders,{id:'51D202612070001',price:29.9,coins:3450,time:'2026-12-07 10:30',method:'支付宝',status:'success'},{id:'51D202611260002',price:9.9,coins:1100,time:'2026-11-26 14:28',method:'微信支付',status:'success'},{id:'51D202611200003',price:59.9,coins:7200,time:'2026-11-20 18:20',method:'支付宝',status:'closed'}],filter=q.get('status')||'all';if(filter!=='all')list=list.filter(o=>o.status===filter);result+=`<div class="row wrap"><select class="control" data-account-filter="status" aria-label="订单状态"><option value="all">全部订单</option><option value="success" ${filter==='success'?'selected':''}>充值成功</option><option value="closed" ${filter==='closed'?'selected':''}>已关闭</option></select><small class="muted">共 ${list.length} 笔订单</small></div>${list.map(o=>`<div class="order-row"><div><strong>${fmt(o.coins)} 金币</strong><p>订单号 ${o.id}</p><p>${o.time} · ${o.method}</p></div><div><strong>¥ ${o.price.toFixed(2)}</strong><br><small style="color:${o.status==='closed'?'var(--muted)':'var(--brand)'}">${o.status==='closed'?'已关闭':'充值成功'}</small></div></div>`).join('')}`;}
+if(tab==='orders'){let list=[...state.orders,{id:'51D202612070001',price:29.9,coins:3450,time:'2026-12-07 10:30',method:'支付宝',status:'success'},{id:'51D202611260002',price:9.9,coins:1100,time:'2026-11-26 14:28',method:'微信支付',status:'success'},{id:'51D202611200003',price:59.9,coins:7200,time:'2026-11-20 18:20',method:'支付宝',status:'closed'}],filter=q.get('status')||'all';if(filter!=='all')list=list.filter(o=>o.status===filter);result+=`<div class="row wrap"><select class="control" data-account-filter="status" aria-label="订单状态"><option value="all">全部订单</option><option value="success" ${filter==='success'?'selected':''}>已完成</option><option value="closed" ${filter==='closed'?'selected':''}>已关闭</option></select><small class="muted">共 ${list.length} 笔订单</small></div>${list.map(o=>o.type==='vip'?membership.orderRow(o):`<div class="order-row"><div><strong>${fmt(o.coins)} 金币</strong><p>订单号 ${o.id}</p><p>${o.time} · ${o.method}</p></div><div><strong>¥ ${o.price.toFixed(2)}</strong><br><small style="color:${o.status==='closed'?'var(--muted)':'var(--brand)'}">${o.status==='closed'?'已关闭':'充值成功'}</small></div></div>`).join('')}`;}
 if(tab==='history'||tab==='favorites')result+=libraryPanel();
 if(tab==='subscriptions')result+=followingList();
 if(Object.hasOwn(personalPanels,tab))result+=personalPanels[tab]();
@@ -1604,8 +1668,8 @@ function toggleList(key,id){let list=state[key];state[key]=list.includes(id)?lis
 function copy(text){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(text).then(()=>toast('已复制到剪贴板'),()=>fallbackCopy(text));fallbackCopy(text);}
 function fallbackCopy(text){const input=document.createElement('textarea');input.value=text;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();const success=document.execCommand('copy');input.remove();toast(success?'已复制到剪贴板':'请选择弹窗内的链接进行复制');}
 function share(){let value=location.href;modal('分享给同好',`<p>把感兴趣的内容分享给朋友，发现更多精彩。</p><div class="share-url" tabindex="0">${esc(value)}</div>${action('copy-share','复制链接','btn full')}<p class="small">离线演示请将完整文件夹或压缩包一起分享。</p>`);}
-function recharge(){let p=PLANS[state.plan];modal('确认充值',`<p>充值账号：星河漫游者<br>充值套餐：${fmt(p.coins)} + ${fmt(p.gift)} 金币${walletBonus()?'<br>卡券加赠：+'+walletBonus()+' 金币':''}<br>支付方式：${state.pay}</p><div class="pay-footer"><span>应付金额</span><strong>¥ ${p.price.toFixed(2)}</strong></div><p class="small">这是演示充值，不会产生真实扣款。确认后更新演示余额及订单。</p><div class="row">${action('close','取消','btn white grow')}${action('confirm-recharge','确认模拟充值','btn grow')}</div>`);}
-function confirmRecharge(){const p=PLANS[state.plan],extra=walletBonus(),total=p.coins+p.gift+extra;if(extra){save('usedCoupons',[...usedCoupons(),state.coupon]);state.coupon=''}state.balance+=total;const d=new Date(),time=d.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});state.orders.unshift({id:'51D'+Date.now(),price:p.price,coins:total,time,method:state.pay,status:'success'});save('balance',state.balance);save('orders',state.orders);render(true);modal('充值成功',`<div class="success-mark">✓</div><p style="text-align:center">${fmt(total)} 金币已到账<br>当前余额 <strong class="brand">${fmt(state.balance)}</strong> 金币</p><p class="small" style="text-align:center">模拟充值已完成，未产生真实扣款。</p><div class="row">${action('close','完成','btn soft grow')}${action('orders','查看订单','btn grow')}</div>`);}
+function recharge(){const p=PLANS[state.plan],vipGift=membership.topUp(p.coins);modal('确认充值',`<p>充值账号：星河漫游者<br>充值套餐：${fmt(p.coins)} + ${fmt(p.gift)} 金币${walletBonus()?'<br>卡券加赠：+'+walletBonus()+' 金币':''}${vipGift?'<br>VIP 加赠：+'+fmt(vipGift)+' 金币':''}<br>支付方式：${state.pay}</p><div class="pay-footer"><span>应付金额</span><strong>¥ ${p.price.toFixed(2)}</strong></div><p class="small">这是演示充值，不会产生真实扣款。确认后更新演示余额及订单。</p><div class="row">${action('close','取消','btn white grow')}${action('confirm-recharge','确认模拟充值','btn grow')}</div>`);}
+function confirmRecharge(){const p=PLANS[state.plan],extra=walletBonus(),total=p.coins+p.gift+extra+membership.topUp(p.coins);if(extra){save('usedCoupons',[...usedCoupons(),state.coupon]);state.coupon=''}state.balance+=total;const d=new Date(),time=d.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});state.orders.unshift({id:'51D'+Date.now(),price:p.price,coins:total,time,method:state.pay,status:'success'});save('balance',state.balance);save('orders',state.orders);render(true);modal('充值成功',`<div class="success-mark">✓</div><p style="text-align:center">${fmt(total)} 金币已到账<br>当前余额 <strong class="brand">${fmt(state.balance)}</strong> 金币</p><p class="small" style="text-align:center">模拟充值已完成，未产生真实扣款。</p><div class="row">${action('close','完成','btn soft grow')}${action('orders','查看订单','btn grow')}</div>`);}
 function confirmClear(key,title){modal(title,`<p>确认${title}？此操作会清除当前浏览器中的演示记录。</p><div class="row">${action('close','取消','btn white grow')}${action('confirm-clear','确认清空','btn grow',`data-key="${key}"`)}</div>`);}
 function startPlayback(){const player=$('#demo-player');if(!player)return;state.playing=!state.playing;player.classList.toggle('playing',state.playing);player.querySelector('.player-note').hidden=false;player.querySelector('.play').innerHTML=state.playing?'Ⅱ':icon('play');player.querySelector('.play').setAttribute('aria-label',state.playing?'暂停演示视频':'播放演示视频');player.querySelector('.player-toggle').textContent=state.playing?'Ⅱ':'▶';clearInterval(playTimer);if(state.playing){playTimer=setInterval(()=>{state.seconds=Math.min(204,state.seconds+1);updatePlayback();if(state.seconds===204){state.playing=false;clearInterval(playTimer);player.classList.remove('playing');player.querySelector('.player-toggle').textContent='▶';player.querySelector('.play').innerHTML=icon('play');}},1000)}}
 function updatePlayback(){if(!$('#video-time'))return;$('#video-time').textContent=String(Math.floor(state.seconds/60)).padStart(2,'0')+':'+String(state.seconds%60).padStart(2,'0')+' / 03:24';$('#video-progress').value=state.seconds;}
@@ -3474,9 +3538,149 @@ function liveTopics(){
 </script>
   <script>
 'use strict';
+// Demo membership: benefits and prices are denominated in the existing wallet's coins.
+const membership=(()=>{
+  const rewards=[10,15,20,25,30,40,60];
+  const plans=[{name:'月卡',days:30,cost:980},{name:'季卡',days:90,cost:2580},{name:'年卡',days:365,cost:8880}];
+  const rechargeRate=0.1;
+  const today=()=>beijingTime().slice(0,10);
+  let displayedDate=today();
+  // Recheck an open directory, wallet or rewards page at the China day boundary.
+  function refreshDate(){
+    const date=today();if(date===displayedDate)return;
+    displayedDate=date;
+    if(route!=='account'||![null,'vip','wallet','checkin'].includes(q.get('tab')))return;
+    if($('[data-action=vip-confirm],[data-action=confirm-recharge]')){closeModal();toast('日期已更新，请重新确认权益和金额')}
+    render(true);
+  }
+  function scheduleDay(){
+    const midnight=Date.parse(dayOffset(today(),1)+'T00:00:00+08:00');
+    setTimeout(()=>{refreshDate();scheduleDay()},Math.max(250,midnight-Date.now()+50));
+  }
+  scheduleDay();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDate()});
+  window.addEventListener('storage',e=>{
+    if(!['51-demo-balance','51-demo-orders','51-demo-checkins'].includes(e.key))return;
+    state.balance=read('balance',state.balance);state.orders=read('orders',state.orders);
+    if(route==='account'&&[null,'wallet','vip','checkin','orders'].includes(q.get('tab'))){
+      if($('[data-action=vip-confirm],[data-action=confirm-recharge]')){closeModal();toast('余额或权益已更新，请重新确认')}
+      render(true);
+    }
+  });
+  const log=()=>read('checkins',[]);
+  let selected=0;
+  const iconPaths={
+    checkin:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/>',
+    vip:'<path d="m3 7 5 4 4-7 4 7 5-4-2 10H5zM6 21h12"/><circle cx="12" cy="3.5" r="1"/><circle cx="2.5" cy="6.5" r="1"/><circle cx="21.5" cy="6.5" r="1"/>'
+  };
+  const mark=key=>`<svg class="glyph" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${iconPaths[key]}</svg>`;
+  function status(){
+    const until=state.orders.find(o=>o.type==='vip'&&o.status==='success')?.until||'';
+    return {until,active:until>=today()};
+  }
+  const topUp=coins=>status().active?Math.round(coins*rechargeRate):0;
+  function progress(){
+    const entries=log(),last=entries[0],date=today(),done=last?.date===date;
+    const streak=(done||last?.date===dayOffset(date,-1))?last.streak:0;
+    const slot=(done?streak-1:streak)%rewards.length;
+    const amount=done?last.amount:rewards[slot]*(status().active?2:1);
+    return {entries,date,done,streak,slot,amount};
+  }
+  function shortcuts(){
+    const {done,amount}=progress(),{active,until}=status();
+    const card=(key,label,tip)=>`<a class="perk-link perk-${key}" aria-label="${label}" href="${href('account',{tab:key})}"><strong>${label}${glyph('ChevronRight')}</strong><small>${tip}</small></a>`;
+    return `<div class="perk-shortcuts">${card('checkin',done?'今日已签到':'每日签到',done?`已领 ${amount} 金币`:`可领 ${amount} 金币`)}${card('vip','VIP 会员',active?until.slice(5).replace('-','/')+' 到期':until?'会员已到期':'签到金币翻倍')}</div>`;
+  }
+  function checkin(){
+    const {entries,done,date,streak,slot,amount}=progress(),vip=status();
+    const start=dayOffset(date,-slot),next=dayOffset(date,1);
+    const futureAmount=(i,day)=>rewards[i]*(vip.until>=day?2:1);
+    const days=rewards.map((_,i)=>{
+      const day=dayOffset(start,i),earned=i<slot||i===slot&&done;
+      const coins=earned?entries[slot-i-(done?0:1)].amount:futureAmount(i,day);
+      const label=i===slot?'今天':'第'+(i+1)+'天';
+      return `<li class="${earned?'collected':i===slot?'available':''}" ${i===slot?'aria-current="date"':''}><small>${label}</small><i aria-hidden="true">${earned?glyph('Check'):'51'}</i><b>+${coins}</b>${earned?'<span class="reward-sr">已领取</span>':''}</li>`;
+    }).join('');
+    const records=entries.slice(0,7).map(item=>`<li><div><strong>${item.date===date?'今天':dayText(item.date)}</strong><small>连续第 ${item.streak} 天${item.double?' · VIP 双倍':''}</small></div><b>+${item.amount} 金币</b></li>`).join('');
+    return `<div class="reward-page">
+      <section class="perk-hero streak-hero"><div class="perk-kicker">${mark('checkin')} ${dayText(date)}</div>
+        <h2>连续签到 <em>${streak}</em> 天</h2>
+        <p>${done?'明天可领 '+futureAmount((slot+1)%rewards.length,next)+' 金币':'今天可领 '+amount+' 金币'}${(done?vip.until>=next:vip.active)?' · VIP 双倍':''}</p></section>
+      <section class="reward-cycle"><div class="between"><h3>七日签到奖励</h3>${action('checkin-rules','签到规则','perk-text')}</div>
+        <ol class="reward-days">${days}</ol>
+        ${action('claim-daily',done?glyph('Check')+' 今日已签到':`立即签到，领取 ${amount} 金币`,'btn perk-primary',done?'disabled':'')}
+        <div class="perk-balance">金币余额 <b>${fmt(state.balance)}</b>${toSection('wallet','我的钱包'+glyph('ChevronRight'),'perk-text')}</div>
+      </section>
+      ${toSection('vip',mark('vip')+`<span>${vip.active?'VIP 双倍签到奖励生效中':'开通 VIP，签到奖励翻倍'}</span>`+glyph('ChevronRight'),'vip-invite')}
+      <section class="reward-log"><div class="between"><h3>签到记录</h3><small>最近 7 次</small></div>
+        ${records?`<ul>${records}</ul>`:'<p>还没有签到记录，完成首次签到即可领取金币。</p>'}
+      </section></div>`;
+  }
+  function claim(){
+    const {entries,date,streak,done,amount}=progress();
+    if(done){render(true);return}
+    save('checkins',[{date,amount,streak:streak+1,double:status().active},...entries].slice(0,7));
+    state.balance+=amount;save('balance',state.balance);render(true);
+    modal('签到成功',`<div class="perk-success"><i>51</i><strong>+${amount} 金币</strong><p>已连续签到 ${streak+1} 天，奖励已存入钱包。</p></div><div class="row">${toSection('wallet','查看钱包','btn soft grow')}${action('close','完成','btn grow')}</div>`,'perk-dialog');
+  }
+  const expires=plan=>{const vip=status();return dayOffset(vip.active?vip.until:today(),plan.days-(vip.active?0:1))};
+  function vipPage(){
+    const {until,active}=status(),plan=plans[selected],enough=state.balance>=plan.cost;
+    const choices=plans.map((item,index)=>action('vip-plan',`<strong>${item.name}</strong><span><b>${fmt(item.cost)}</b> 金币</span><small>${item.days} 天</small>`,'vip-plan',`data-index="${index}" aria-pressed="${selected===index}"`)).join('');
+    const benefits=[['checkin','签到翻倍','每日领双倍金币'],['TrendingUp','充值加赠',`额外赠送 ${rechargeRate*100}%`],['vip','会员标识','专属皇冠徽标']];
+    const perks=benefits.map(([key,title,sub])=>`<div>${iconPaths[key]?mark(key):glyph(key)}<strong>${title}</strong><small>${sub}</small></div>`).join('');
+    return `<div class="reward-page">
+      <section class="perk-hero vip-hero"><div class="perk-kicker">星河漫游者</div><h2>51 VIP <span>${active?'已开通':until?'已到期':'未开通'}</span></h2>
+        <p>${active?until+' 到期':until?'已于 '+until+' 到期':'开通会员，享受专属权益'}</p></section>
+      <div class="perk-benefits">${perks}</div>
+      <section class="vip-offers"><div class="between"><h3>选择会员时长</h3>${toSection('orders','我的订单'+glyph('ChevronRight'),'perk-text')}</div>
+        <div class="vip-plans" role="group" aria-label="会员套餐">${choices}</div>
+        <div class="perk-balance">金币余额 <b>${fmt(state.balance)}</b>${toSection('wallet','去充值'+glyph('ChevronRight'),'perk-text')}</div>
+        <p class="vip-expiry" aria-live="polite">${enough?`${active?'续费':'开通'}后有效至 ${expires(plan)}，到期不自动续费。`:`还差 ${fmt(plan.cost-state.balance)} 金币，请先充值。`}</p>
+        ${enough?action('vip-review',`${active?'立即续费':'立即开通'} · ${fmt(plan.cost)} 金币`,'btn perk-primary'):toSection('wallet','余额不足，去充值','btn perk-primary')}
+      </section>
+      <div class="vip-notes"><h3>会员说明</h3><p>签到奖励以领取时的会员状态为准，已领取的奖励不补发。充值额外赠送基础金币的 ${rechargeRate*100}%，可与加赠券叠加。</p>${toSection('checkin','去每日签到'+glyph('ChevronRight'),'perk-text')}</div>
+    </div>`;
+  }
+  function review(){
+    const plan=plans[selected],renew=status().active;
+    modal(renew?'确认续费 VIP':'确认开通 VIP',`<dl class="vip-summary"><dt>会员套餐</dt><dd>VIP ${plan.name} · ${plan.days} 天</dd><dt>有效至</dt><dd>${expires(plan)}</dd><dt>支付金币</dt><dd>${fmt(plan.cost)} 金币</dd><dt>剩余余额</dt><dd>${fmt(state.balance-plan.cost)} 金币</dd></dl><p>本次仅扣除演示金币，不产生真实支付，不自动续费。</p><div class="row">${action('close','取消','btn white grow')}${action('vip-confirm',renew?'确认续费':'确认开通','btn grow')}</div>`,'perk-dialog');
+  }
+  function confirm(button){
+    if(!button.isConnected||button.disabled)return;
+    button.disabled=true;
+    const plan=plans[selected],renew=status().active,until=expires(plan);
+    closeModal();
+    if(state.balance<plan.cost){render(true);toast('金币不足，请先充值');return}
+    state.balance-=plan.cost;
+    state.orders.unshift({type:'vip',id:'51V'+Date.now(),name:plan.name,cost:plan.cost,days:plan.days,renew,until,time:beijingTime(),status:'success'});
+    save('orders',state.orders);save('balance',state.balance);render(true);
+    modal(renew?'续费成功':'开通成功',`<div class="perk-success">${mark('vip')}<strong>51 VIP 会员</strong><p>会员有效至 ${until}<br>当前余额 ${fmt(state.balance)} 金币</p></div><div class="row">${toSection('orders','查看订单','btn soft grow')}${action('close','完成','btn grow')}</div>`,'perk-dialog');
+  }
+  function orderRow(o){
+    return `<div class="order-row vip-order"><div><strong>VIP ${esc(o.name)} · ${o.days} 天</strong><p>订单号 ${esc(o.id)}</p><p>${esc(o.time)} · 金币支付</p></div><div><strong>${fmt(o.cost)} 金币</strong><br><small>${o.renew?'续费':'开通'}成功</small></div></div>`;
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-action]');if(!b)return;
+    switch(b.dataset.action){
+      case 'checkin-rules':modal('签到规则',`<p>每天可签到一次，北京时间 00:00 刷新。奖励直接存入金币钱包。</p><p>连续 7 天可领 ${rewards.reduce((a,b)=>a+b,0)} 金币。第 8 天开始新一轮，连续天数继续累计。漏签后从第 1 天重新开始。</p><p>VIP 在有效期内签到可领双倍金币，当天已经领取的奖励不补发。</p>${action('close','知道了','btn full')}`);break;
+      case 'claim-daily':claim();break;
+      case 'vip-plan':selected=Number(b.dataset.index);render(true);$('.vip-plan[aria-pressed=true]').focus({preventScroll:true});break;
+      case 'vip-review':review();break;
+      case 'vip-confirm':confirm(b);break;
+    }
+  });
+  return {checkin,vipPage,shortcuts,mark,status,topUp,orderRow};
+})();
+
+</script>
+  <script>
+'use strict';
 const SERVICES=[
   ['wallet','我的钱包','金币余额与充值','wallet'],
-  ['orders','我的订单','查看充值记录与订单状态','orders'],
+  ['checkin','每日签到','','checkin'],
+  ['vip','VIP 会员','','vip'],
+  ['orders','我的订单','查看充值与会员订单','orders'],
   ['history','浏览历史','最近看过的精彩，都在这里','history'],
   ['favorites','我的收藏','喜欢的内容，随时再看','service-heart'],
   ['subscriptions','我的关注','查看关注的视频作者与社区用户','users'],
@@ -3492,15 +3696,15 @@ const SERVICES=[
   ['groups','官方吃瓜群','选择常用平台，查看群入口和交流须知。','Users'],
   ['faq','常见问题','按主题查看解答，或直接联系在线客服。','BookOpen']
 ];
-const accountGroups=[['账户与权益',['wallet','orders','coupons']],['我的内容',['history','favorites','subscriptions','purchases']],['互动与创作',['messages','my-community','ai','verify']],['邀请与推广',['invite','invite-code','redeem','groups']],['帮助与服务',['faq']]];
+const accountGroups=[['账户与权益',['wallet','checkin','vip','orders','coupons']],['我的内容',['history','favorites','subscriptions','purchases']],['互动与创作',['messages','my-community','ai','verify']],['邀请与推广',['invite','invite-code','redeem','groups']],['帮助与服务',['faq']]];
 function centerLink(tab){
   const [,name,,image]=SERVICES.find(s=>s[0]===tab),current=q.get('tab')===tab;
   const badge=tab==='messages'&&unread()?`<span class="chip" aria-label="${unread()} 条未读消息">${unread()}</span>`:'';
-  return `<a href="${href('account',{tab})}" class="center-entry${current?' active':''}" ${current?'aria-current="page"':''} aria-label="${name}">${localIcons[image]?glyph(image):icon(image)}<span>${name}</span>${badge}</a>`;
+  return `<a href="${href('account',{tab})}" class="center-entry${current?' active':''}" ${current?'aria-current="page"':''} aria-label="${name}">${['checkin','vip'].includes(tab)?membership.mark(tab):localIcons[image]?glyph(image):icon(image)}<span>${name}</span>${badge}</a>`;
 }
 function groupedEntries(){
   return accountGroups.map(([name,keys])=>{
-    const shown=keys.filter(key=>state.mode==='web'||key!=='groups');
+    const shown=keys.filter(key=>state.mode==='web'||!['groups','vip','checkin'].includes(key));
     return `<section class="center-section"><h3>${name}</h3>${shown.map(key=>centerLink(key)).join('')}</section>`;
   }).join('');
 }
@@ -3508,11 +3712,11 @@ function account(){
   const tab=q.get('tab'),phone=state.mode==='h5';
   const signOut=state.login?action('sign-out','退出登录','btn white sign-out'):'';
   const supportLink=link('support',glyph('Headphones')+'<span>在线客服</span>'+glyph('ChevronRight'),'support-link center-support'+(phone?' mobile-support':''));
-  const owner=`<div class="center-owner">${phone?avatar('星'):selfAvatar()}<div><strong>星河漫游者</strong><small>ID 51008628</small></div>${phone?supportLink:''}</div>`;
+  const owner=`<div class="center-owner${membership.status().active?' vip-owner':''}"><span class="owner-portrait">${phone?avatar('星'):selfAvatar()}${membership.status().active?'<span class="owner-crown" aria-label="VIP 会员">'+membership.mark('vip')+'</span>':''}</span><div><strong>星河漫游者</strong><small>ID 51008628</small></div>${phone?supportLink:''}</div>`;
   const content=tab?`<section class="panel account-content" data-area="${tab}">${accountContent(tab)}${!phone&&tab==='wallet'?signOut:''}</section>`:'';
   if(phone){
     if(tab)return `<main class="main wide account-main">${content}</main>`;
-    const overview=`<div class="account-nav member-directory">${owner}<nav aria-label="个人中心">${groupedEntries()}</nav>${signOut}</div>`;
+    const overview=`<div class="account-nav member-directory">${owner}<nav aria-label="个人中心">${membership.shortcuts()}${groupedEntries()}</nav>${signOut}</div>`;
     return `<main class="main wide account-main">${overview}</main>`;
   }
   const breadcrumb=tab==='wallet'?link('home','首页')+'　/　个人中心':link('account','‹ 返回个人中心');
@@ -3609,10 +3813,10 @@ function invitations(){
 }
 function communityGroups(){return [['吃瓜 QQ 群','官方 QQ 群','和大家分享新鲜事、聊热门话题。'],['官方TG群','官方 TG 群','获取社区新动态，参与话题讨论。']].map(([key,title,body])=>`<div class="center-block social-item">${glyph('Users')}<div><h3>${title}</h3><p>${body}</p></div>${action('service','查看入口','btn compact soft',`data-label="${key}"`)}</div>`).join('')+'<p class="center-note">入群后请先阅读群公告，文明交流，请勿向他人透露密码或验证码。</p>'}
 function faq(){
-  const pairs=[['密码忘记了怎么办？','本站不提供密码找回或重置功能，请妥善保管账号和密码。'],['充值后在哪里查到账情况？','打开「我的订单」核对充值状态和到账金币，余额显示在「我的钱包」中。',toSection('orders','查看我的订单')],['购买过的作品可以再看吗？','可以。在「我的购买」里选择已解锁的作品，打开即可继续观看或阅读。',toSection('purchases','查看我的购买')],['怎样使用加赠券？','在「我的卡券」点击去使用，选择符合金额要求的充值套餐，确认充值即可获得额外金币。',toSection('coupons','查看我的卡券')],['如何在社区发布动态？','登录 App 后进入社区，点击「我要发帖」。在网页的「我的社区」里可以查看自己发布的帖子。',link('download','下载 App','brand')],['如何查看他人对我的回复？','在「我的消息」点击回复提醒，即可跳转到相应的评论位置。',toSection('messages','查看我的消息')]];
+  const pairs=[['密码忘记了怎么办？','本站不提供密码找回或重置功能，请妥善保管账号和密码。'],['充值后在哪里查到账情况？','打开「我的订单」核对充值状态和到账金币，余额显示在「我的钱包」中。',toSection('orders','查看我的订单')],['购买过的作品可以再看吗？','可以。在「我的购买」里选择已解锁的作品，打开即可继续观看或阅读。',toSection('purchases','查看我的购买')],['怎样使用加赠券？','在「我的卡券」点击去使用，选择符合金额要求的充值套餐，确认充值即可获得额外金币。',toSection('coupons','查看我的卡券')],['如何在社区发布动态？','登录 App 后进入社区，点击「我要发帖」。在网页的「我的社区」里可以查看自己发布的帖子。',link('download','下载 App','brand')],['签到奖励在哪里领取？','打开「每日签到」领取金币。北京时间每天零点刷新，连续签到每七天一轮，漏签后重新开始。',toSection('checkin','去签到')],['VIP 到期会自动续费吗？','不会。有效期内手动续费，会员天数会从原到期日顺延。开通或续费记录可在「我的订单」查看。',toSection('vip','查看 VIP 会员')],['如何查看他人对我的回复？','在「我的消息」点击回复提醒，即可跳转到相应的评论位置。',toSection('messages','查看我的消息')]];
   return pairs.map(([title,body,cta])=>`<details class="center-faq" name="faq"><summary>${title}${glyph('ChevronRight')}</summary><p>${body}</p>${cta||''}</details>`).join('')+`<div class="personal-actions">还有疑问？${link('support',glyph('Headphones')+' 在线客服','btn soft compact')}</div>`;
 }
-const personalPanels={purchases,'my-community':myCommunity,ai:aiGuide,verify:verification,coupons,redeem:()=>codePanel(true),invite:invitations,'invite-code':()=>codePanel(false),groups:communityGroups,faq};
+const personalPanels={checkin:membership.checkin,vip:membership.vipPage,purchases,'my-community':myCommunity,ai:aiGuide,verify:verification,coupons,redeem:()=>codePanel(true),invite:invitations,'invite-code':()=>codePanel(false),groups:communityGroups,faq};
 document.addEventListener('click',e=>{
   const filter=e.target.closest('.invite-log .inner-tabs a');
   if(filter&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
