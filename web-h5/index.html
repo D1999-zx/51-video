@@ -1204,6 +1204,72 @@ body.h5 .ih-entry h3,body.h5 .ih-job summary b,body.h5 .ih-steps b{font-size:15p
 @media(max-width:360px){.demo-chrome:has(#event-manage:not([hidden])) .view-switch button{padding-inline:7px}.ev-dialog.ev-manager{padding:15px}.ev-dates{grid-template-columns:minmax(0,1fr)}}
 
 </style>
+  <style>
+.chat-promo {
+  --portrait:56px;
+  --bubble-ink:#153835;
+  position:relative;
+  flex:none;
+  width:var(--portrait);
+  height:var(--portrait);
+  margin:5px 0 3px;
+  filter:drop-shadow(0 4px 9px #12302e26) drop-shadow(0 1px 2px #132f3024);
+}
+.chat-window {
+  position:absolute;
+  inset:0 0 0 auto;
+  width:max-content;
+  border-radius:var(--portrait);
+  overflow:hidden;
+  pointer-events:none;
+}
+#chat-invite {
+  display:flex;
+  align-items:center;
+  height:var(--portrait);
+  padding:0 calc(var(--portrait) + 8px) 0 18px;
+  color:#fff;
+  font-size:15px;
+  font-weight:500;
+  white-space:nowrap;
+  border-radius:inherit;
+  background:linear-gradient(110deg,#056d60,var(--bubble-ink) 90%);
+  transform:translateX(calc(100% - var(--portrait) + 1px));
+}
+#chat-invite:not([inert]){pointer-events:auto}
+#chat-invite:focus-visible{outline-offset:-3px}
+#chat-invite:hover{filter:brightness(1.09)}
+#chat-invite small{font-size:10px;color:#d7fff4;border:1px solid #b6ffef87;border-radius:5px;padding:0 4px;line-height:16px;margin-right:8px}
+#chat-invite .glyph{width:16px;height:16px;color:#abffe8}
+.chat-face {
+  display:block;
+  position:relative;
+  z-index:1;
+  width:100%;height:100%;
+  border-radius:50%;
+  padding:2px;
+  background:var(--bubble-ink);
+  -webkit-tap-highlight-color:transparent;
+}
+.chat-photo{display:block;width:100%;height:100%;border-radius:50%;background:#ffccbb url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIj4KICA8dGl0bGU+5b6u56yR55qE6ZW/5Y+R5aWz5oCnPC90aXRsZT4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgyPSIuOCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmU3YzkiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmZjliYTYiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJoYWlyIiB4MT0iLjE1IiB5MT0iMCIgeDI9Ii44IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzYyMzg0MiIvPjxzdG9wIG9mZnNldD0iLjM4IiBzdG9wLWNvbG9yPSIjM2YyMzM1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjQxYzMzIi8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZmFjZSIgeDI9Ii4yIiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2YzYWU5MCIvPjxzdG9wIG9mZnNldD0iLjQ4IiBzdG9wLWNvbG9yPSIjZmZlNmNjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZjY2FkIi8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxyYWRpYWxHcmFkaWVudCBpZD0iYmx1c2giPjxzdG9wIHN0b3AtY29sb3I9IiNmYzc1N2MiIHN0b3Atb3BhY2l0eT0iLjc4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY5NTk1IiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJyb3NlIiB4Mj0iLjkiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmY4NjkzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjYmEyNTVkIi8+PC9saW5lYXJHcmFkaWVudD4KICAgIDxnIGlkPSJleWUiPgogICAgICA8cGF0aCBkPSJNLTE0IDBRLTItMTEgMTIgMVEtMyAxMi0xNCAwIiBmaWxsPSIjZmZmN2VkIi8+CiAgICAgIDxlbGxpcHNlIGN5PSIuNiIgcng9IjYuNCIgcnk9IjciIGZpbGw9IiM1MjI5MzMiLz48Y2lyY2xlIGN5PSItLjUiIHI9IjQuOCIgZmlsbD0iIzI3MTkyOCIvPgogICAgICA8Y2lyY2xlIGN4PSIyIiBjeT0iLTIuNSIgcj0iMi4xIiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGQ9Ik0tMyA1cTMgMiA2IDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2U1OTk2NCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KICAgICAgPHBhdGggZD0iTS0xOC01US0xNS0yLTExLTVRMC0xMSAxMyAxUTAtNS0xNCAyWiIgZmlsbD0iIzMwMWMyNyIvPgogICAgICA8cGF0aCBkPSJNLTE0LTJsLTMtNiA3IDVNLTExLTRsLTItNSA2IDQiIGZpbGw9IiMzMDFjMjciLz4KICAgICAgPHBhdGggZD0iTS0xNC0xNFEtOC0yMSAxLTE4TDEyLTE1UTEyLTEyIDgtMTNRLTYtMTctMTQtMTQiIGZpbGw9IiM2NjM4MzgiLz4KICAgIDwvZz4KICAgIDxwYXRoIGlkPSJnbGludCIgZD0iTTAtMTBRMS0xIDggMFExIDEgMCAxMFEtMSAxLTggMFEtMS0xIDAtMTAiIGZpbGw9IiNmZmY5ZGYiLz4KICA8L2RlZnM+CiAgPHBhdGggZmlsbD0idXJsKCNiZykiIGQ9Ik0wIDBoMjAwdjIwMEgweiIvPgogIDxjaXJjbGUgY3g9IjU0IiBjeT0iNjgiIHI9IjU3IiBmaWxsPSIjZmZmN2RmIiBvcGFjaXR5PSIuNDYiLz4KICA8dXNlIGhyZWY9IiNnbGludCIgeD0iMTkiIHk9Ijg2Ii8+PHVzZSBocmVmPSIjZ2xpbnQiIHg9IjE3NiIgeT0iNDUiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI2hhaXIpIiBkPSJNMTA0IDdRMTU5IDUgMTY2IDYzQzE3MiAxMDAgMTYwIDExMiAxODIgMTM0UTIwNiAxNjEgMTgzIDE3NkwxNTggMjAwSDI0UTM3IDE4NiAyMSAxNjRDMSAxMzcgNDAgMTIzIDM1IDgxUTMwIDEyIDEwNCA3Ii8+CiAgPHBhdGggZmlsbD0iIzI0MWEyYiIgZD0iTTYyIDY2UTczIDExNyA0MyAxNDlMMzAgMTg0TDE2MyAxOTJRMTg1IDE2MCAxNTMgMTI4TDEzNiA2NloiLz4KICA8cGF0aCBmaWxsPSJ1cmwoI2ZhY2UpIiBkPSJNNzggMTIxSDExOUwxMjIgMTQ5UTEyOCAxNTUgMTUzIDE2MkwxNjcgMjAwSDMyTDQ5IDE2NFE3MyAxNTcgNzkgMTQ4WiIvPgogIDxwYXRoIGZpbGw9IiNkYjc2NmQiIG9wYWNpdHk9Ii42IiBkPSJNNzggMTI2TDExOSAxMjJMMTIwIDE0M0w3OSAxNTdaIi8+CiAgPGcgdHJhbnNmb3JtPSJyb3RhdGUoLTcgOTggOTApIj4KICAgIDxwYXRoIGZpbGw9IiNmNDllODgiIGQ9Ik01NCA4OEMzMSA3MSA0NCAxMTUgNTggMTE0TTE0MCA4OEMxNjcgNjAgMTU0IDExMSAxNDAgMTEzIi8+CiAgICA8cGF0aCBmaWxsPSJ1cmwoI2ZhY2UpIiBkPSJNNDggNzVRNDMgMjMgOTQgMjFRMTQ3IDIxIDE0NSA3NkwxMzcgMTExUTEzNCAxMjUgMTA3IDE0MFE5OSAxNDUgOTAgMTQyUTYxIDEyOCA1NiAxMTJaIi8+CiAgICA8ZWxsaXBzZSBjeD0iNjciIGN5PSIxMDYiIHJ4PSIxOSIgcnk9IjEyIiBmaWxsPSJ1cmwoI2JsdXNoKSIvPjxlbGxpcHNlIGN4PSIxMjUiIGN5PSIxMDYiIHJ4PSIxOSIgcnk9IjEyIiBmaWxsPSJ1cmwoI2JsdXNoKSIvPgogICAgPHVzZSBocmVmPSIjZXllIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg3NCA4OSkiLz48dXNlIGhyZWY9IiNleWUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExOCA4OSkgc2NhbGUoLTEgMSkiLz4KICAgIDxwYXRoIGQ9Ik05NiA5NUw5MyAxMDVROTIgMTA5IDk5IDEwOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGY4Yjc2IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPHBhdGggZmlsbD0iI2JhM2Y1MiIgZD0iTTgyIDExNlE4NyAxMTggOTQgMTE1TDk4IDExNlExMDMgMTEzIDExMiAxMTVROTggMTM0IDgyIDExNiIvPgogICAgPHBhdGggZmlsbD0iI2ZmZjRlMyIgZD0iTTg2IDExN1E5OSAxMTkgMTA4IDExNlE5OCAxMjUgODYgMTE3Ii8+CiAgICA8cGF0aCBkPSJNOTQgMTIzbDYtLjUiIHN0cm9rZT0iI2ZmOTE5OSIgc3Ryb2tlLXdpZHRoPSIxLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGNpcmNsZSBjeD0iMTMwIiBjeT0iOTkiIHI9IjEuNCIgZmlsbD0iIzZiM2IzMyIvPgogICAgPHBhdGggZmlsbD0idXJsKCNoYWlyKSIgZD0iTTEwOCAxNVE2NS0xIDQyIDQyUTIwIDc0IDU3IDExN1E0MCA4OCA3NyA2NVExMDEgNTIgMTA4IDM0UTExMSA2MCAxMjggNjhRMTQ1IDc4IDE0MyA5OVExNjUgNjEgMTQxIDMxUTEyNiAxMiAxMDggMTUiLz4KICAgIDxwYXRoIGZpbGw9IiM2NzM4NDEiIGQ9Ik0xMDcgMzJRMTAwIDY1IDY4IDcxUTg4IDY3IDEwNyAzMk0xMDcgMjdRMTEyIDYwIDEzNCA3NVExMjAgNjUgMTA3IDI3Ii8+CiAgICA8cGF0aCBmaWxsPSIjYTc2NTYxIiBvcGFjaXR5PSIuNjIiIGQ9Ik00OCA3MFE1MSAzMCA5NiAyM1E3NCAzMCA0OCA3ME01NSA2N1E2NyA0NCA4NSAzOUw1OSA2M00xMjAgMjZRMTQyIDM1IDE0OCA2MVExMzAgMzUgMTIwIDI2Ii8+CiAgICA8cGF0aCBkPSJNNTUgMTEycS00IDYgMCAxMG05MC0xM3E0IDkgMCAxMyIgc3Ryb2tlPSIjZWRhNTRhIiBzdHJva2Utd2lkdGg9IjMiIGZpbGw9Im5vbmUiLz4KICAgIDxnIGZpbGw9IiNmZmY0YzgiPjxjaXJjbGUgY3g9IjU1IiBjeT0iMTI0IiByPSI1Ii8+PGNpcmNsZSBjeD0iMTQ1IiBjeT0iMTI0IiByPSI1Ii8+PC9nPgogICAgPHBhdGggZD0iTTEzOSA1NmwxMS02bS03IDEzIDEwLTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZTJhMyIgc3Ryb2tlLXdpZHRoPSIzLjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KICA8cGF0aCBmaWxsPSJ1cmwoI3Jvc2UpIiBkPSJNNjQgMTU1UTczIDE3MSAxMDEgMTg3UTEzMSAxNzAgMTM2IDE1NVExNzQgMTYyIDE4MiAyMDBIMTZRMjggMTY3IDY0IDE1NSIvPgogIDxwYXRoIGZpbGw9IiNmZmYyZGIiIGQ9Ik02MiAxNTNMNDkgMTYxTDgwIDE4Nkw5MSAxODBMMTAxIDE4N0wxMTUgMTc3TDEyMiAxODRMMTUxIDE2MUwxMzYgMTUzTDEwMSAxODVaIi8+CiAgPHBhdGggZD0iTTc2IDE1OFE4OSAxNzMgMTAyIDE3NFExMTkgMTY5IDEyNiAxNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZWZiOCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz4KICA8dXNlIGhyZWY9IiNnbGludCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAyIDE3NCkgc2NhbGUoLjY1KSIvPgogIDxwYXRoIGZpbGw9InVybCgjaGFpcikiIGQ9Ik00MyA4N1EzNSAxMTEgNTcgMTMyUTgwIDE1MSA1OCAxNzVRNDcgMTg2IDYzIDE5OVEzMiAxODkgNDkgMTYzUTYwIDE0OSA0MCAxMzFRMzEgMTE4IDQzIDg3TTE1MSA4M1ExNDQgMTE1IDE1NiAxMzBRMTc2IDE1MSAxNTQgMTc1UTE0MyAxODcgMTUzIDE5OFExMzUgMTkwIDE0MiAxNzBRMTU2IDE1MiAxNDQgMTM4UTEzMSAxMjIgMTUxIDgzIi8+CiAgPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOTI1NjVhIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZD0iTTM5IDExN0M0MyAxMzcgNzQgMTQyIDU1IDE2OE0xNDkgMTI3UTE2NSAxNDYgMTUzIDE2MiIvPgo8L3N2Zz4NCg==") center / cover}
+.chat-face:active .chat-photo{opacity:.85}
+.chat-heart{position:absolute;bottom:-1px;left:-1px;display:grid;place-items:center;width:19px;height:19px;border:1.5px solid #fff;border-radius:50%;color:#fff;background:#ee4772}
+.chat-heart .glyph{width:11px;height:11px;fill:currentColor}
+.chat-dismiss{position:absolute;top:-9px;right:-6px;z-index:2;display:grid;place-items:center;padding:0;width:26px;height:26px}
+.chat-dismiss span{display:grid;place-items:center;background:#162c30ed;color:white;border:1px solid #fff;width:16px;height:16px;border-radius:50%;font:14px/14px Arial,sans-serif}
+.fixed-tools #chat-invite{font-size:14px;padding:0 calc(var(--portrait) + 4px) 0 16px}
+.chat-lines{display:grid;line-height:20px;gap:2px}
+.chat-lines>span{display:flex;align-items:center;line-height:16px;color:#cef8ec;font-size:11px}
+.chat-lines small{margin-right:5px}
+.fixed-tools #chat-invite .glyph{width:13px}
+@media(max-width:1020px){.fixed-tools #chat-invite .glyph{display:none}}
+body.h5 .chat-promo{--portrait:52px;margin:6px 2px 6px 0}
+body.h5 #chat-invite{font-size:14px;padding-left:15px;padding-right:calc(var(--portrait) + 6px)}
+body.h5 #app-scroll:has(input:focus,textarea:focus)~#phone-tools .chat-promo{visibility:hidden}
+@media(max-height:420px){body.h5 #phone-tools .chat-promo{--portrait:44px}body.h5 #phone-tools .chat-promo~.phone-spot{display:none}}
+@media(max-width:300px){body.h5 #chat-invite{font-size:13px;padding-left:10px}body.h5 #chat-invite .glyph{display:none}}
+
+</style>
 </head>
 <body>
   <div class="demo-chrome">
@@ -2760,6 +2826,92 @@ const infoHub=(()=>{
   <script>
 'use strict';
 
+// Reuse the same bubble across feed updates so that likes and filters do not replay it.
+const chatPromo=(()=>{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let hidden=false,box,button,message,motion,mode;
+  const tucked='translateX(calc(100% - var(--portrait) + 1px))';
+  const open='translateX(0px)';
+  function expanded(on){
+    button.setAttribute('aria-expanded',String(on));
+    message.inert=!on;
+  }
+  function slide(show,automatic=false,initial=false){
+    const from=getComputedStyle(message).transform;
+    motion?.cancel();
+    const reveal=initial||reduce.matches?0:360;
+    const close=reduce.matches?1:560;
+    const duration=automatic?reveal+3000+close:show?reveal:close;
+    const frames=[];
+    if(automatic){
+      if(reveal)frames.push({transform:from,offset:0,easing:'cubic-bezier(.2,.72,.24,1)'});
+      frames.push({transform:open,offset:reveal/duration},
+        {transform:open,offset:(reveal+3000)/duration,easing:'cubic-bezier(.57,0,.23,1)'},
+        {transform:tucked,offset:1});
+    }else{
+      frames.push({transform:from,easing:show?'cubic-bezier(.2,.72,.24,1)':'cubic-bezier(.57,0,.23,1)'},
+                  {transform:show?open:tucked});
+    }
+    expanded(show);
+    motion=message.animate(frames,{duration,fill:'forwards'});
+    if(automatic){
+      motion.onfinish=event=>{if(event.target===motion)expanded(false)};
+      if(document.hidden)motion.pause();
+    }
+  }
+  function create(phone){
+    box=document.createElement('aside');
+    box.className='chat-promo';
+    box.setAttribute('aria-label','51嗨聊 · 交友广告');
+    const app=portfolio.find(item=>item.theme==='chat');
+    const copy=phone?'<small>广告</small>嗨，想认识个新朋友吗？':
+      '<span class="chat-lines"><span><small>广告</small>'+app.name+'</span>交个朋友吗？</span>';
+    box.innerHTML=`<button type="button" class="chat-face" aria-expanded="false" aria-controls="chat-invite" aria-label="展开交友广告">
+      <span class="chat-photo"></span><span class="chat-heart">${glyph('Heart')}</span></button>
+      <div class="chat-window"><a id="chat-invite" inert href="${href('download',{app:app.name,from:'products'})}">${copy}${glyph('ChevronRight')}</a></div>
+      <button type="button" class="chat-dismiss" aria-label="关闭交友广告"><span>×</span></button>`;
+    button=box.querySelector('.chat-face');
+    message=box.querySelector('#chat-invite');
+    if(!phone){
+      box.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch')slide(true)});
+      box.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch'&&!box.querySelector(':focus-visible'))slide(false)});
+      button.addEventListener('focus',()=>{if(button.matches(':focus-visible'))slide(true)});
+      box.addEventListener('focusout',e=>{if(!box.contains(e.relatedTarget)&&!box.matches(':hover'))slide(false)});
+    }
+    button.addEventListener('click',()=>slide(true,phone));
+    message.addEventListener('focus',()=>{if(phone&&message.matches(':focus-visible'))slide(true)});
+    message.addEventListener('blur',()=>{if(phone)slide(false)});
+    box.addEventListener('keydown',e=>{
+      if(e.key==='Escape'){button.focus({preventScroll:true});slide(false)}
+    });
+    box.querySelector('.chat-dismiss').addEventListener('click',()=>{
+      hidden=true;motion?.cancel();box.remove();
+    });
+  }
+  document.addEventListener('visibilitychange',()=>{
+    if(!motion||motion.playState==='finished'||motion.playState==='idle')return;
+    if(document.hidden)motion.pause();else motion.play();
+  });
+  function mount(phone){
+    if(hidden)return;
+    if(isOfficial()||route==='download'){
+      if(mode!==state.mode)mode=null;
+      return;
+    }
+    const fresh=mode!==state.mode;
+    if(fresh){motion?.cancel();mode=state.mode;create(phone)}
+    const tools=$(phone?'#phone-tools':'.fixed-tools');
+    tools.insertBefore(box,phone?tools.firstChild:tools.querySelector('.history-tool'));
+    if(phone&&fresh)slide(true,true,true);
+    else if(!phone){motion?.cancel();expanded(false)}
+  }
+  return {mount};
+})();
+
+</script>
+  <script>
+'use strict';
+
 function glyph(key){
   const nodes=localIcons[key].map(([tag,attrs])=>`<${tag} ${Object.entries(attrs).map(([k,v])=>`${k}="${v}"`).join(' ')}/>`).join('');
   return `<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${nodes}</svg>`;
@@ -2923,6 +3075,7 @@ function render(preserve=false){
   app.innerHTML=header()+(routeViews[route]||home)()+(showFooterAds()?footerAds():'')+footer()+(phone?'':tools());
   $('#phone-bar').innerHTML=article&&phone?`<nav class="phone-actions" aria-label="帖子互动">${actionButtons(currentPost())}</nav>`:'';
   $('#phone-tools').innerHTML=phone?tools(true):'';
+  chatPromo.mount(phone);
   $('#page-jump').value=route==='search'?(q.has('trends')?'search?trends=1':q.get('q')==='城柿夜航'?'search?q=城柿夜航':'search'):route==='account'&&q.get('tab')==='history'?'account?tab=history':route==='category'?(wall.active()||infoHub.active()?'category?name=官方信息&sub='+q.get('sub'):isOfficial()?jumps.notice:q.get('name')==='每日推荐'?'category?name=每日推荐':q.get('name')==='精品导航'?'products':'home'):jumps[route]||route;
   document.title=(article?currentPost().detailTitle||currentPost().title:route==='discussion'?currentDiscussion().title||'社区详情':pageLabel())+' · 51视频';
   if($('#demo-player')){updatePlayback();if(state.playing){state.playing=false;startPlayback()}}
