@@ -1364,24 +1364,84 @@ body:not(.h5) .account-nav nav a.center-entry{min-height:calc(41px / var(--previ
 .center-entry .glyph,.center-entry .ico{width:19px;height:19px;color:#009781;flex:none;object-fit:contain}
 body:not(.h5) .account-nav nav a.center-entry.active,.center-entry.active{color:#007e70;font-weight:600;background:var(--soft)}.center-entry:hover{background:#f2f8f7}
 @media(max-width:1000px){body:not(.h5) .account-nav{padding:9px}.center-owner{gap:6px}.center-owner .avatar{width:34px;height:34px}.center-owner strong{font-size:13px}body:not(.h5) .account-nav nav a.center-entry{gap:6px;padding-inline:5px;font-size:13px}}
-body.h5 .account-nav{padding:12px 9px 8px;gap:8px}body.h5 .account-nav .center-owner{padding:0 5px 10px;border-bottom:1px solid var(--line);gap:10px}body.h5 .account-nav .center-owner .avatar{width:38px;height:38px}
-body.h5 .account-nav a.center-support{min-height:34px;font-size:13px;padding:6px 10px;gap:5px;margin-left:auto}body.h5 .account-nav .center-support .glyph:last-child{display:none}
-body.h5 .account-nav nav{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 2px}body.h5 .account-nav nav :is(.center-entry,.all-services){position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;line-height:17px;min-height:57px;padding:6px 0;font-size:12px;border-radius:8px}
-body.h5 .account-nav nav :is(.ico,.glyph){width:20px;height:20px;color:var(--brand)}body.h5 .account-nav .all-services.active{background:var(--soft);color:#007c68;font-weight:600}body.h5 .account-content{min-height:0}
-body.h5 #overlay:has(.center-sheet){align-items:flex-end;padding:0}.center-sheet.dialog{width:min(100%,440px);max-height:88dvh;border-radius:20px 20px 0 0;padding:20px 14px max(18px,env(safe-area-inset-bottom));overflow:auto}.center-sheet.dialog h2{font-size:19px;margin:0 6px 12px}.center-sheet .center-section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:6px 0 8px}.center-sheet .center-section h3{grid-column:1/-1;margin:4px 6px 6px;font-size:12px}
+/* The H5 account directory is a page. Only Web uses the all-services dialog. */
+body.h5 .main.account-main{padding:12px 12px max(24px,env(safe-area-inset-bottom))}
+body.h5 .member-directory{gap:10px;padding:0;margin:0}
+body.h5 .member-directory .center-owner{padding:16px 14px;border-radius:14px;background:linear-gradient(115deg,#dff8f0,#f9fffd);gap:12px;border:1px solid #d4eee7}
+body.h5 .member-directory .avatar{width:46px;height:46px;font-size:19px}
+body.h5 .center-owner strong{font-size:16px}body.h5 .center-owner small{font-size:12px;color:#537571}
+body.h5 .member-directory a.center-support{min-height:36px;font-size:13px;gap:5px;margin-left:auto;background:#fff;border:1px solid #caeae1;padding:7px 10px}
+body.h5 .center-support .glyph:last-child{display:none}
+body.h5 .member-directory nav{display:flex;flex-direction:column;gap:10px}
+body.h5 .member-directory .center-section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 0;padding:10px 6px 7px;background:#fff;border-radius:13px;border:1px solid #e8edee}
+body.h5 .member-directory h3{grid-column:1/-1;margin:0 8px 1px;font-size:14px;color:#283d40;font-weight:600}
+body.h5 .member-directory .center-entry{gap:7px;line-height:18px;padding:7px 0 5px;min-height:58px;font-size:13px;white-space:nowrap}
+body.h5 .member-directory .center-entry :is(.glyph,.ico){width:22px;height:22px}
+body.h5 .member-directory .center-entry .chip{right:calc(50% - 26px);top:2px;border:1px solid #fff;line-height:15px;height:17px;min-width:17px}
+body.h5 .member-directory .center-entry:active{background:var(--soft)}
+body.h5 .member-directory .center-section:last-child{display:block;padding:5px 12px}
+body.h5 .member-directory .center-section:last-child h3{display:none}
+body.h5 .member-directory .center-section:last-child .center-entry{flex-direction:row;gap:9px;min-height:42px;padding:7px 2px;font-size:14px}
+body.h5 .member-directory .center-section:last-child a:after{content:'';border:solid #97aaa9;border-width:1.5px 1.5px 0 0;width:7px;height:7px;transform:rotate(45deg);margin:0 5px 0 auto}
+body.h5 .member-directory .sign-out{width:100%;margin:0;border-radius:12px;min-height:46px;color:#546565}
+body.h5 .account-content{min-height:0}
+body.h5 .account-content>h1,body.h5 .account-content>.between:first-child>h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+body.h5 .account-content>.between:first-child:has(.text-btn){float:right;margin-left:10px}
+body.h5 .account-content .subtitle{font-size:13px;margin:4px 0 16px;min-height:20px}
+body.h5 .account-content:has(.records) .subtitle{padding-top:3px}
+body.h5 .account-content .records{clear:both}
+body.h5 .mobile-header .back-btn{min-width:44px;min-height:40px;text-align:left}
+body.h5 .account-content[data-area=verify],body.h5 .account-content[data-area=ai]{background:none;border:0;padding:0}
+.center-sheet.dialog{width:min(100%,440px);max-height:88dvh;border-radius:20px 20px 0 0;padding:20px 14px max(18px,env(safe-area-inset-bottom));overflow:auto}.center-sheet.dialog h2{font-size:19px;margin:0 6px 12px}.center-sheet .center-section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:6px 0 8px}.center-sheet .center-section h3{grid-column:1/-1;margin:4px 6px 6px;font-size:12px}
 .center-sheet .center-entry{display:flex;flex-direction:column;gap:7px;align-items:center;padding:7px 0;position:relative;font-size:12px;line-height:18px;border-radius:8px}.center-sheet .chip{position:absolute;right:9px;top:2px;background:var(--hot);padding:1px 4px;line-height:14px;color:#fff;font-size:10px}.center-sheet nav>.center-entry{flex-direction:row;justify-content:center;background:var(--soft);color:#007c68;font-size:14px;min-height:42px;margin-top:10px}
 /* Content and account tasks */
 .inner-tabs,.personal-actions,.wallet-coupon,.code-row,.social-item,.center-faq summary,.demo-samples{display:flex;align-items:center;gap:10px;justify-content:space-between}
 .inner-tabs{padding-bottom:10px;border-bottom:1px solid var(--line);justify-content:flex-start;gap:6px;flex-wrap:wrap}.inner-tabs a{padding:9px 14px;border-radius:8px;font-size:14px;color:#64747b}.inner-tabs .chosen{background:var(--soft);font-weight:600;color:#007863}
 .personal-actions{font-size:14px;margin:20px 0 10px}.owned-row{display:flex;gap:16px;align-items:center;border-bottom:1px solid var(--line);padding:20px 0}.owned-row:last-child{border-bottom:0}.owned-row img{width:30%;max-width:164px;aspect-ratio:1.55;object-fit:cover;border-radius:9px}.owned-row h3,.center-block h3{font-size:16px;line-height:1.5}.owned-row p,.center-block p,.center-note,.center-faq p{font-size:13px;color:#67767f;line-height:1.75;margin:6px 0}.owned-row small,.center-block>small{display:inline-flex;align-items:center;color:#007e6e;font-size:13px}.owned-row:hover h3,.center-faq[open] summary{color:var(--brand)}.owned-row .glyph{width:14px}
 .center-block{border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-top:16px}.center-block .row{margin-top:14px}.center-block .row button,.center-faq a{font-size:13px}.center-block>small{margin-bottom:8px}.center-block.granted,.center-empty{padding:34px 16px;text-align:center;display:grid;justify-items:center;gap:8px}.center-block.granted>.glyph,.center-empty .glyph{color:var(--brand);width:38px;height:38px}.social-item>.glyph{color:var(--brand);width:24px;height:24px}.social-item>div{flex:1}.social-item .btn{flex:none}.social-item p{margin-bottom:0}.center-faq{padding:16px 0;border-bottom:1px solid var(--line)}.center-faq summary{cursor:pointer;line-height:1.55;font-weight:600;font-size:15px;list-style:none}.center-faq summary::-webkit-details-marker{display:none}.center-faq[open] .glyph{transform:rotate(90deg)}.center-faq .glyph{width:16px;color:#7e9098}
-.center-form{display:grid;gap:16px;max-width:550px}.center-form label{display:grid;gap:8px;font-size:14px;font-weight:500;min-width:0}.center-form :is(input:not([type=checkbox]),select,textarea),.wallet-coupon select{background:#fafcfc;border:1px solid #dce5e5;font:inherit;line-height:1.5;border-radius:9px;padding:11px;color:var(--ink);outline-color:var(--brand);width:100%;min-width:0}.center-form textarea{min-height:116px;resize:vertical}.center-form .creator-consent{display:flex;align-items:center;gap:6px;font-size:13px}.creator-consent input{accent-color:var(--brand)}.center-form>small,.demo-samples small,.code-row small{color:#6c7980;font-size:12px}.center-form .code-error{color:#bf3545;margin-top:-8px}.center-form button{justify-self:start;min-width:124px}.demo-samples{justify-content:flex-start;flex-wrap:wrap;gap:8px;margin:18px 0}.demo-samples button{color:#007865;font-size:12px;padding:8px;border-radius:6px;background:var(--soft)}.inner-heading{padding-top:22px;margin-top:24px;border-top:1px solid var(--line);font-size:16px}.code-row{padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
+.center-form{display:grid;gap:16px;max-width:550px}.center-form label{display:grid;gap:8px;font-size:14px;font-weight:500;min-width:0}.center-form :is(input:not([type=checkbox]),select,textarea),.wallet-coupon select{background:#fafcfc;border:1px solid #dce5e5;font:inherit;line-height:1.5;border-radius:9px;padding:11px;color:var(--ink);outline-color:var(--brand);width:100%;min-width:0}.center-form>small,.demo-samples small,.code-row small{color:#6c7980;font-size:12px}.center-form .code-error{color:#bf3545;margin-top:-8px}.center-form button{justify-self:start;min-width:124px}.demo-samples{justify-content:flex-start;flex-wrap:wrap;gap:8px;margin:18px 0}.demo-samples button{color:#007865;font-size:12px;padding:8px;border-radius:6px;background:var(--soft)}.inner-heading{padding-top:22px;margin-top:24px;border-top:1px solid var(--line);font-size:16px}.code-row{padding:14px 0;border-bottom:1px solid var(--line);font-size:14px}
 .wallet-coupon{margin:0 0 22px;font-size:14px}.wallet-coupon select{width:auto;max-width:80%;padding:8px}.coupon-list{display:grid;gap:14px;margin:18px 0}.coupon{display:grid;grid-template-columns:25% minmax(0,1fr) auto;align-items:center;padding:16px 14px 16px 0;border:1px solid #cae8e0;color:#006c5b;background:linear-gradient(96deg,#e4f8f1,#f9fffc);border-radius:12px;gap:12px}.coupon>div:first-child{display:grid;justify-items:center;padding:6px;border-right:1px dashed #99c6b8}.coupon b{font-size:24px}.coupon strong{font-size:15px}.coupon small{display:block;font-size:12px;margin-top:4px}.coupon.inactive{background:#f6f7f8;color:#727e84;border-color:#e6e9ea}.invite-poster{display:grid;gap:12px;justify-items:center;padding:32px 16px;border-radius:14px;background:radial-gradient(circle at 100% 110%,#ffffff12 27%,transparent 27.3%),radial-gradient(circle at 0% 0%,#ffffff0f 24%,transparent 24.3%),linear-gradient(118deg,#055853,#009980);color:#fff}.invite-poster b{font-size:34px;letter-spacing:5px}.invite-poster .btn{font-size:14px;padding:10px 16px;color:#006e5a}
 body.h5 .feed-main .section-heading .muted{font-size:12px}body.h5 .inner-tabs a{font-size:13px;padding:8px 10px}body.h5 .coupon{padding-right:9px;gap:9px}body.h5 .coupon b{font-size:20px}body.h5 .coupon strong,body.h5 .owned-row h3{font-size:14px}body.h5 .coupon small{font-size:11px}body.h5 :is(.coupon,.social-item) .btn{padding:8px 9px;font-size:12px;min-height:34px}body.h5 .owned-row{gap:12px;padding:15px 0}body.h5 .owned-row img{aspect-ratio:1.15}body.h5 .owned-row p{font-size:12px}body.h5 .center-block{padding:14px}body.h5 .center-form button{width:100%}body.h5 .center-form label{font-size:14px}body.h5 .wallet-coupon{font-size:13px}body.h5 .social-item>.glyph{display:none}
 
 body:not(.h5) .account-nav>.all-services{display:flex;align-items:center;justify-content:center;flex:none;gap:6px;font-size:13px;color:#007b69;min-height:38px;border-top:1px solid var(--line);padding:9px 6px 3px;line-height:20px}
 body:not(.h5) .center-sheet.dialog{width:490px;padding:24px 24px 18px;border-radius:18px;max-height:calc(100dvh - 48px)}body:not(.h5) .center-sheet .center-entry{font-size:14px}body:not(.h5) .center-sheet .center-entry:hover{color:var(--brand)}
-@media(min-width:601px){body.h5 #overlay:has(.center-sheet){inset:88px auto 16px calc(50% - 195px);width:390px;border-radius:20px;overflow:hidden}body.h5 .center-sheet.dialog{max-height:94%}}
+
+/* Member posts and the app guide */
+.my-posts{margin:16px 0 0;padding-bottom:13px;border-bottom:1px solid var(--line)}.my-posts strong{font-size:16px}.my-posts span,.invite-log h3 span{font-size:13px;font-weight:500;color:#007e6d;margin-left:5px}.my-posts .btn{min-height:36px}.my-posts .glyph{width:16px;height:16px}body.h5 .my-posts{margin:0}
+.ai-guide,.creator-guide,.invite-log{container-type:inline-size}
+.ai-guide{display:flex;flex-direction:column;align-items:center;padding:18px clamp(16px,3%,30px) 32px;margin-top:20px;background:radial-gradient(ellipse at 48% 0%,#bcf4e6,transparent 65%),linear-gradient(#ecfcf8 0%,#f7fdfb 60%,#f7fcfb 100%);border-radius:16px;border:1px solid #dbf0e9;text-align:center}
+.ai-scene{width:min(100%,370px);aspect-ratio:400/225;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDAwIDIyNSI+CiA8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9Ii40IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzA3Mzg1MCIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjMTFhY2E1Ii8+PHN0b3Agb2Zmc2V0PSIuODUiIHN0b3AtY29sb3I9IiNmZmUyYWEiLz48L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0iZ2xvdyIgeDI9Ii44NSIgeTI9Ii42NSI+PHN0b3Agc3RvcC1jb2xvcj0iIzQwZWRjMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwOTU4MiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJtZXRhbCIgeDI9Ii42IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2E4ZmZlOSIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjNDJiOGE5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTE2MjYwIi8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImF1cm9yYSIgeDI9Ii4zIiB5Mj0iLjkiPjxzdG9wIHN0b3AtY29sb3I9IiM1YmZjZTIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2OGZmYmEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPHBhdGggaWQ9InN0YXIiIGQ9Ik0wLTE4UTItMiAxNiAwIDIgMiAwIDE4LTIgMi0xNiAwLTItMiAwLTE4Ii8+CiAgPGNsaXBQYXRoIGlkPSJmaWxtIj48cmVjdCB3aWR0aD0iMjE5IiBoZWlnaHQ9IjEzNSIgcng9IjExIi8+PC9jbGlwUGF0aD4KICA8ZyBpZD0iaG9sZXMiIHN0cm9rZT0iI2QyZmZmMyIgc3Ryb2tlLWRhc2hhcnJheT0iOSA3IiBzdHJva2Utd2lkdGg9IjUiPjxwYXRoIGQ9Ik04IDdIMjE2TTggMTI4SDIxNiIvPjwvZz4KIDwvZGVmcz4KIDxlbGxpcHNlIGN4PSIyMDQiIGN5PSIyMDEiIHJ4PSIxMjQiIHJ5PSI5IiBmaWxsPSIjYWJkOWNkIiBvcGFjaXR5PSIuNTIiLz4KIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk3IDYwKSByb3RhdGUoOSAxMTAgNjcpIj48cmVjdCB3aWR0aD0iMjE5IiBoZWlnaHQ9IjEzNSIgcng9IjEzIiBmaWxsPSJ1cmwoI21ldGFsKSIvPjx1c2UgeGxpbms6aHJlZj0iI2hvbGVzIi8+PC9nPgogPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggMzgpIHJvdGF0ZSgtOCAxMTAgNjcpIj4KICA8cmVjdCB4PSItNCIgeT0iMSIgd2lkdGg9IjIyOSIgaGVpZ2h0PSIxNDEiIHJ4PSIxNCIgZmlsbD0iIzEyNjY2YSIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNmaWxtKSI+CiAgIDxyZWN0IHdpZHRoPSIyMTkiIGhlaWdodD0iMTM1IiBmaWxsPSJ1cmwoI3NreSkiLz4KICAgPHBhdGggZmlsbD0idXJsKCNhdXJvcmEpIiBkPSJNLTMgOTZRODMgNjYgOTIgMzZUMjEyIDBRMTA5IDI2IDEzNCA0NFQtMyAxMDlaIi8+CiAgIDxwYXRoIGZpbGw9InVybCgjYXVyb3JhKSIgZD0iTTQyIDk1UTE2MCAzMSAyMTcgMzVWNTFRMTIxIDQ0IDQyIDk1WiIvPgogICA8Y2lyY2xlIGN4PSIxNjEiIGN5PSI1MiIgcj0iMjEiIGZpbGw9IiNmZmYzYzkiLz4KICAgPHBhdGggZmlsbD0iIzM1OTM5NCIgZD0iTTAgOTggMzQgNzEgNzEgOTMgMTAxIDc1IDEyOCA5MiAxNjMgODAgMTg3IDk3IDIxOSA2N1YxMzRIMFoiLz4KICAgPHBhdGggZmlsbD0iIzBhNWQ2NCIgZD0iTTAgMTA2IDIxIDg2IDYwIDEwMCA4MiA5NCAxMjAgMTEwIDE3NCA5NSAyMTkgMTA2VjEzNUgwWiIvPgogICA8cGF0aCBmaWxsPSIjMDYyZjM5IiBkPSJNMCA5N1E5MiAxMzcgMjE5IDgyVjE0MkgwWiIvPgogICA8cGF0aCBzdHJva2U9IiMwMzNlNDciIHN0cm9rZS13aWR0aD0iMTQiIGQ9Ik0wIDZIMjE5TTAgMTI5SDIxOSIvPgogICA8dXNlIHhsaW5rOmhyZWY9IiNob2xlcyIvPgogICA8ZyBmaWxsPSIjZTJmZmY0Ij48dXNlIHhsaW5rOmhyZWY9IiNzdGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNCA0Mykgc2NhbGUoLjQ0KSIvPjx1c2UgeGxpbms6aHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY4IDU4KSBzY2FsZSguMjMpIi8+PGNpcmNsZSBjeD0iNTgiIGN5PSIyNyIgcj0iMS40Ii8+PGNpcmNsZSBjeD0iMTE0IiBjeT0iMjciIHI9IjEiLz48Y2lyY2xlIGN4PSIxODMiIGN5PSI2NCIgcj0iMS4zIi8+PGNpcmNsZSBjeD0iMTk1IiBjeT0iMzEiIHI9IjEiLz48L2c+CiAgPC9nPgogIDxyZWN0IHdpZHRoPSIyMTkiIGhlaWdodD0iMTM1IiByeD0iMTEiIHN0cm9rZT0iIzc0ZGZjNyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPGNpcmNsZSBjeD0iMTA5IiBjeT0iNjciIHI9IjI3IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS43IiBmaWxsPSIjMGI0YjQ5IiBmaWxsLW9wYWNpdHk9Ii4zNSIvPgogIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMDMgNTRROTkgNTIgOTkgNTdWNzhROTkgODIgMTAzIDgwTDEyMiA2OVExMjUgNjcgMTIyIDY1WiIvPgogPC9nPgogPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU4IDExMSkgcm90YXRlKDkgMzkgMzkpIj48cmVjdCB3aWR0aD0iODMiIGhlaWdodD0iODMiIHJ4PSIyNCIgeT0iNCIgZmlsbD0iIzAxNzk2OSIvPjxyZWN0IHdpZHRoPSI4MyIgaGVpZ2h0PSI4MyIgcng9IjI0IiBmaWxsPSJ1cmwoI2dsb3cpIiBzdHJva2U9IiM5MWZmZTMiIHN0cm9rZS13aWR0aD0iMiIvPgogPHVzZSB4bGluazpocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzYgNDUpIHNjYWxlKDEuNSkiIGZpbGw9IiNmZmYiLz48dXNlIHhsaW5rOmhyZWY9IiNzdGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MSAyMikgc2NhbGUoLjU2KSIgZmlsbD0iI2ZmZiIvPjwvZz4KIDx1c2UgeGxpbms6aHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU0IDg0KSBzY2FsZSguODUpIiBmaWxsPSIjMTZjOGFkIi8+PHVzZSB4bGluazpocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzI4IDUzKSBzY2FsZSgxLjA2KSIgZmlsbD0iI2ZmYzI2MyIvPjx1c2UgeGxpbms6aHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc1IDE3NCkgc2NhbGUoLjQ5KSIgZmlsbD0iI2ZmYmE1NSIvPgo8L3N2Zz4NCg==") center / contain no-repeat}
+.ai-guide h2{font-size:clamp(19px,5.6cqi,26px);line-height:1.4;color:#113e3a;margin:10px 0}
+.ai-guide p{font-size:14px;line-height:1.9;color:#597172;max-width:375px;text-wrap:pretty}
+.ai-features{width:100%;max-width:365px;display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 30px}
+.ai-features span{font-size:13px;display:grid;justify-items:center;gap:8px;color:#224e4c}.ai-features span+span{border-left:1px solid #d7e8e5}.ai-features .glyph{color:#008973;width:24px;height:24px}
+.ai-guide .ai-download{width:min(100%,290px);min-height:48px;background:#008570;box-shadow:0 6px 18px #00978122;font-size:16px;font-weight:600;border-radius:12px}
+.ai-guide small{font-size:12px;color:#577574;margin-top:14px}
+body.h5 .ai-guide{margin:0;background:radial-gradient(ellipse at 48% 0%,#c8f7ec,transparent 64%),linear-gradient(#e5fbf7,#fff 70%);padding-block:24px 32px}
+/* Creator programme */
+.creator-banner{position:relative;isolation:isolate;display:flex;align-items:flex-start;justify-content:center;flex-direction:column;overflow:hidden;margin-top:20px;min-height:clamp(180px,43cqi,280px);padding:5.5cqi;border-radius:14px;color:white;line-height:1.23;background:radial-gradient(ellipse at 100% 110%,#ce4d15 0%,#601607 33%,transparent 66%),linear-gradient(120deg,#1a0d0e,#2c0909 68%,#461309)}
+.creator-banner:before,.creator-banner:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.creator-banner:before{background:linear-gradient(#ffc38f25 1px,transparent 1px),linear-gradient(90deg,#ffc38f25 1px,transparent 1px);background-size:clamp(18px,5cqi,38px) clamp(18px,5cqi,38px);mask-image:linear-gradient(90deg,#000,transparent 37%,transparent 66%,#000);inset:-35% 0;transform:skewY(-10deg)}
+.creator-banner:after{background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMzEwIDMzMCI+CiA8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9InBhcGVyIiB4Mj0iLjQiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZmZmZGYzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmZkNjk2Ii8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9InJ1YnkiIHgyPSIxIiB5Mj0iLjUiPjxzdG9wIHN0b3AtY29sb3I9IiNmZjQ4MWYiLz48c3RvcCBvZmZzZXQ9Ii42IiBzdG9wLWNvbG9yPSIjZDgxNTEzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY3NDFhIi8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImZvbGQiIHgyPSIuNyIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmMzNTMiLz48c3RvcCBvZmZzZXQ9Ii40IiBzdG9wLWNvbG9yPSIjZmY2ODEzIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZjIyZDBlIi8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgyPSIuOCIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNmZmNkMzkiLz48c3RvcCBvZmZzZXQ9Ii4yNyIgc3RvcC1jb2xvcj0iI2ZmZjdiMCIvPjxzdG9wIG9mZnNldD0iLjQ1IiBzdG9wLWNvbG9yPSIjZmZjMTMxIi8+PHN0b3Agb2Zmc2V0PSIuNyIgc3RvcC1jb2xvcj0iI2ZmODExNiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZDY0MyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJyaWJib24iIHgyPSIuOTMiIHkyPSIuMyI+PHN0b3Agc3RvcC1jb2xvcj0iI2ZmZjViZCIvPjxzdG9wIG9mZnNldD0iLjQiIHN0b3AtY29sb3I9IiNmZmFjMjMiLz48c3RvcCBvZmZzZXQ9Ii42NSIgc3RvcC1jb2xvcj0iI2ZmZjZjMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmOWIxMiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGcgaWQ9ImNvaW4iPjxlbGxpcHNlIGN4PSI0IiBjeT0iNiIgcng9IjM1IiByeT0iMzUiIGZpbGw9IiNmNzZhMGIiLz48Y2lyY2xlIHI9IjM1IiBmaWxsPSJ1cmwoI2dvbGQpIiBzdHJva2U9IiNmZmVhN2QiIHN0cm9rZS13aWR0aD0iMiIvPjxjaXJjbGUgcj0iMjgiIGZpbGw9InVybCgjZ29sZCkiIHN0cm9rZT0iI2VkODUwNCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTS0xMy0xNSAwIDEgMTMtMTVNLTEzIDBoMjZNLTEzIDloMjZNMCAwdjE3IiBzdHJva2U9IiNlOTY1MDciIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBmaWxsPSJub25lIi8+PC9nPgogIDxwYXRoIGlkPSJzcGFyayIgZD0iTTAtMTNRMS0xIDEwIDAgMSAxIDAgMTMtMSAxLTEwIDAtMS0xIDAtMTMiIGZpbGw9IiNmZmVhYTAiLz4KIDwvZGVmcz4KIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQyIDExNSkgcm90YXRlKC0xMyAxNDMgMTE5KSI+CiAgPHBhdGggZD0iTTE1IDY4IDExOS0xMFExMzYtMjMgMTUyLTEwTDI1OCA2OFYyNTZIMTVaIiBmaWxsPSJ1cmwoI3J1YnkpIiBzdHJva2U9IiNmZmIzMzYiIHN0cm9rZS13aWR0aD0iNCIvPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDQyIDE4KSByb3RhdGUoMTMgMTA1IDExMCkiPjxyZWN0IHdpZHRoPSIyMTQiIGhlaWdodD0iMTY2IiByeD0iOSIgZmlsbD0iI2ZkYTYxYiIvPjxyZWN0IHg9IjMiIHk9Ii02IiB3aWR0aD0iMjE0IiBoZWlnaHQ9IjE2NiIgcng9IjkiIGZpbGw9InVybCgjcGFwZXIpIi8+PC9nPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwIDIzKSByb3RhdGUoLTYgMTExIDcyKSI+PHJlY3QgeT0iNSIgd2lkdGg9IjIzMCIgaGVpZ2h0PSIxNTciIHJ4PSIxMCIgZmlsbD0iI2ZmYjUyYSIvPjxyZWN0IHdpZHRoPSIyMzAiIGhlaWdodD0iMTU3IiByeD0iMTAiIGZpbGw9InVybCgjcGFwZXIpIi8+CiAgICA8cGF0aCBkPSJNMTkgMjJoMTA2TTE5IDM4aDY4TTE5IDUzaDM0bS0zNCA2MGgxNDQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmYmM2OCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2Utd2lkdGg9IjciLz4KICAgIDxwYXRoIGZpbGw9IiNmZjlkNDYiIGQ9Ik0yMiA3NmgxMHYyMkgyMnpNMzggNjloMTB2MjlIMzh6TTU0IDgwaDEwdjE4SDU0ek03MCA2MGgxMHYzOEg3MHoiLz4KICAgIDxjaXJjbGUgY3g9IjE3NiIgY3k9IjUyIiByPSIyOSIgZmlsbD0iI2ZlODEzMiIvPjxwYXRoIGZpbGw9IiNmZmUzOTUiIGQ9Ik0xNzYgNTJWMThhMzQgMzQgMCAwIDEgMzIgNDR6Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xNSA2OCAxNTAgMTU3IDI1OCA2OFYyNTBIMTVaIiBmaWxsPSJ1cmwoI2ZvbGQpIiBzdHJva2U9IiNmZmNiNTkiIHN0cm9rZS13aWR0aD0iMyIvPgogIDxwYXRoIGQ9Ik0xNiAyNTBWNzBMMTc0IDE4NVoiIGZpbGw9InVybCgjcnVieSkiLz48cGF0aCBkPSJNMjU4IDY4VjI2MEwzNiAyMjJaIiBmaWxsPSJ1cmwoI2ZvbGQpIi8+CiAgPHVzZSB4bGluazpocmVmPSIjY29pbiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTQ2IDE2NCkgc2NhbGUoLjkzKSIvPgogPC9nPgogPHBhdGggZD0iTS0yIDMwN1EzNCAzNzAgMTI4IDI5OFQzNDUgMjUwTDM0NiAzMzFILTJaIiBmaWxsPSJ1cmwoI3JpYmJvbikiLz4KIDxwYXRoIGQ9Ik01MiAzMzZDMTM3IDM0MSAxODYgMjE1IDM0MCAyNjBMMzQ0IDM1N0g2MFoiIGZpbGw9InVybCgjZm9sZCkiLz4KIDxwYXRoIGQ9Ik0tMjAgMjcwQzQwIDM1OCA2MiAzMTggOTAgMzAwUTExMyAyODMgMTI2IDI5NEwxMTUgMzA2UTEwNyAzMDEgOTUgMzEzQzQ4IDM1NyAyIDMxNi0yMCAyOTBaIiBmaWxsPSJ1cmwoI3JpYmJvbikiLz4KIDx1c2UgeGxpbms6aHJlZj0iI2NvaW4iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE3NyA1OCkgcm90YXRlKC0zNCkgc2NhbGUoLjc4IDEuMDIpIi8+CiA8dXNlIHhsaW5rOmhyZWY9IiNjb2luIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MSAxNDYpIHJvdGF0ZSgyMykgc2NhbGUoLjg0IDEuMSkiLz4KIDx1c2UgeGxpbms6aHJlZj0iI2NvaW4iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3MyAxNjkpIHJvdGF0ZSgzMykgc2NhbGUoLjY0IC44OCkiLz4KIDx1c2UgeGxpbms6aHJlZj0iI2NvaW4iIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1IDI0Nykgcm90YXRlKDM2KSBzY2FsZSguMzQgLjUzKSIvPgogPHVzZSB4bGluazpocmVmPSIjc3BhcmsiIHg9IjExNiIgeT0iODQiLz48dXNlIHhsaW5rOmhyZWY9IiNzcGFyayIgeD0iMjQ1IiB5PSI2MyIvPjx1c2UgeGxpbms6aHJlZj0iI3NwYXJrIiB4PSI1NyIgeT0iMjA1Ii8+Cjwvc3ZnPg0K") right -2cqi bottom / min(40%,282px) auto no-repeat}
+.creator-banner span{font-size:clamp(17px,4.6cqi,32px);font-weight:800}.creator-banner b{font-size:clamp(26px,8.1cqi,52px);font-weight:900;letter-spacing:-.025em;background:linear-gradient(#fff,#ffe8cd 54%,#d3c8e6);background-clip:text;color:transparent}
+.creator-banner strong{color:#ff9b35;font-size:clamp(19px,5.9cqi,40px);margin:2cqi 0 1cqi;letter-spacing:.04em}.creator-banner small{font-size:clamp(11px,3.3cqi,19px);font-weight:600;color:#ffc26a;letter-spacing:.05em}
+.creator-guide section{margin:24px 0}.creator-guide h3{font-size:17px;line-height:1.6;margin-bottom:12px;color:#1e3033}
+.creator-guide ul,.creator-guide ol{padding:0;margin:0;list-style:none;display:grid;gap:10px}
+.creator-guide li,.creator-note p{font-size:14px;color:#516066;line-height:1.8}
+.creator-guide li{display:flex;gap:10px;align-items:flex-start}.creator-guide li strong{color:#007665;font-size:16px;line-height:1}
+.creator-guide li>.glyph,.creator-guide ol li:before{display:inline-grid;place-items:center;flex:none;border-radius:50%;background:#e2f7f1;color:#007b69;width:20px;height:20px;margin-top:3px;padding:3px;stroke-width:3}
+.creator-guide ol{counter-reset:step;gap:15px}.creator-guide ol li:before{content:counter(step);counter-increment:step;background:#008773;color:white;padding:0;font-weight:600;line-height:20px;font-size:12px}
+.creator-guide li p{margin-top:4px;font-size:13px}.certification-link{display:inline-flex;align-items:center;gap:3px;color:#007e6b;font-weight:600;padding:0;white-space:nowrap}.certification-link:hover{text-decoration:underline}.certification-link .glyph{width:15px;height:15px}
+.creator-note{padding:14px 18px;background:#fff7e9;border-radius:12px}.creator-note h3{display:flex;gap:7px;align-items:center;font-size:15px;margin-bottom:5px;color:#895215}.creator-note p{color:#7d5b32;font-size:13px}.creator-note .glyph{width:18px}
+body.h5 .creator-banner{margin:0;min-height:56cqi;padding:5.1cqi}body.h5 .creator-banner:after{background-size:43% auto;background-position:right -3.5cqi bottom}
+body.h5 .creator-banner span{font-size:5.5cqi}body.h5 .creator-banner b{font-size:9.4cqi}body.h5 .creator-banner strong{font-size:6.7cqi}body.h5 .creator-banner small{font-size:3.65cqi}
+body.h5 .creator-guide section{margin:21px 4px}body.h5 .creator-guide h3{margin-bottom:10px}body.h5 .creator-note h3{margin-bottom:5px}body.h5 .creator-note{padding:14px}body.h5 .creator-guide li{gap:8px}body.h5 .creator-guide li p{font-size:14px}
+/* Invitations */
+.invite-poster{margin-top:18px;padding:22px 16px;gap:8px}.invite-poster small{font-size:14px;color:#d2fff3}.invite-poster .btn{padding:8px 18px;min-height:36px}.invite-tip{margin:14px 0 16px}.invite-links{display:grid;grid-template-columns:1fr 1fr;gap:10px}.invite-links a{display:flex;justify-content:center;align-items:center;gap:6px;padding:12px 4px;background:#edf9f5;border-radius:9px;color:#007866;font-weight:600;font-size:14px}.invite-links .glyph{width:17px;height:17px}.invite-links .glyph:last-child{width:14px}
+.invite-log{margin-top:26px}.invite-log h3{font-size:16px}.invite-log .inner-tabs{padding:3px;border:0;gap:0;background:#f2f5f6;border-radius:9px}.invite-log .inner-tabs a{padding:6px 11px;font-size:13px;line-height:18px}.invite-log .inner-tabs a.chosen{background:white;box-shadow:0 1px 3px #11313216;border-radius:7px}
+.invite-row{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.invite-row .avatar{width:36px;height:36px;font-size:14px;background:#e3f5f0;color:#127760}.invite-row:nth-child(3n) .avatar{color:#835a21;background:#fff0d7}.invite-row:nth-child(3n+1) .avatar{color:#3b6698;background:#e6efff}.invite-row>div{display:grid;gap:3px}.invite-row>div:last-child{margin-left:auto;text-align:right}.invite-row small,.invite-log>small{font-size:12px;color:#67777e}.invite-row div span{display:flex;align-items:center;justify-content:flex-end;color:#007a66;font-size:13px;gap:3px}.invite-row .glyph{width:14px;height:14px}.invite-log>small{display:block;margin-top:14px}
+body.h5 .invite-poster{margin-top:0}body.h5 .invite-links a{font-size:13px;gap:4px}body.h5 .invite-row{gap:8px}
+@container (width<290px){.invite-log .inner-tabs a{padding-inline:7px}.invite-log h3 span{margin-left:0}.invite-row .avatar{display:none}}
 
 </style>
 </head>
@@ -1398,13 +1458,14 @@ body:not(.h5) .center-sheet.dialog{width:490px;padding:24px 24px 18px;border-rad
       <option value="community">社区</option><option value="discussion?id=c2">社区详情</option><option value="acg">ACG</option>
       <option value="category?name=官方信息&sub=官方公告">官方公告</option><option value="category?name=官方信息&sub=官方活动">官方活动</option><option value="category?name=官方信息&sub=回家的路">回家的路</option><option value="category?name=官方信息&sub=最新地址">最新地址</option><option value="category?name=官方信息&sub=关于我们">关于我们</option><option value="category?name=官方信息&sub=加入我们">加入我们</option><option value="category?name=官方信息&sub=求瓜投稿">求瓜投稿</option>
       <option value="category?name=官方信息&sub=求瓜心愿墙">求瓜心愿墙</option><option value="products">精品导航</option>
-      <option value="download">下载 App</option><option value="account?tab=wallet">个人中心</option><option value="account?tab=history">浏览历史</option>
+      <option value="download">下载 App</option><option value="account">个人中心</option><option value="account?tab=history">浏览历史</option>
       <optgroup label="互动与服务">
         <option value="ranking?period=day">日榜 · 往期回看</option><option value="search?q=海">分类搜索</option>
         <option value="support">在线客服</option><option value="account?tab=messages">我的消息</option>
         <option value="detail?id=1&comment=team-reply">评论与楼中楼</option>
       </optgroup>
       <optgroup label="个人中心功能">
+        <option value="account?tab=wallet">我的钱包</option>
         <option value="account?tab=purchases">我的购买</option><option value="account?tab=my-community">我的社区</option><option value="account?tab=ai">我的 AI</option><option value="account?tab=verify">博主认证</option>
         <option value="account?tab=coupons">我的卡券</option><option value="account?tab=redeem">兑换码</option><option value="account?tab=invite">邀请好友</option><option value="account?tab=invite-code">邀请码</option><option value="account?tab=groups">官方吃瓜群</option><option value="account?tab=faq">常见问题</option>
       </optgroup>
@@ -1435,7 +1496,7 @@ const iconAssets={search:A.home.imgGroup8,user:A.home.imgGroup9,down:A.home.imgG
 const icon=(name,cls='')=>`<img class="ico ${cls}" src="${iconAssets[name]||iconAssets.arrow}" alt="" aria-hidden="true">`;
 const href=(page,params={})=>{
   const query=new URLSearchParams(params);
-  if(page==='account'&&!query.has('tab'))query.set('tab','wallet');
+  if(page==='account'&&state.mode==='web'&&!query.has('tab'))query.set('tab','wallet');
   return '#/'+page+(query.size?'?'+query:'');
 };
 const link=(page,label,cls='',params={})=>`<a class="${cls}" href="${href(page,params)}">${label}</a>`;
@@ -1508,7 +1569,7 @@ function getBook(){return [...BOOKS,...COMICS].find(b=>b.id===Number(q.get('id')
 function book(){const b=getBook(),saved=state.favorites.includes('b'+b.id),unit=b.type==='漫画'?'话':'章',page=Number(q.get('page'))||1;return `${acgNav()}<main class="main wide"><div class="breadcrumb">${link('acg','ACG / '+b.type,'',{type:b.type})}</div><section class="panel book-details"><div class="row" style="align-items:flex-start;gap:24px">${bookCover(b)}<div class="grow"><h1>${esc(b.title)}</h1><div class="row wrap" style="margin:8px 0">${bookLabels(b)}<small class="muted">${b.complete?'已完结':'连载中'} · 共${b.chapters}${unit}</small></div><p>${b.type==='小说'?'她回到离开多年的海港小城，在旧街尽头的书店里遇见故人。那些未说出口的话，随着海风与潮汐再次浮现。':b.intro||'城市的夏天总是很长。某天，转学生遇见住在海边旧屋的少女，一段关于告别、约定与重新出发的故事就此展开。'}</p><p class="small" style="margin-top:12px">作者 · ${b.type==='漫画'?'夏日企划组':'海岸线'}　浏览 ${b.views}万　收藏 ${b.saved}万</p><div class="row wrap" style="margin-top:20px">${link('reader','开始阅读','btn',{id:b.id,chapter:1})}${action('favorite',icon('heart')+(saved?'已收藏':'收藏'),'btn soft',`data-id="b${b.id}"`)}${action('share','分享','btn white')}</div></div></div></section>${postAd(b.id,'paired')}<section class="panel"><div class="between section-heading"><h2>章节目录</h2><small class="muted">显示第${(page-1)*10+1}–${Math.min(page*10,b.chapters)}${unit} · 共${b.chapters}${unit}</small></div><div class="chapters">${Array.from({length:Math.min(10,b.chapters-(page-1)*10)},(_,i)=>{let n=(page-1)*10+i+1;return link('reader',`第${String(n).padStart(2,'0')}${unit} ${['旧街来信','海边的约定','重逢的午后','风铃与旧书','未寄出的信'][i%5]}`,'',{id:b.id,chapter:n})}).join('')}</div>${pagination(Math.ceil(b.chapters/10))}</section><h2 style="margin:28px 0 18px">相似作品推荐</h2><div class="chapters">${(b.type==='漫画'?COMICS:BOOKS).filter(v=>v.id!==b.id).slice(0,6).map(bookRow).join('')}</div></main>`;}
 function reader(){const b=getBook(),ch=Math.min(b.chapters,Math.max(1,Number(q.get('chapter'))||1)),unit=b.type==='漫画'?'话':'章';const paras=['海风吹过旧街时，潮声刚好漫过傍晚。林晚拖着行李箱停在那家旧书店门口，木招牌上褪色的字仍然清晰，像某个人从未离开。','推门时，风铃轻轻响了两声。柜台后的人抬起头，先是怔了一下，随后把手边的书合上。她想好的问候忽然全都忘了，只剩一句：「这条街变化不大。」','「你也没变。」他笑着说。窗外的光落在书页边缘，像一封迟到了很多年的信。林晚低头看见桌上那本旧日记，封面上还留着她当年写下的日期。','她伸手去拿，指尖却先碰到了另一只手。两个人同时停住，街道上的自行车铃声从门外掠过。许多年前没有说完的话，在这一刻重新有了开头。','书店里很安静，只有旧钟缓慢地走着。林晚翻开第一页，纸张之间夹着一张泛黄的明信片，背面只写着一句话：等海风再起时，回来看看。'];return `${acgNav()}<main class="main"><div class="reader-toolbar">${link('book','‹ 返回详情','btn white',{id:b.id})}<div class="row">${action('font-smaller','A−')}${action('font-larger','A＋')}${action('night',state.night?'日间模式':'夜间模式')}</div></div><article class="reader ${state.night?'night':''}" style="font-size:${state.bookFont}px"><h1>${esc(b.title)}<br>第${String(ch).padStart(2,'0')}${unit} ${ch===1?'旧街来信':'海边的约定'}</h1>${b.type==='漫画'?`<div class="comic-pages">${[1,2,3,4].map((n,i)=>`<figure class="comic-panel" style="background:${['#d9e8e5','#e6ded4','#d8dcea','#eee2d2'][i]}"><h3>${['夏日 · 海边的旧屋','「你还是回来了。」','远处的灯塔亮了','未完待续'][i]}</h3><figcaption>${['海风吹过窗边，带来咸咸的潮湿气味。','「你还是回来了。」','两个人都没有说话，只听见浪声一遍遍靠近。','下一话：旧书店的约定'][i]}</figcaption></figure>`).join('')}</div>`:paras.map(t=>'<p>'+t+'</p>').join('')}<div class="between" style="margin-top:40px">${ch>1?link('reader','‹ 上一'+unit,'btn white',{id:b.id,chapter:ch-1}):'<span></span>'}<small class="muted">第 ${ch} / ${b.chapters} ${unit}</small>${ch<b.chapters?link('reader','下一'+unit+' ›','btn',{id:b.id,chapter:ch+1}):link('book','返回作品','btn',{id:b.id})}</div><p class="muted" style="font-size:11px;text-align:center;text-indent:0">作品内容仅供阅读体验展示 · 请支持正版与原创作者</p></article></main>`;}
 function wallet(){let p=PLANS[state.plan];return `<h1>我的钱包</h1><p class="subtitle">充值金币，发现更多精彩内容</p><div class="wallet-balance"><small class="muted">当前金币余额</small><div><b>${fmt(state.balance)}</b>金币</div><p>金币可用于解锁付费内容，充值后实时到账</p></div><div class="between"><h3>选择充值套餐</h3><small class="muted">限时加赠 · 充值越多赠送越多</small></div><div class="plans">${PLANS.map((p,i)=>action('plan',`<span class="tag">${p.label}</span><strong>${fmt(p.coins)} 金币</strong><small>加赠 ${fmt(p.gift)} 金币</small><span class="price">¥ ${p.price.toFixed(2)}</span><del>¥ ${p.old.toFixed(2)}</del>`,'plan '+(i===state.plan?'active':''),`data-index="${i}" aria-pressed="${i===state.plan}"`)).join('')}</div>${walletCoupon()}<h3>选择支付方式</h3><div class="pay-methods">${['支付宝','微信支付','银行卡'].map(t=>action('payment',(state.pay===t?'◉　':'○　')+t,state.pay===t?'active':'',`data-value="${t}"`)).join('')}</div><div class="pay-footer"><div><p class="small brand">预计到账 ${fmt(p.coins+p.gift+walletBonus())} 金币（含赠送 ${fmt(p.gift+walletBonus())}）</p><p>应付金额 <strong>¥ ${p.price.toFixed(2)}</strong></p></div>${action('recharge','立即充值','btn')}</div><small class="muted">点击充值即表示您已阅读并同意${action('service','《金币充值服务协议》','brand','data-label="金币充值服务协议"')}</small><div class="tips"><strong>温馨提示</strong><br>1. 充值成功后金币自动到账，可在“我的订单”查看充值记录。<br>2. 支付遇到延迟时，请勿重复付款；可稍后刷新余额或联系在线客服。<br>3. 金币仅限本站消费使用，不支持提现、转赠。<br>4. 本演示中的充值为模拟操作，不产生真实扣款。</div>`;}
-function accountContent(tab){if(tab==='wallet')return wallet();if(tab==='messages')return messageCenter();const service=SERVICES.find(x=>x[0]===tab)||SERVICES[0];let result=`<div class="between"><h1>${service[1]}</h1>${['history','favorites'].includes(tab)?action(tab==='history'?'clear-history':'manage-favorites',tab==='history'?'清空历史':'清空收藏','text-btn'):''}</div><p class="subtitle">${service[2]}</p>`;
+function accountContent(tab){if(tab==='wallet')return wallet();if(tab==='messages')return messageCenter();const service=SERVICES.find(x=>x[0]===tab)||SERVICES[0];let result=`<div class="between"><h1>${service[1]}</h1>${['history','favorites'].includes(tab)?action(tab==='history'?'clear-history':'manage-favorites',tab==='history'?'清空历史':'清空收藏','text-btn'):''}</div>${service[2]?`<p class="subtitle">${service[2]}</p>`:''}`;
 if(tab==='orders'){let list=[...state.orders,{id:'51D202612070001',price:29.9,coins:3450,time:'2026-12-07 10:30',method:'支付宝',status:'success'},{id:'51D202611260002',price:9.9,coins:1100,time:'2026-11-26 14:28',method:'微信支付',status:'success'},{id:'51D202611200003',price:59.9,coins:7200,time:'2026-11-20 18:20',method:'支付宝',status:'closed'}],filter=q.get('status')||'all';if(filter!=='all')list=list.filter(o=>o.status===filter);result+=`<div class="row wrap"><select class="control" data-account-filter="status" aria-label="订单状态"><option value="all">全部订单</option><option value="success" ${filter==='success'?'selected':''}>充值成功</option><option value="closed" ${filter==='closed'?'selected':''}>已关闭</option></select><small class="muted">共 ${list.length} 笔订单</small></div>${list.map(o=>`<div class="order-row"><div><strong>${fmt(o.coins)} 金币</strong><p>订单号 ${o.id}</p><p>${o.time} · ${o.method}</p></div><div><strong>¥ ${o.price.toFixed(2)}</strong><br><small style="color:${o.status==='closed'?'var(--muted)':'var(--brand)'}">${o.status==='closed'?'已关闭':'充值成功'}</small></div></div>`).join('')}`;}
 if(tab==='history'||tab==='favorites')result+=libraryPanel();
 if(tab==='subscriptions')result+=followingList();
@@ -1522,9 +1583,14 @@ function parseRoute(){if($('#toast').dataset.origin!==location.hash)$('#toast').
   if(route==='community'&&q.get('channel')==='官方活动'){
     route='category';q=new URLSearchParams({name:'官方信息',sub:'官方活动'});history.replaceState(history.state,'',href(route,q));
   }
-  if(route==='account'&&!SERVICES.some(([tab])=>tab===q.get('tab'))){
-    q=new URLSearchParams({tab:'wallet'});
-    history.replaceState(history.state,'',href('account'));
+  if(route==='account'){
+    const tab=q.get('tab'),phone=state.mode==='h5';
+    if(!SERVICES.some(s=>s[0]===tab)||(phone&&tab==='groups')){
+      q=new URLSearchParams(phone?{}:{tab:'wallet'});
+      history.replaceState(history.state,'',href('account'));
+    }else if(['ai','my-community'].includes(tab)&&q.has('filter')){
+      q.delete('filter');history.replaceState(history.state,'',href('account',q));
+    }
   }
   if(!unavailable())rememberVisit();
  if(route==='account'&&q.get('tab')==='messages'&&q.has('message'))markRead(Number(q.get('message')));
@@ -1544,7 +1610,16 @@ function confirmClear(key,title){modal(title,`<p>确认${title}？此操作会�
 function startPlayback(){const player=$('#demo-player');if(!player)return;state.playing=!state.playing;player.classList.toggle('playing',state.playing);player.querySelector('.player-note').hidden=false;player.querySelector('.play').innerHTML=state.playing?'Ⅱ':icon('play');player.querySelector('.play').setAttribute('aria-label',state.playing?'暂停演示视频':'播放演示视频');player.querySelector('.player-toggle').textContent=state.playing?'Ⅱ':'▶';clearInterval(playTimer);if(state.playing){playTimer=setInterval(()=>{state.seconds=Math.min(204,state.seconds+1);updatePlayback();if(state.seconds===204){state.playing=false;clearInterval(playTimer);player.classList.remove('playing');player.querySelector('.player-toggle').textContent='▶';player.querySelector('.play').innerHTML=icon('play');}},1000)}}
 function updatePlayback(){if(!$('#video-time'))return;$('#video-time').textContent=String(Math.floor(state.seconds/60)).padStart(2,'0')+':'+String(state.seconds%60).padStart(2,'0')+' / 03:24';$('#video-progress').value=state.seconds;}
 document.addEventListener('click',e=>{
- const modeButton=e.target.closest('[data-mode]');if(modeButton){state.mode=modeButton.dataset.mode;save('mode',state.mode);closeModal();render();scrollToY(0);return}
+ const modeButton=e.target.closest('[data-mode]');if(modeButton){
+   const next=modeButton.dataset.mode;
+   if(next===state.mode)return;
+   state.mode=next;save('mode',next);closeModal();
+   if(route==='account'){
+     if(!q.has('tab')||(next==='h5'&&['wallet','groups'].includes(q.get('tab'))))history.replaceState(history.state,'',href('account'));
+     parseRoute();return;
+   }
+   render();scrollToY(0);return;
+ }
  const button=e.target.closest('[data-action]');if(!button){if(e.target===$('#overlay'))closeModal();if(e.target.closest('#overlay a:not([download])'))closeModal();return}const d=button.dataset,key=d.action;
  if(key==='close'){closeModal();return}if(key==='top'){scrollToY(0,'smooth');return}if(key==='back'){if(returnFromPage())return;if(route==='reader')navigate('book',{id:getBook().id});else if(route==='book')navigate('acg',{type:getBook().type});else navigate('home');return}
  if(key==='drawer'){drawer();return}if(key==='search'){navigate('search');return}if(key==='account'){navigate('account');return}if(key==='orders'){navigate('account',{tab:'orders'});return}
@@ -3400,42 +3475,50 @@ function liveTopics(){
   <script>
 'use strict';
 const SERVICES=[
-  ['wallet','我的钱包','金币余额与充值','wallet','钱包'],
-  ['orders','我的订单','查看充值记录与订单状态','orders','订单'],
-  ['history','浏览历史','最近看过的精彩，都在这里','history','历史'],
-  ['favorites','我的收藏','喜欢的内容，随时再看','service-heart','收藏'],
-  ['subscriptions','我的关注','查看关注的视频作者与社区用户','users','关注'],
-  ['messages','我的消息','互动提醒、关注更新与系统通知','Bell','消息'],
-  ['purchases','我的购买','已用金币解锁的作品可以随时重看。','Bookmark','购买'],
-  ['my-community','我的社区','查看自己发布和参与讨论的动态。','MessageCircle','社区'],
-  ['ai','我的 AI','管理自己的 AI 短片、漫剧和创作草稿。','Sparkles','我的 AI'],
-  ['verify','博主认证','提交原创作品，申请创作者身份。','BadgeCheck'],
+  ['wallet','我的钱包','金币余额与充值','wallet'],
+  ['orders','我的订单','查看充值记录与订单状态','orders'],
+  ['history','浏览历史','最近看过的精彩，都在这里','history'],
+  ['favorites','我的收藏','喜欢的内容，随时再看','service-heart'],
+  ['subscriptions','我的关注','查看关注的视频作者与社区用户','users'],
+  ['messages','我的消息','互动提醒、关注更新与系统通知','Bell'],
+  ['purchases','我的购买','已用金币解锁的作品可以随时重看。','Bookmark'],
+  ['my-community','我的社区','','MessageCircle'],
+  ['ai','我的 AI','','Sparkles'],
+  ['verify','博主认证','','BadgeCheck'],
   ['coupons','我的卡券','查看可用的加赠券和使用记录。','Star'],
   ['redeem','兑换码','输入兑换码，领取金币或卡券。','LayoutGrid'],
-  ['invite','邀请好友','分享你的专属邀请码，邀请好友加入。','Send'],
+  ['invite','邀请好友','','Send'],
   ['invite-code','邀请码','填写好友分享给你的邀请码。','PenLine'],
   ['groups','官方吃瓜群','选择常用平台，查看群入口和交流须知。','Users'],
   ['faq','常见问题','按主题查看解答，或直接联系在线客服。','BookOpen']
 ];
-const accountGroups=[['账户与权益',['wallet','orders','coupons','redeem']],['我的内容',['history','favorites','subscriptions','purchases']],['互动与创作',['messages','my-community','ai','verify']],['邀请与推广',['invite','invite-code','groups']],['帮助与服务',['faq']]];
-function centerLink(tab,short=false){
-  const [,name,,image,brief]=SERVICES.find(s=>s[0]===tab),current=q.get('tab')===tab;
+const accountGroups=[['账户与权益',['wallet','orders','coupons']],['我的内容',['history','favorites','subscriptions','purchases']],['互动与创作',['messages','my-community','ai','verify']],['邀请与推广',['invite','invite-code','redeem','groups']],['帮助与服务',['faq']]];
+function centerLink(tab){
+  const [,name,,image]=SERVICES.find(s=>s[0]===tab),current=q.get('tab')===tab;
   const badge=tab==='messages'&&unread()?`<span class="chip" aria-label="${unread()} 条未读消息">${unread()}</span>`:'';
-  return `<a href="${href('account',{tab})}" class="center-entry${current?' active':''}" ${current?'aria-current="page"':''} aria-label="${name}">${localIcons[image]?glyph(image):icon(image)}<span>${short?brief:name}</span>${badge}</a>`;
+  return `<a href="${href('account',{tab})}" class="center-entry${current?' active':''}" ${current?'aria-current="page"':''} aria-label="${name}">${localIcons[image]?glyph(image):icon(image)}<span>${name}</span>${badge}</a>`;
 }
-function groupedEntries(){return accountGroups.map(([name,keys])=>`<div class="center-section"><h3>${name}</h3>${keys.map(key=>centerLink(key)).join('')}</div>`).join('')}
+function groupedEntries(){
+  return accountGroups.map(([name,keys])=>{
+    const shown=keys.filter(key=>state.mode==='web'||key!=='groups');
+    return `<section class="center-section"><h3>${name}</h3>${shown.map(key=>centerLink(key)).join('')}</section>`;
+  }).join('');
+}
 function account(){
   const tab=q.get('tab'),phone=state.mode==='h5';
-  const breadcrumb=tab==='wallet'?link('home','首页')+'　/　个人中心':link('account','‹ 返回个人中心');
-  const direct=SERVICES.slice(0,9).map(s=>s[0]);
-  const shortcut=action('all-services',glyph('LayoutGrid')+'<span>全部功能</span>','all-services'+(direct.includes(tab)?'':' active'),'aria-haspopup="dialog"');
-  const entries=phone?direct.map(t=>centerLink(t,true)).join('')+shortcut:groupedEntries();
+  const signOut=state.login?action('sign-out','退出登录','btn white sign-out'):'';
   const supportLink=link('support',glyph('Headphones')+'<span>在线客服</span>'+glyph('ChevronRight'),'support-link center-support'+(phone?' mobile-support':''));
+  const owner=`<div class="center-owner">${phone?avatar('星'):selfAvatar()}<div><strong>星河漫游者</strong><small>ID 51008628</small></div>${phone?supportLink:''}</div>`;
+  const content=tab?`<section class="panel account-content" data-area="${tab}">${accountContent(tab)}${!phone&&tab==='wallet'?signOut:''}</section>`:'';
+  if(phone){
+    if(tab)return `<main class="main wide account-main">${content}</main>`;
+    const overview=`<div class="account-nav member-directory">${owner}<nav aria-label="个人中心">${groupedEntries()}</nav>${signOut}</div>`;
+    return `<main class="main wide account-main">${overview}</main>`;
+  }
+  const breadcrumb=tab==='wallet'?link('home','首页')+'　/　个人中心':link('account','‹ 返回个人中心');
   return `<main class="main wide account-main"><div class="breadcrumb">${breadcrumb}　/　${pageLabel()}</div>
-    <div class="account-layout"><aside class="panel account-nav">
-      <div class="center-owner">${selfAvatar()}<div><strong>星河漫游者</strong><small>ID 51008628</small></div>${phone?supportLink:''}</div>
-      ${phone?'':supportLink}<nav aria-label="个人中心">${entries}</nav>${phone?'':shortcut}
-    </aside><section class="panel account-content" data-area="${tab}">${accountContent(tab)}${state.login&&tab==='wallet'?action('sign-out','退出登录','btn white sign-out'):''}</section></div></main>`;
+    <div class="account-layout"><aside class="panel account-nav">${owner}${supportLink}<nav aria-label="个人中心">${groupedEntries()}</nav>
+    ${action('all-services',glyph('LayoutGrid')+'<span>全部功能</span>','all-services','aria-haspopup="dialog"')}</aside>${content}</div></main>`;
 }
 function syncAccountNav(){
   if(state.mode==='h5')return;
@@ -3459,31 +3542,35 @@ function purchases(){
   return innerTabs(tabs)+items.filter(([key])=>kind==='all'||libraryEntry(key).kind===kind).map(([key,cost,date])=>workItem(key,`${date} 解锁 · ${cost} 金币`,key.startsWith('b')?'继续阅读':'立即观看')).join('');
 }
 function myCommunity(){
-  const tabs=innerTabs([['mine','我的发布'],['joined','参与讨论']]);
-  const joined=q.get('filter')==='joined';
-  const items=joined?[...new Set([...state.comments.filter(c=>!c.removed&&typeof c.post==='string').reverse().map(c=>c.post),'c3','c1'])]:[...state.posts,...mySamples].map(c=>c.id);
-  return tabs+`<div class="personal-actions">${link('community','浏览社区','brand')}${link('download',glyph('PenLine')+' 我要发帖','btn compact',{from:'community'})}</div>`+items.map(id=>{const c=discussions().find(c=>c.id===id);return c?workItem(id,`${c.time||'12-09'} · ${totalComments(c)} 条评论 · ${c.views} 浏览`,joined?'查看讨论':'查看动态'):''}).join('');
+  const mine=[...state.posts,...mySamples].filter(post=>post.author==='星河漫游者');
+  return `<div class="personal-actions my-posts"><strong>我的发帖 <span>${mine.length}</span></strong>${link('download',glyph('PenLine')+' 我要发帖','btn compact',{app:'51视频',from:'community'})}</div>`+
+    mine.map(c=>workItem(c.id,`${c.time||'12-09'} · ${totalComments(c)} 条评论 · ${c.views} 浏览`,'查看动态')).join('');
 }
-const studioDefaults=[{title:'街灯亮起之前',idea:'一辆老电车穿过刚下过雨的街道，橱窗里倒映着最后一束夕阳。',type:'AI 短片'}];
-function studio(){
-  const drafts=read('aiDrafts',studioDefaults),isDraft=q.get('filter')==='draft';
-  const tabs=innerTabs([['works','我的作品'],['draft','草稿箱 '+drafts.length]]);
-  const add=`<div class="personal-actions"><span>${isDraft?'仅自己可见':'已完成 2 部作品'}</span>${action('ai-edit',glyph('Plus')+' 新建草稿','btn compact')}</div>`;
-  const content=isDraft?drafts.map(({title,idea,type},i)=>`<article class="center-block"><small>${esc(type)} · 草稿</small><h3>${esc(title)}</h3><p>${esc(idea)}</p><div class="row">${action('ai-edit','继续编辑','brand',`data-index="${i}"`)}${action('ai-delete','删除','muted',`data-index="${i}"`)}</div></article>`).join('')||emptyCenter('还没有草稿','从上方新建你的第一个创意。'):
-    aiWorks.map(p=>workItem('p'+p.id,p.category.split('·')[1]+' · '+p.time+' 发布','查看成片')).join('');
-  return tabs+add+content;
+function aiGuide(){
+  return `<section class="ai-guide"><div class="ai-scene" aria-hidden="true"></div>
+    <h2>把你的想法拍成 AI 短片</h2>
+    <p>在 51视频 App 输入一段故事，试试生成短片或漫剧。草稿和完成的作品都在「我的 AI」里。</p>
+    <div class="ai-features">${[['Clapperboard','AI 短片'],['Images','AI 漫剧'],['Bookmark','作品管理']].map(([i,t])=>`<span>${glyph(i)}${t}</span>`).join('')}</div>
+    ${link('download',glyph('Download')+'下载 51视频 App','btn ai-download',{app:'51视频',from:'ai'})}
+    <small>登录 App 后，打开「个人中心」→「我的 AI」</small></section>`;
 }
+// 保留已有作品的详情、收藏和历史链接。
 const aiWorks=[['《灯塔守夜人》','AI 短片','海岛进入漫长的极夜，年轻的守塔人每天用不同的光束图案，和远方的渔船互道晚安。',1],['《漂浮花园》','AI 漫剧','少女收到了来自天空的种子，她爬上老城最高的钟楼，发现了藏在云层里的花园。',7]].map(([title,type,summary,i],idx)=>{
   const p={id:POSTS.length,title,summary,cover:art[i],time:'12-0'+(8-idx)+' 16:30',author:'星河漫游者',category:'AI短剧·'+type,comments:7+idx,heat:1.2+idx,body:[title,summary,'从场景分镜到配色，我尝试把故事里的想象画了出来。欢迎在评论区告诉我你喜欢的片段。']};POSTS.push(p);return p;
 });
-function editDraft(index){
-  const old=read('aiDrafts',studioDefaults)[index]||{};
-  modal(old.title?'编辑草稿':'新建草稿',`<form data-form="studio" data-index="${index??''}"><label>作品类型<select name="type"><option>AI 短片</option><option ${old.type==='AI 漫剧'?'selected':''}>AI 漫剧</option></select></label><label>作品标题<input name="title" value="${esc(old.title)}" required maxlength="32" placeholder="给作品起个名字"></label><label>创意描述<textarea name="idea" maxlength="400" required placeholder="描述场景、人物或故事…">${esc(old.idea)}</textarea></label><button class="btn">保存草稿</button></form>`);
-}
 function verification(){
-  const data=read('creatorRequest',null);
-  if(data)return `<div class="center-block granted">${glyph('BadgeCheck')}<h3>认证申请审核中</h3><p>${esc(data.time)} 提交 · ${esc(data.field)}</p><p>代表作品　${esc(data.work)}</p>${action('cancel-verify','撤回申请','text-btn')}</div>`;
-  return `<form data-form="verification" class="center-form"><label>创作方向<select name="field"><option>原创视频</option><option>AI 创作</option><option>图文分享</option></select></label><label>代表作品<select name="work">${[...aiWorks,...mySamples].map(p=>`<option>${esc(p.title)}</option>`).join('')}</select></label><label>创作介绍<textarea name="intro" maxlength="240" required placeholder="简单介绍你的创作方向和特点"></textarea></label><label class="creator-consent"><input name="original" type="checkbox" required>我确认提交的作品由本人原创</label><button class="btn">提交认证申请</button><small>模拟申请，仅在本机展示审核状态。</small></form>`;
+  const admin='https://t.me/ningzhi001';
+  return `<article class="creator-guide">
+    <div class="creator-banner"><span>51创作者</span><b>招募开始啦！</b><strong>百万扶持计划</strong><small>日入上千月入过万轻轻松松</small></div>
+    <section><h3>原创博主有什么权益？</h3>
+      <ul>${['认证后，原创作品收益分成最高可达 <strong>90%</strong>','可开通付费订阅，让粉丝订阅你的作品','发帖可优先审核，减少等待时间'].map(t=>`<li>${glyph('Check')}<span>${t}</span></li>`).join('')}</ul>
+    </section>
+    <section><h3>认证流程</h3><ol>
+      <li><div>加入 ${action('service','官方 TG（电报）群','certification-link','data-label="官方TG群"')}或频道，联系管理员说明认证意向。<p>TG 官方认证管理　<a class="certification-link" href="${admin}" target="_blank" rel="noopener noreferrer">${admin}${glyph('ArrowUpRight')}</a></p></div></li>
+      <li><div>在 51视频 App 通过在线客服申请认证。<p>${link('download',glyph('Download')+' 下载 51视频 App','certification-link',{app:'51视频',from:'verify'})}</p></div></li>
+    </ol></section>
+    <aside class="creator-note"><h3>${glyph('BadgeCheck')}注意事项</h3><p>平台不会收取任何入驻费用。请加入官方群，向管理员或客服确认认证信息的真实性。</p></aside>
+  </article>`;
 }
 const couponCatalog=[{id:'gift',amount:100,min:9.9,title:'新人加赠券'},{id:'plus',amount:300,min:29.9,title:'充值加赠券'},{id:'code',amount:200,min:9.9,title:'兑换专享券'}];
 const rewards=[['51VIDEO','500 金币'],['51GIFT','200 金币加赠券']];
@@ -3510,22 +3597,32 @@ function codePanel(redeem){
 }
 const personalCode='XH8628';
 function invitations(){
-  return `<div class="invite-poster"><small>我的邀请码</small><b>${personalCode}</b>${action('copy-invite','复制邀请码','btn white')}</div><div class="center-block"><h3>怎样邀请好友？</h3><p>将上方邀请码分享给好友。好友登录后，可在个人中心打开「邀请码」完成绑定。</p>${toSection('invite-code','我有好友的邀请码 →')}</div>`;
+  const records=[['夏***风','26**17',1,'18:32'],['木***鱼','78**63',3,'10:15'],['落***星','91**08',6,'20:41'],['柠***茶','58**31',12,'16:08'],['云***朵','35**62',21,'08:20'],['山***月','43**77',39,'11:45']];
+  const today=beijingTime().slice(0,10),recent=q.get('filter')==='week';
+  const shown=records.filter(([, ,days])=>!recent||days<7);
+  return `<div class="invite-poster"><small>我的邀请码</small><b>${personalCode}</b>${action('copy-invite','复制邀请码','btn white')}</div>
+    <p class="center-note invite-tip">将邀请码分享给好友。好友登录后，在「个人中心 → 邀请与推广 → 邀请码」完成绑定，就能在下方看到记录。</p>
+    <div class="invite-links">${toSection('invite-code',glyph('PenLine')+(read('friendCode','')?'查看邀请码':'绑定邀请码')+glyph('ChevronRight'))}${toSection('redeem',glyph('LayoutGrid')+'使用兑换码'+glyph('ChevronRight'))}</div>
+    <section class="invite-log"><div class="between"><h3>邀请记录 <span>${shown.length} 人</span></h3>${innerTabs([['all','全部'],['week','近 7 天']])}</div>
+    ${shown.map(([name,id,days,time])=>`<div class="invite-row">${avatar(name)}<div><b>${name}</b><small>ID ${id}</small></div><div><span>${glyph('Check')}已绑定</span><small>${dayOffset(today,-days)} ${time}</small></div></div>`).join('')}
+    <small>以上为演示记录，好友信息已隐藏部分字符。</small></section>`;
 }
 function communityGroups(){return [['吃瓜 QQ 群','官方 QQ 群','和大家分享新鲜事、聊热门话题。'],['官方TG群','官方 TG 群','获取社区新动态，参与话题讨论。']].map(([key,title,body])=>`<div class="center-block social-item">${glyph('Users')}<div><h3>${title}</h3><p>${body}</p></div>${action('service','查看入口','btn compact soft',`data-label="${key}"`)}</div>`).join('')+'<p class="center-note">入群后请先阅读群公告，文明交流，请勿向他人透露密码或验证码。</p>'}
 function faq(){
-  const pairs=[['密码忘记了怎么办？','本站不提供密码找回或重置功能，请妥善保管账号和密码。'],['充值后在哪里查到账情况？','打开「我的订单」核对充值状态和到账金币，余额显示在「我的钱包」中。',toSection('orders','查看我的订单')],['购买过的作品可以再看吗？','可以。在「我的购买」里选择已解锁的作品，打开即可继续观看或阅读。',toSection('purchases','查看我的购买')],['怎样使用加赠券？','在「我的卡券」点击去使用，选择符合金额要求的充值套餐，确认充值即可获得额外金币。',toSection('coupons','查看我的卡券')],['如何在社区发布动态？','登录 App 后进入社区，点击「我要发帖」。网页上可以查看自己的发布和参与过的讨论。',link('download','下载 App','brand')],['如何查看他人对我的回复？','在「我的消息」点击回复提醒，即可跳转到相应的评论位置。',toSection('messages','查看我的消息')]];
+  const pairs=[['密码忘记了怎么办？','本站不提供密码找回或重置功能，请妥善保管账号和密码。'],['充值后在哪里查到账情况？','打开「我的订单」核对充值状态和到账金币，余额显示在「我的钱包」中。',toSection('orders','查看我的订单')],['购买过的作品可以再看吗？','可以。在「我的购买」里选择已解锁的作品，打开即可继续观看或阅读。',toSection('purchases','查看我的购买')],['怎样使用加赠券？','在「我的卡券」点击去使用，选择符合金额要求的充值套餐，确认充值即可获得额外金币。',toSection('coupons','查看我的卡券')],['如何在社区发布动态？','登录 App 后进入社区，点击「我要发帖」。在网页的「我的社区」里可以查看自己发布的帖子。',link('download','下载 App','brand')],['如何查看他人对我的回复？','在「我的消息」点击回复提醒，即可跳转到相应的评论位置。',toSection('messages','查看我的消息')]];
   return pairs.map(([title,body,cta])=>`<details class="center-faq" name="faq"><summary>${title}${glyph('ChevronRight')}</summary><p>${body}</p>${cta||''}</details>`).join('')+`<div class="personal-actions">还有疑问？${link('support',glyph('Headphones')+' 在线客服','btn soft compact')}</div>`;
 }
-const personalPanels={purchases,'my-community':myCommunity,ai:studio,verify:verification,coupons,redeem:()=>codePanel(true),invite:invitations,'invite-code':()=>codePanel(false),groups:communityGroups,faq};
+const personalPanels={purchases,'my-community':myCommunity,ai:aiGuide,verify:verification,coupons,redeem:()=>codePanel(true),invite:invitations,'invite-code':()=>codePanel(false),groups:communityGroups,faq};
 document.addEventListener('click',e=>{
+  const filter=e.target.closest('.invite-log .inner-tabs a');
+  if(filter&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+    e.preventDefault();q=new URLSearchParams(filter.hash.split('?')[1]);history.replaceState(history.state,'',filter.hash);
+    render(true);$('.invite-log .chosen').focus({preventScroll:true});return;
+  }
   const d=e.target.closest('[data-action]')?.dataset;if(!d)return;
   switch(d.action){
     case 'all-services':modal('全部功能',`<nav aria-label="所有个人功能">${groupedEntries()}${link('support',glyph('Headphones')+' 在线客服','center-entry')}</nav>`,'center-sheet');break;
-    case 'ai-edit':editDraft(d.index);break;
-    case 'ai-delete':modal('删除草稿',`<p>删除后无法恢复此草稿。</p><div class="row">${action('close','取消','btn white grow')}${action('ai-confirm-delete','确认删除','btn danger grow',`data-index="${d.index}"`)}</div>`);break;
-    case 'ai-confirm-delete':save('aiDrafts',read('aiDrafts',studioDefaults).filter((_,i)=>String(i)!==d.index));closeModal();render(true);toast('草稿已删除');break;
-    case 'cancel-verify':save('creatorRequest',null);render(true);toast('已撤回，可重新申请');break;
+
     case 'use-coupon':{const voucher=availableCoupons().find(c=>c.id===d.coupon);if(!voucher)return;state.coupon=voucher.id;if(PLANS[state.plan].price<voucher.min)state.plan=PLANS.findIndex(p=>p.price>=voucher.min);navigate('account',{tab:'wallet'});break}
     case 'copy-invite':copy(personalCode);break;
     case 'fill-code':{const input=$('.center-form input[name=code]');input.value=d.code;input.focus();$('.code-error').hidden=true;break}
@@ -3535,15 +3632,10 @@ document.addEventListener('change',e=>{if(e.target.id==='wallet-gift'){state.cou
 document.addEventListener('input',e=>{if(e.target.matches('.center-form input[name=code]'))$('.code-error').hidden=true});
 document.addEventListener('submit',e=>{
   const form=e.target,kind=form.dataset.form;
-  if(!['verification','studio','binding','redeem'].includes(kind))return;
+  if(!['binding','redeem'].includes(kind))return;
   e.preventDefault();const data=Object.fromEntries(new FormData(form)),time=beijingTime();
   if(Object.values(data).some(s=>!s.trim()))return toast('请填写完整内容');
-  if(kind==='verification'){save('creatorRequest',{time,field:data.field,work:data.work,intro:data.intro.trim()});render();toast('认证申请已提交');return}
-  if(kind==='studio'){
-    const list=read('aiDrafts',studioDefaults),index=form.dataset.index;
-    if(index==='')list.unshift(data);else list[Number(index)]=data;
-    save('aiDrafts',list);closeModal();navigate('account',{tab:'ai',filter:'draft'});toast('草稿已保存');return;
-  }
+
   const code=data.code.trim().toUpperCase();
   const error=t=>{const el=form.querySelector('.code-error');el.hidden=false;el.textContent=t;form.elements.code.focus()};
   if(kind==='binding'){
@@ -3581,13 +3673,13 @@ function products(){
       ${link('download','查看应用 '+glyph('ArrowUpRight'),'btn',{app:p.name,from:'products'})}</article>`).join('')}</div></main>`;
 }
 function download(){
-  const p=portfolio.find(v=>v.name===q.get('app'))||portfolio[2],posting=q.get('from')==='community';
+  const p=portfolio.find(v=>v.name===q.get('app'))||portfolio[2],posting=q.get('from')==='community',ai=q.get('from')==='ai';
   return `<main class="main download-main ${p.theme}"><div class="breadcrumb">${action('back','‹ 返回','text-btn')}　/　应用下载</div>
-    <section class="download-body">${productMark(p)}<h1>${p.name} App</h1><h2>${posting?'在 App 里发布你的第一条动态':p.tagline}</h2>
-    <p>${posting?'登录后进入「社区」，点击「＋」即可分享文字、图片或视频。':p.intro}</p>
+    <section class="download-body">${productMark(p)}<h1>${p.name} App</h1><h2>${posting?'在 App 里发布你的第一条动态':ai?'在 51视频 App 体验 AI 创作':p.tagline}</h2>
+    <p>${posting?'登录后进入「社区」，点击「＋」即可分享文字、图片或视频。':ai?'登录后进入「个人中心」中的「我的 AI」，开始创作短片或漫剧。':p.intro}</p>
     <div class="platforms">${['Android','iOS'].map(os=>action('install',glyph(os==='iOS'?'Smartphone':'Download')+os+' 版下载','btn',`data-os="${os}" data-app="${p.name}"`)).join('')}</div>
     <div class="app-benefits">${p.features.map(([i,n,d])=>`<div>${glyph(i)}<strong>${n}</strong><small>${d}</small></div>`).join('')}</div>
-    ${posting?link('community','返回社区','text-btn'):link('products','浏览更多应用','text-btn')}</section></main>`;
+    ${ai?toSection('ai','返回我的 AI','text-btn'):posting?link('community','返回社区','text-btn'):link('products','浏览更多应用','text-btn')}</section></main>`;
 }
 const notices=[
   ['社区发帖入口调整通知','社区发帖已移至 51视频 App。网页版和 H5 仍可查看动态、发表评论和关注作者。','打开 App 后登录账号，进入社区并点击「＋」，选择文字、图片或视频即可发布。'],
@@ -3646,7 +3738,7 @@ function header(){
   const phone=state.mode==='h5',discover=route==='search'&&!q.get('q')&&!q.has('trends');
   const searchBox=`<form class="header-search" data-form="search">${icon('search')}<input type="search" name="keyword" enterkeyhint="search" autocomplete="off" placeholder="搜索你感兴趣的内容" aria-label="搜索你感兴趣的内容" value="${keyword}"><button class="btn" type="submit">搜索</button>${phone||discover?'':'<div class="search-popover" hidden></div>'}</form>`;
   if(phone&&route==='search')return `<header class="mobile-header search-header">${keyword?action('drawer',icon('menu'),'menu-btn','aria-label="打开侧边导航"'):action('back','‹','back-btn','aria-label="返回"')}${searchBox}${keyword?me:''}</header>`;
-  if(state.mode==='h5')return `<header class="mobile-header"><div class="mobile-default">${back?action('back','‹ 返回','back-btn'):action('drawer',icon('menu'),'menu-btn','aria-label="打开侧边导航"')}${back?`<h2>${route==='account'?'个人中心':esc(pageLabel())}</h2>`:action('search',icon('search')+'<span>搜索你感兴趣的内容</span>','mobile-search','aria-label="搜索内容"')}${back?link('home','首页','home-btn'):me}</div>
+  if(state.mode==='h5')return `<header class="mobile-header"><div class="mobile-default">${back?action('back','‹ 返回','back-btn'):action('drawer',icon('menu'),'menu-btn','aria-label="打开侧边导航"')}${back?`<h2>${route==='account'&&q.get('tab')==='messages'&&q.has('message')?'消息详情':esc(pageLabel())}</h2>`:action('search',icon('search')+'<span>搜索你感兴趣的内容</span>','mobile-search','aria-label="搜索内容"')}${back?link('home','首页','home-btn'):me}</div>
     <div class="mobile-compact">${back?action('back','‹','back-btn','aria-label="返回"'):''}${logo}${menu}${action('search',glyph('Search')+'搜索','mobile-search','aria-label="搜索内容"')}${me}</div></header>`;
   const links=NAV.map(d=>`<div class="nav-item">${link(d.page,esc(d.name)+(d.items?icon('down'):''),'nav-link'+(isNavActive(d)?' active':''),navParams(d))}${d.items?`<div class="nav-menu">${d.items.map(sub=>link(d.page,esc(sub),'',navParams(d,sub))).join('')}</div>`:''}</div>`).join('');
   if(route==='support'||unavailable()||wall.active()||infoHub.active())return `<header class="compact-header wish-header"><div class="compact-inner">${logo}<nav aria-label="快捷分类">${links}</nav>${searchBox}${me}</div></header>`;
@@ -3674,7 +3766,7 @@ function syncNavigation(){
     if(wall.active())wall.placeFab();
     if(infoHub.active())infoHub.placeTools();
     const threshold=$('.mobile-banner')?.offsetHeight||60,y=scrollYNow();
-    $('.mobile-header')?.classList.toggle('condensed',y>=threshold);
+    $('.mobile-header')?.classList.toggle('condensed',route!=='account'&&y>=threshold);
     const commentsRect=$('#comments')?.getBoundingClientRect(),bounds=$('#app-scroll').getBoundingClientRect();
     $('#phone-tools').classList.toggle('reading-comments',!!commentsRect&&commentsRect.top<bounds.bottom&&commentsRect.bottom>bounds.top);
     $('#phone-tools').classList.toggle('show',y>=threshold&&y<($('.footer-ads')?.offsetTop||Infinity)-$('#app-scroll').clientHeight+60);
@@ -3715,40 +3807,50 @@ function pairAds(){
   }
 }
 const routeViews={support,following,home,category:home,ranking,detail,author,community,discussion,acg,account,search,book,reader,products,download,notice:official};
-const jumps={account:'account?tab=wallet',detail:'detail?id=1',discussion:'discussion?id=c2',notice:'category?name=官方信息&sub=官方公告',reader:'acg',book:'acg'};
+const jumps={account:'account',detail:'detail?id=1',discussion:'discussion?id=c2',notice:'category?name=官方信息&sub=官方公告',reader:'acg',book:'acg'};
 function render(preserve=false){
   hideHotTip();
   const y=scrollYNow(),phone=state.mode==='h5',missing=unavailable(),article=route==='detail'&&!missing;
-  const help=route==='support';
+  const help=route==='support',mobileAccount=phone&&route==='account';
   document.body.classList.toggle('h5',phone);
   sizePreview();
   document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===state.mode);b.setAttribute('aria-pressed',b.dataset.mode===state.mode)});
   $('#event-manage').hidden=!eventHub.active();
   const app=$('#app');app.dataset.route=route;app.classList.toggle('has-bottom',article&&phone);
-  app.innerHTML=header()+(missing?missingPage(missing):(routeViews[route]||home)())+(help?'':(showFooterAds()&&!missing?footerAds():'')+footer()+(phone?'':tools()));
+  app.innerHTML=header()+(missing?missingPage(missing):(routeViews[route]||home)())+(help||mobileAccount?'':(showFooterAds()&&!missing?footerAds():'')+footer()+(phone?'':tools()));
   $('#phone-bar').innerHTML=article&&phone?`<nav class="phone-actions" aria-label="帖子互动">${actionButtons(currentPost())}</nav>`:'';
   $('#phone-tools').innerHTML=phone&&!help&&route!=='account'?tools(true):'';
-  if(!help&&!(phone&&route==='account'))chatPromo.mount(phone);
+  if(!help&&!mobileAccount)chatPromo.mount(phone);
   if(route==='account')syncAccountNav();
   if(help)scrollChat();
   $('#page-jump').value=route==='search'?(q.has('trends')?'search?trends=1':q.get('q')==='城柿夜航'?'search?q=城柿夜航':'search'):route==='account'&&q.get('tab')==='history'?'account?tab=history':route==='category'?(wall.active()||infoHub.active()?'category?name=官方信息&sub='+q.get('sub'):isOfficial()?jumps.notice:q.get('name')==='每日推荐'?'category?name=每日推荐':q.get('name')==='精品导航'?'products':'home'):jumps[route]||route;
   const quick=$('#page-jump');
+  const groupOption=quick.querySelector('option[value="account?tab=groups"]');
+  groupOption.hidden=groupOption.disabled=phone;
   if(missing)quick.value={post:q.get('id')==='offline'?'detail?id=offline':'detail?id=deleted',discussion:'discussion?id=missing',author:'author?name=已注销用户'}[missing];
   if(route==='account'&&q.get('tab')==='messages')quick.value='account?tab=messages';
   if(route==='detail'&&q.has('comment')&&!missing)quick.value='detail?id=1&comment=team-reply';
   if(route==='ranking'&&q.get('period')==='day')quick.value='ranking?period=day';
   if(route==='search'&&q.get('q')==='海')quick.value='search?q=海';
-  if(route==='account'&&quick.querySelector('option[value="account?tab='+q.get('tab')+'"]'))quick.value='account?tab='+q.get('tab');
+  if(route==='account'&&q.has('tab')&&quick.querySelector('option[value="account?tab='+q.get('tab')+'"]'))quick.value='account?tab='+q.get('tab');
   document.title=(missing?$('.invalid-card h1').textContent:article?currentPost().detailTitle||currentPost().title:route==='discussion'?currentDiscussion().title||'社区详情':pageLabel())+' · 51视频';
   if($('#demo-player')){updatePlayback();if(state.playing){state.playing=false;startPlayback()}}
   startBanner();pairAds();if(wall.active()&&!preserve)wall.onEntry();if(preserve)scrollToY(y);syncNavigation();
 }
 function returnFromPage(){
   if(route==='account'){
-    if(history.state?.previous)history.back();
+    const prev=history.state?.previous;
+    if(state.mode==='h5'){
+      if(q.has('tab')){
+        if(prev&&new URL(prev).hash==='#/account')history.back();
+        else navigate('account');
+      }else if(prev&&!new URL(prev).hash.startsWith('#/account'))history.back();
+      else navigate('home');
+    }else if(prev)history.back();
     else navigate(q.get('tab')==='wallet'?'home':'account');
     return true;
   }
+  if(route==='download'&&!history.state?.previous&&['ai','verify'].includes(q.get('from'))){navigate('account',{tab:q.get('from')});return true}
   const defaults={support:'home',discussion:'community',notice:'category',author:isMember(q.get('name'))?'community':'home',detail:'home',download:q.get('from')||'home',products:'home',search:'home'};
   if(!(route in defaults))return false;
   if(history.state?.previous)history.back();
