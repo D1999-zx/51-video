@@ -1368,7 +1368,7 @@ body:not(.h5) .main.unavailable{padding-top:94px}.invalid-card{padding:50px 20px
 .password-note{color:#82511b;background:#fff7e9;border-radius:9px;padding:12px 14px;font-size:12px;line-height:1.7;margin-bottom:16px}.password-note b{display:block;font-size:13px;margin-bottom:2px}
 .auth-dialog input[aria-invalid=true]{border-color:#db4d59;outline-color:#db4d59}.auth-dialog #auth-error{color:#bf293d;background:#fff2f4;font-size:13px;padding:10px 12px;border-radius:8px;margin:0 0 12px}
 .auth-dialog p.auth-help{font-size:12px;margin:12px 0}.auth-help b{color:var(--ink)}
-.support-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#007e6b}.support-link .glyph{width:16px;height:16px}.feedback-contact{display:flex;justify-content:center;margin-top:16px}.mobile-support{float:right;margin-top:1px;border-radius:8px;padding:6px 8px;background:#edf8f5}
+.support-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#007e6b}.support-link .glyph{width:16px;height:16px}.feedback-contact{display:flex;justify-content:center;margin-top:16px}
 .message-filter,.msg-info,.msg-actions,.notice-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .message-filter{margin:19px 0 0}.message-filter .text-btn{margin-left:auto;font-size:13px}
 .msg-info{justify-content:space-between;color:var(--muted);font-size:13px;gap:6px}.msg-info .text-btn{font-size:12px}
@@ -1430,8 +1430,8 @@ body.h5 #app-scroll:has([data-route=account] .message-row,[data-route=account] .
 .account-layout{align-items:start}.account-content,.account-nav{min-width:0}.account-content{overflow-wrap:anywhere}
 body:not(.h5) .account-nav{position:sticky;top:var(--rail-top);max-height:calc(100dvh / var(--preview-scale,1) - var(--rail-top) - 14px);min-height:308px;gap:10px;padding:12px}
 .center-owner{display:flex;align-items:center;gap:10px;padding:4px 2px}.center-owner>div{min-width:0;line-height:1.4}.center-owner strong{font-size:14px;display:block;white-space:normal;overflow-wrap:anywhere}.center-owner small{display:block;margin-top:2px;color:var(--muted);font-size:11px;white-space:nowrap}.center-owner .self-avatar{padding:0;flex:none}
-body .account-nav a.center-support{display:flex;flex-direction:row;flex:none;gap:6px;min-height:40px;justify-content:center;align-items:center;background:#e9f8f4;padding:8px 6px;color:#007862;white-space:nowrap;line-height:20px;font-size:14px;font-weight:600;border-radius:9px;float:none;margin:0}
-.account-nav .center-support .glyph{width:18px;height:18px}.account-nav .center-support .glyph:last-child{width:14px}.account-nav a.center-support:hover{background:#cef3e8}
+body:not(.h5) .account-nav a.center-support{display:flex;flex-direction:row;flex:none;gap:6px;min-height:40px;justify-content:center;align-items:center;background:#e9f8f4;padding:8px 6px;color:#007862;white-space:nowrap;line-height:20px;font-size:14px;font-weight:600;border-radius:9px;float:none;margin:0}
+.account-nav .support-link .glyph{width:18px;height:18px}.account-nav .support-link .glyph:last-child{width:14px}.account-nav a.support-link:hover{background:#cef3e8}
 body:not(.h5) .account-nav nav{position:relative;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d3e2df transparent;gap:0}
 .center-section{padding:5px 0 9px;border-bottom:1px solid var(--line)}.center-section:last-child{border:0;padding-bottom:0}.center-section h3{font-size:12px;color:#79868c;line-height:1.6;font-weight:500;margin:6px 8px 4px}
 body:not(.h5) .account-nav nav a.center-entry{min-height:calc(41px / var(--preview-scale,1));padding:6px 8px;line-height:20px;gap:8px;color:#394950}
@@ -1444,8 +1444,6 @@ body.h5 .member-directory{gap:10px;padding:0;margin:0}
 body.h5 .member-directory .center-owner{padding:16px 14px;border-radius:14px;background:linear-gradient(115deg,#dff8f0,#f9fffd);gap:12px;border:1px solid #d4eee7}
 body.h5 .member-directory .avatar{width:46px;height:46px;font-size:19px}
 body.h5 .center-owner strong{font-size:16px}body.h5 .center-owner small{font-size:12px;color:#537571}
-body.h5 .member-directory a.center-support{min-height:36px;font-size:13px;gap:5px;margin-left:auto;background:#fff;border:1px solid #caeae1;padding:7px 10px}
-body.h5 .center-support .glyph:last-child{display:none}
 body.h5 .member-directory nav{display:flex;flex-direction:column;gap:10px}
 body.h5 .member-directory .center-section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 0;padding:10px 6px 7px;background:#fff;border-radius:13px;border:1px solid #e8edee}
 body.h5 .member-directory h3{grid-column:1/-1;margin:0 8px 1px;font-size:14px;color:#283d40;font-weight:600}
@@ -1456,6 +1454,7 @@ body.h5 .member-directory .center-entry:active{background:var(--soft)}
 body.h5 .member-directory .center-section:last-child{display:block;padding:5px 12px}
 body.h5 .member-directory .center-section:last-child h3{display:none}
 body.h5 .member-directory .center-section:last-child .center-entry{flex-direction:row;gap:9px;min-height:42px;padding:7px 2px;font-size:14px}
+body.h5 .member-directory .center-section:last-child .center-entry+.center-entry{border-top:1px solid #edf1f2;border-radius:0 0 8px 8px}
 body.h5 .member-directory .center-section:last-child a:after{content:'';border:solid #97aaa9;border-width:1.5px 1.5px 0 0;width:7px;height:7px;transform:rotate(45deg);margin:0 5px 0 auto}
 body.h5 .member-directory .sign-out{width:100%;margin:0;border-radius:12px;min-height:46px;color:#546565}
 body.h5 .account-content{min-height:0}
@@ -1932,25 +1931,32 @@ body.h5 .rank-mobile-heat{display:flex;align-items:center;flex-wrap:wrap;gap:4px
 body.h5 .result-reason{padding:9px 10px;font-size:11px;gap:5px 8px}
 
 /* Visitor identity is shared by the header, drawer and personal center. */
-.guest-access,.profile-name{display:flex;align-items:center;white-space:nowrap}
-.guest-access{flex:none;gap:8px;color:#244441;font-size:13px}
+.guest-access{display:flex;align-items:center;white-space:nowrap;flex:none;gap:8px;color:#244441;font-size:13px}
 .guest-access .account-circle{flex:none;width:34px;height:34px;padding:0;background:#e0f5ee}
 .visitor-name{font-variant-numeric:tabular-nums;font-weight:600;line-height:36px}
 .visitor-name:hover{color:#007c68}
 .visitor-login{flex:none;min-height:34px;padding:6px 13px;border-radius:24px;background:#00836e;color:white;font-weight:600;font-size:13px;line-height:1.4;white-space:nowrap}
 .visitor-login:hover{background:#006f5e}
 .hero-top .guest-access{background:#fffffff2;padding:4px;gap:7px;border-radius:28px;box-shadow:0 2px 10px #10393014}
-.hero-top .visitor-login{padding-inline:11px}
+:is(.hero-top,.compact-inner,.mobile-header) .visitor-login{color:#607470;font-weight:400;font-size:12px;background:transparent;border-radius:6px;padding:6px 4px}
+:is(.hero-top,.compact-inner,.mobile-header) .visitor-login:is(:hover,:focus-visible){color:#007862;text-decoration:underline;text-underline-offset:3px}
+.hero-top .guest-access .visitor-login{padding-right:9px}
 .drawer .guest-access{padding:10px;background:#f1f9f7;border-radius:12px;margin-bottom:14px}
 .drawer .visitor-login{margin-left:auto}
 /* The same profile is available to assigned and signed-in accounts. */
-.profile-name{gap:6px}
+.profile-name{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;column-gap:6px}
+.profile-name small{grid-column:1/-1}
+.profile-name:not(:has(.visitor-login)) strong{grid-column:1/-1}
 .profile-name .visitor-login{min-height:28px;line-height:20px;padding:4px 6px;background:#e0f5ef;color:#006d5d;font-size:12px}
 .profile-name .visitor-login:hover{background:#c9efe4}
-.center-owner:has(.visitor-login){container-type:inline-size}
-@container (max-width:167px){.center-owner .profile-name{gap:4px}.center-owner .profile-name strong{font-size:13px}.center-owner .visitor-login{padding-inline:3px}.center-owner .owner-portrait .avatar{width:30px;height:30px}}
+body.h5 .center-owner .profile-name{flex:1}
+body.h5 .profile-name small{grid-column:1;grid-row:2}
+body.h5 .profile-name .visitor-login{display:inline-flex;align-items:center;justify-content:center;grid-column:2;grid-row:1/3;gap:3px;min-height:36px;padding:7px 10px 7px 14px;color:#007862;background:white;border:1px solid #caeae1;border-radius:10px;font-size:13px}
+body.h5 .profile-name .visitor-login .glyph{width:15px;height:15px}
+body.h5 .profile-name .visitor-login:is(:hover,:focus-visible){background:#f2fffb;border-color:#87d6c6}
+body:not(.h5) .center-owner:has(.visitor-login){container-type:inline-size}
+@container (max-width:167px){.center-owner .profile-name{column-gap:4px}.center-owner .profile-name strong{font-size:13px}.center-owner .visitor-login{padding-inline:3px}.center-owner .owner-portrait .avatar{width:30px;height:30px}}
 @container (max-width:149px){.center-owner .owner-portrait{display:none}}
-@container (max-width:272px){.center-owner .mobile-support span{display:none}}
 .center-block.code-access{display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 12px;gap:14px;background:#f4faf8;border:1px solid #d9eee8;border-radius:14px}
 .center-block.code-access>.glyph{width:36px;height:36px;color:#00836e}
 .center-block.code-access h3{font-size:17px;line-height:1.5}
@@ -1961,14 +1967,16 @@ body.h5 .result-reason{padding:9px 10px;font-size:11px;gap:5px 8px}
   body:not(.h5) .compact-inner:has(.guest-access) .nav-link{padding-inline:clamp(1px,calc(3vw - 35px),8px)}
 }
 @media(max-width:1240px){.compact-inner .guest-access .visitor-name{display:none}.compact-inner .guest-access{gap:4px}.compact-inner .visitor-login{padding-inline:8px}}
-@media(max-width:1130px){.hero-top .guest-access .account-circle{display:none}}
-@media(max-width:1050px){.compact-inner .guest-access .account-circle{display:none}.hero-top .guest-access{padding-left:10px;gap:5px}.hero-top .visitor-login{padding-inline:8px}}
+@media(max-width:1130px){.hero-top .guest-access{gap:4px;font-size:12px}.hero-top .guest-access .account-circle{width:30px;height:30px}.hero-top .guest-access .visitor-login{padding-inline:2px 5px}}
+@media(max-width:1050px){.compact-inner .guest-access .visitor-login{display:none}}
 body.h5 .mobile-header .guest-access{gap:5px;font-size:12px;line-height:1}
-body.h5 .mobile-header .guest-access .visitor-login{font-size:12px;padding:6px 9px;min-height:32px;color:#006e5c;background:#e0f7f0}
+body.h5 .mobile-header .guest-access .visitor-login{min-height:36px;padding-inline:3px}
+body.h5 .mobile-header .guest-access .account-circle{width:30px;height:30px}
+body.h5 .mobile-header .guest-access .avatar{font-size:15px}
 body.h5 .mobile-header.search-header .visitor-name{display:none}
 @media(max-width:359px){
   body.h5 .mobile-header .guest-access{gap:4px}
-  body.h5 .mobile-header .guest-access .visitor-login{padding-inline:6px}
+  body.h5 .mobile-header .guest-access .visitor-login{padding-inline:2px}
   body.h5 .mobile-header .mobile-compact:has(.icon-back) .visitor-name{display:none}
 }
 
@@ -4706,24 +4714,25 @@ const SERVICES=[
   ['groups','官方吃瓜群','选择常用平台，查看群入口和交流须知。','Users'],
   ['faq','常见问题','按主题查看解答，或直接联系在线客服。','BookOpen']
 ];
-const accountGroups=[['账户与权益',['wallet','checkin','vip','orders','coupons']],['我的内容',['history','favorites','subscriptions','purchases']],['互动与创作',['messages','my-community','ai','verify']],['邀请与推广',['invite','invite-code','redeem','groups']],['帮助与服务',['faq']]];
+const accountGroups=[['账户与权益',['wallet','checkin','vip','orders','coupons']],['我的内容',['history','favorites','subscriptions','purchases']],['互动与创作',['messages','my-community','ai','verify']],['邀请与推广',['invite','invite-code','redeem','groups']],['帮助与服务',['support','faq']]];
 function centerLink(tab){
+  if(tab==='support')return link('support',glyph('Headphones')+'<span>在线客服</span>','center-entry center-support');
   const [,name,,image]=SERVICES.find(s=>s[0]===tab),current=q.get('tab')===tab;
   const badge=tab==='messages'&&unread()?`<span class="chip" aria-label="${unread()} 条未读消息">${unread()}</span>`:'';
   return `<a href="${href('account',{tab})}" class="center-entry${current?' active':''}" ${current?'aria-current="page"':''} aria-label="${name}">${['checkin','vip'].includes(tab)?membership.mark(tab):localIcons[image]?glyph(image):icon(image)}<span>${name}</span>${badge}</a>`;
 }
 function groupedEntries(){
   return accountGroups.map(([name,keys])=>{
-    const shown=keys.filter(key=>state.mode==='web'||!['groups','vip','checkin'].includes(key));
+    const shown=keys.filter(key=>state.mode==='web'?key!=='support':!['groups','vip','checkin'].includes(key));
     return `<section class="center-section"><h3>${name}</h3>${shown.map(key=>centerLink(key)).join('')}</section>`;
   }).join('');
 }
 function account(){
   const tab=q.get('tab'),phone=state.mode==='h5';
   const signOut=state.login?action('sign-out','退出登录','btn white sign-out'):'';
-  const supportLink=`<a class="support-link center-support${phone?' mobile-support':''}" href="${href('support')}" aria-label="在线客服">${glyph('Headphones')}<span>在线客服</span>${glyph('ChevronRight')}</a>`;
-  const accountName=`<div class="profile-name"><strong>${esc(myName())}</strong>${state.login?'':action('auth','去登录','visitor-login')}</div>`;
-  const owner=`<div class="member-profile"><div class="center-owner${membership.status().active?' vip-owner':''}"><span class="owner-portrait">${phone?avatar(myName()):selfAvatar()}${membership.status().active?'<span class="owner-crown" aria-label="VIP 会员">'+membership.mark('vip')+'</span>':''}</span><div>${accountName}<small>ID ${memberId()}</small></div>${phone?supportLink:''}</div>${growth.profile(phone)}</div>`;
+  const supportLink=`<a class="support-link center-support" href="${href('support')}" aria-label="在线客服">${glyph('Headphones')}<span>在线客服</span>${glyph('ChevronRight')}</a>`;
+  const accountName=`<div class="profile-name"><strong>${esc(myName())}</strong>${state.login?'':action('auth','去登录'+(phone?glyph('ChevronRight'):''),'visitor-login')}<small>ID ${memberId()}</small></div>`;
+  const owner=`<div class="member-profile"><div class="center-owner${membership.status().active?' vip-owner':''}"><span class="owner-portrait">${phone?avatar(myName()):selfAvatar()}${membership.status().active?'<span class="owner-crown" aria-label="VIP 会员">'+membership.mark('vip')+'</span>':''}</span>${accountName}</div>${growth.profile(phone)}</div>`;
   const content=tab?`<section class="panel account-content" data-area="${tab}">${accountContent(tab)}${!phone&&tab==='wallet'?signOut:''}</section>`:'';
   if(phone){
     if(tab)return `<main class="main wide account-main">${content}</main>`;
@@ -5504,7 +5513,7 @@ function pageLabel(){
   return titles[route]||q.get('sub')||q.get('name')||'51视频';
 }
 function guestAccess(inDrawer=false){
-  const photo=inDrawer||state.mode==='web'?selfAvatar('account-circle'):'';
+  const photo=inDrawer||state.mode==='web'||homeChannel()?selfAvatar('account-circle'):'';
   return `<div class="guest-access">${photo}${link('account',esc(myName()),'visitor-name')}${action('auth','去登录','visitor-login')}</div>`;
 }
 function header(){
