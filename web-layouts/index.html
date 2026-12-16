@@ -1868,7 +1868,7 @@ body.h5 .mobile-header.search-header .visitor-name{display:none}
 @media(max-width:840px){.demo-chrome:has(#layout-lab:not([hidden])) .demo-pages{display:none}}
 @media(max-width:635px){.lab-tabs button[data-layout]:not([data-layout=original]) span{display:none}.lab-tabs button{min-width:32px;padding-inline:8px;justify-content:center}.demo-chrome:has(#layout-lab:not([hidden])){gap:5px;padding-inline:7px}.demo-chrome:has(#layout-lab:not([hidden])) .view-switch button{padding-inline:8px}}
 /* Reserve the outer edge for the existing fixed ad and utility buttons. */
-body:is([data-layout=grid],[data-layout=feature],[data-layout=list]){--wl-left:clamp(20px,2.5vw,64px);--wl-right:calc(146px + min(2vw,40px));--wl-gap:clamp(14px,1.25vw,26px);--wl-aside:clamp(292px,24vw,456px);--wl-outline:#e5e9ec}
+body:is([data-layout=grid],[data-layout=feature],[data-layout=list],[data-layout=sidebar]){--wl-left:clamp(20px,2.5vw,64px);--wl-right:calc(146px + min(2vw,40px));--wl-gap:clamp(14px,1.25vw,26px);--wl-aside:clamp(292px,24vw,456px);--wl-outline:#e5e9ec}
 @media(max-width:1610px){body[data-layout]:not([data-layout='']){--wl-right:158px}}
 @media(max-width:1450px){body[data-layout]:not([data-layout='']){--wl-right:130px}}
 @media(max-width:1219px){body[data-layout]:not([data-layout='']){--wl-right:calc(76px + 2vw);--wl-aside:26vw}}
@@ -1970,6 +1970,101 @@ body:not(.h5) .wl-main{padding-block:24px 10px;min-height:auto}
 @media(max-width:1190px){.wl-row .wl-picture{width:34%}.wl-row .wl-note{font-size:12px}.wl-row .wl-info h3{font-size:14px}.wl-rail .wl-icons{padding-inline:9px}}
 @media(max-width:1080px){.wl-poster:is(:focus-within,:hover) .wl-note{font-size:12px}.wl-poster:is(:focus-within,:hover):has(.wl-note) .wl-info{padding-top:20px;padding-left:10px}.wl-poster:is(:focus-within,:hover):has(.wl-note) .wl-label{display:none}}
 @media(max-height:950px){.wl-rail .wl-side .wl-iconset{row-gap:12px}.wl-rail .wl-side .wl-group-title{margin-bottom:12px}.wl-rail .hot-row{min-height:40px}.wl-rail .hot-panel{padding-block:15px 11px}}
+
+/* The comparison controls sit above the application, including in sidebar mode. */
+@media(max-width:1370px){#layout-lab:not([hidden])~.demo-brand{display:none}.demo-chrome:has(#layout-lab:not([hidden])){gap:12px}#layout-lab{margin-left:auto;margin-right:0}}
+@media(max-width:1160px){.lab-tabs button{padding-inline:10px}.demo-chrome:has(#layout-lab:not([hidden])) .demo-pages select{width:142px;min-width:0}}
+@media(max-width:1020px){.lab-jump{display:none}.demo-chrome:has(#layout-lab:not([hidden])) .demo-pages>span{display:none}.demo-chrome:has(#layout-lab:not([hidden])) .view-switch button{padding-inline:12px}}
+@media(max-width:915px){.demo-chrome:has(#layout-lab:not([hidden])) .demo-pages{display:none}}
+@media(max-width:705px){.lab-tabs button[data-layout]:not([data-layout=original]) span{display:none}.lab-tabs button{padding-inline:10px;justify-content:center}}
+@media(max-width:359px){.demo-chrome:has(#layout-lab:not([hidden])) :is(.view-switch,.lab-tabs){padding:2px}.lab-tabs button{min-width:27px;padding-inline:6px}.demo-chrome:has(#layout-lab:not([hidden])) .view-switch button{padding-inline:6px;font-size:11px}}
+/* Layout D shares the app's viewport, search, profile and sticky utility controls. */
+body.d-web{--d-menu:clamp(154px,13.8vw,228px);--d-pad:clamp(14px,1.6vw,34px);--d-line:#e4e9ed;--d-deep:#007e6e;--d-nav-offset:calc(var(--demo-bar) / var(--preview-scale,1) + 61px)}
+body.d-web.d-slim{--d-menu:74px}
+body.d-web[data-layout=sidebar]{--wl-left:calc(var(--d-menu) + var(--d-pad));--wl-aside:clamp(246px,22.1vw,422px);--wl-gap:clamp(13px,1.2vw,26px)}
+body.d-web .d-header{box-shadow:none;border-color:var(--d-line)}
+body.d-web .d-header .compact-inner{display:grid;grid-template-columns:var(--d-menu) minmax(0,1fr) var(--d-menu);padding:0;gap:0}
+body.d-web .d-header .logo{display:flex;gap:5px;font-size:19px;width:max-content;padding-left:clamp(22px,1.95vw,42px)}
+body.d-web .d-header .logo b{font-size:31px;letter-spacing:-1.1px}
+body.d-web .d-header .header-search{width:min(100%,clamp(490px,46vw,846px));max-width:100%;height:40px;justify-self:center;gap:10px;padding:4px 4px 4px 17px;background:#f3f6f7;border:1px solid #e9eef0;border-radius:22px}
+body.d-web .d-header .header-search:focus-within{background:#fff;border-color:#1fb19b;box-shadow:0 0 0 3px #009b8312}
+body.d-web .d-header .header-search input{font-size:14px}
+body.d-web .d-header .header-search input::placeholder{color:#87949e}
+body.d-web .d-header .header-search .ico{width:18px;height:18px}
+body.d-web .d-header .header-search .btn{height:31px;min-width:76px;font-size:13px;font-weight:600;padding:4px 19px}
+body.d-web .d-header .search-popover{width:100%;left:0;right:0}
+body.d-web .d-header .avatar-access{justify-self:end;margin-right:clamp(18px,2.4vw,48px)}
+body.d-web .d-header .account-circle{width:37px;height:37px;outline:1px solid #bee7de;outline-offset:2px}
+body.d-web.d-slim .d-header .compact-inner{grid-template-columns:132px minmax(0,1fr) 132px}
+body.d-web.d-slim .d-header .logo{padding-left:18px}
+body.d-web .subnav{display:none}
+.d-sidebar{position:fixed;z-index:31;left:0;top:var(--d-nav-offset);bottom:0;width:var(--d-menu);background:#fff;border-right:1px solid var(--d-line);display:flex;flex-direction:column;color:#35424f}
+.d-sections{overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d9e6e5 transparent;padding:16px 13px 18px}
+.d-group+.d-group{margin-top:15px;padding-top:13px;border-top:1px solid #edf0f3}
+.d-caption{padding:0 13px;font-size:12px;color:#84919e;line-height:21px;margin-bottom:7px}
+.d-item+.d-item{margin-top:3px}
+.d-line,.d-link,.d-fold,.d-line button{display:flex;align-items:center}
+.d-line{border-radius:9px;padding:0 5px 0 13px}
+.d-link{gap:12px;font-weight:500;font-size:14px;line-height:21px;min-height:42px;flex:1;white-space:nowrap}
+.d-line .glyph,.d-fold .glyph{height:19px;width:19px;flex:none;stroke-width:1.85;color:#617182}
+.d-line>button{justify-content:center;width:30px;height:34px;border-radius:7px;flex:none;padding:0;color:#8794a2}
+.d-line>button .glyph{width:15px;height:15px;stroke-width:2;color:inherit;transition:transform .16s}
+.d-line>button[aria-expanded=true] .glyph{transform:rotate(90deg)}
+.d-sidebar .d-selected .d-line{background:#e2f6f1;color:var(--d-deep)}
+.d-selected .d-link,.d-selected .d-link .glyph,.d-selected .d-line button{font-weight:700;color:inherit}
+.d-selected .d-link .glyph{stroke-width:2.15}
+.d-children:not([hidden]){display:grid;gap:2px;position:relative;margin:5px 0 6px 22px;padding-left:13px}
+.d-children:before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:1px;background:var(--d-line)}
+.d-children a{border-radius:7px;padding:7px 9px;color:#647282;font-size:13px;line-height:19px;position:relative;white-space:nowrap}
+.d-children a[aria-current=page]{color:var(--d-deep);font-weight:600;background:#f0faf7}
+.d-children a[aria-current=page]:before{content:'';background:var(--brand);border-radius:3px;position:absolute;width:3px;height:16px;top:calc(50% - 8px);left:-14px}
+.d-fold{border-top:1px solid #edf0f3;padding:0 26px;gap:11px;flex:none;min-height:52px;color:#687783;font-size:13px;line-height:20px}
+.d-fold .glyph{height:18px;width:18px}
+.d-sidebar :is(button,a):focus-visible{outline-offset:-2px}
+.d-slim .d-sections{padding-inline:11px}.d-slim :is(.d-caption,.d-link span,.d-line button,.d-fold span){display:none}
+.d-slim .d-line,.d-slim .d-fold{padding:0;justify-content:center}.d-slim .d-link{justify-content:center}.d-slim .d-fold .glyph{transform:scaleX(-1)}
+.d-slim .d-group+.d-group{margin-top:10px;padding-top:10px}
+/* The article reaction bar used to occupy the left margin, which now contains the menu. */
+body.d-web #app[data-route=detail]{--d-actions:clamp(58px,5vw,74px);--d-article-start:max(20%,calc(var(--d-menu) + var(--d-actions) + 30px))}
+body.d-web:not(.h5) .main.detail-main{margin-left:var(--d-article-start);margin-right:0}
+body.d-web .detail-actions{left:calc(var(--d-article-start) - var(--d-actions) - 14px);width:var(--d-actions);padding-inline:4px}
+/* D content area */
+body.d-web:not(.h5) .wl-main{padding-top:20px}
+.d-content{gap:var(--d-pad)}.d-content .wl-flow{gap:14px}.d-content .wl-post{border-radius:12px}
+.d-heading,.d-switch,.d-switch button{display:flex;align-items:center}.d-heading{justify-content:space-between;gap:12px;margin:0 0 16px}
+.d-heading .wl-title{margin:0;gap:13px}.d-heading .wl-title h1{font-size:23px}.d-heading .wl-title span{padding-left:13px;font-size:12px}
+.d-heading .d-child-title{gap:9px}.d-child-title a{color:#6b7886;font-size:15px}.d-child-title a:hover{color:var(--brand)}.d-child-title .glyph{width:16px;height:16px;color:#96a2ad}
+.d-switch{gap:2px;padding:3px;background:#fff;border:1px solid var(--d-line);border-radius:10px}
+.d-switch button{width:35px;height:28px;padding:0;border-radius:6px;justify-content:center;color:#798794}.d-switch button[aria-pressed=true]{color:#008973;background:#e2f6f1}
+.d-switch button .glyph{width:17px;height:17px}.d-content .wl-tile .wl-picture{aspect-ratio:2.07!important}
+.d-content .wl-tile .wl-info{padding:12px 15px 13px}.d-content .wl-info h3{font-size:clamp(15px,1.16vw,20px);text-wrap:pretty;line-height:1.48}
+.d-content .wl-tile .wl-info h3{margin-bottom:10px}.d-content .wl-play{width:31px;height:31px;bottom:11px;right:13px}.d-content .wl-kind{bottom:12px}
+.d-content .wl-slim{height:auto;min-height:46px;padding:8px 13px;gap:10px;border-radius:9px}.d-content .wl-slim .wl-mark{width:28px;height:28px;border-radius:8px}.d-content .wl-slim .wl-mark .glyph{width:17px;height:17px}
+.d-content .wl-slim strong{font-size:14px}.d-content .wl-slim .wl-copy{font-size:13px}.d-content .wl-slim small{font-size:10px}
+.d-content .wl-row .wl-picture{width:33%;min-height:132px}.d-content .wl-row .wl-info{padding:7px 12px 7px 20px}.d-content .wl-row .wl-kind{font-size:12px;margin-bottom:7px}.d-content .wl-row .wl-meta{padding-top:12px}
+.d-content .d-summary{font-size:13px;line-height:1.6;color:#70808e;margin:8px 0 0}
+.d-content .wl-rail{gap:15px;top:var(--rail-top)}.d-content .wl-rail .hot-panel{padding:16px 16px 12px}
+.d-content .hot-panel .hot-row{border-bottom:0;min-height:39px;gap:8px;padding:8px 0}.d-content .hot-panel .hot-title{font-size:13px}.d-content .hot-rank{display:inline-flex;justify-content:center;align-items:center;width:20px;height:20px;background:#f3f5f7;font-size:12px;color:#738295;border-radius:6px;font-variant-numeric:tabular-nums}
+.d-content .hot-panel .hot-row:nth-child(2) .hot-rank{background:#ffefe9;color:#e95939}.d-content .hot-panel .hot-row:nth-child(3) .hot-rank{background:#fff2e4;color:#ec8120}.d-content .hot-panel .hot-row:nth-child(4) .hot-rank{background:#fff7dc;color:#c88416}.d-content .hot-panel .hot-range{border-top:1px solid var(--d-line);padding-top:10px;margin-top:6px}
+.d-content .wl-side .wl-group-title{padding-inline:4px}.d-content .wl-side .wl-sponsor span{width:clamp(36px,2.8vw,48px)}
+body.d-web[data-layout=sidebar] .wl-promo{margin-top:18px}
+@media(max-width:1300px){.d-sections{padding-inline:10px}.d-link{gap:9px}.d-line{padding-left:11px}.d-fold{padding-inline:21px}.d-children:not([hidden]){margin-left:20px}.d-content .wl-rail .hot-panel{padding-inline:12px}.d-content .hot-panel .hot-row{gap:5px}.d-content .hot-heat{font-size:11px}.d-content .wl-slim{gap:7px;padding-inline:10px}.d-content .wl-slim .wl-copy{font-size:12px}.d-content .wl-tile .wl-info{padding:10px 12px 11px}.d-content .wl-side .wl-sponsor{font-size:11px}.d-content .wl-side .wl-iconset{column-gap:0}.d-content .wl-flow{gap:12px}}
+@media(max-width:1120px){.d-heading .wl-title h1{font-size:21px}.d-heading .wl-title{gap:9px}.d-heading .wl-title span{padding-left:9px}.d-content .wl-side{padding-inline:9px}.d-content .wl-side .wl-sponsor{font-size:10.5px}.d-content .wl-slim .wl-copy{font-size:11px}.d-content .wl-slim .wl-mark{width:25px;height:25px}.d-content .wl-info h3{font-size:14px}.d-content .wl-kind{left:9px;bottom:9px;font-size:11px}.d-content .wl-play{width:25px;height:25px;right:8px;bottom:8px}.d-content .wl-tile .wl-info{padding-inline:10px}.d-content .wl-tile .wl-picture{aspect-ratio:1.8!important}.d-web .wl-inline{padding-inline:2px 9px;gap:5px}.d-web .wl-inline .wl-group-title{padding-inline:10px 14px}.d-web .wl-inline .wl-sponsor{font-size:11px}.d-content .wl-row .wl-info{padding-left:12px}.d-content .wl-row .wl-meta span:first-child{flex-basis:auto}.d-content .wl-row .wl-meta time{margin-left:5px}.d-content .wl-row .wl-info .wl-kind{bottom:auto;left:auto}}
+@media(max-height:862px){.d-sections{padding-block:12px}.d-link{min-height:37px}.d-item+.d-item{margin-top:2px}.d-group+.d-group{padding-top:9px;margin-top:10px}.d-caption{margin-bottom:5px}.d-fold{min-height:46px}.d-content .wl-rail .hot-row{min-height:34px;padding-block:6px}.d-content .wl-rail .hot-panel{padding-block:12px 10px}}
+@media(max-height:799px){.d-content .wl-rail{position:relative;top:auto}.d-content .wl-rail .hot-panel{position:static}.d-content .wl-side .wl-sponsor span{width:34px}.d-link{min-height:34px}.d-group+.d-group{padding-top:7px;margin-top:8px}.d-heading{margin-bottom:12px}}
+@media(max-height:739px){.d-sections{padding-block:9px}.d-link{min-height:33px}.d-fold{min-height:40px}.d-caption{display:none}.d-group+.d-group{padding-top:6px;margin-top:6px}}
+/* Keep the second row readable on shorter laptop screens, and leave the fixed controls their own gutter in scaled Web previews. */
+@media(max-height:820px){
+ body.d-web:not(.h5) .wl-main{padding-top:14px}
+ .d-heading{margin-bottom:12px}.d-content .wl-flow{gap:10px}
+ .d-content .wl-tile .wl-info{padding-block:9px 10px}.d-content .wl-tile .wl-info h3{margin-bottom:7px}
+ .d-content .wl-slim{min-height:42px;padding-block:6px}
+ .d-content .wl-rail{gap:12px}.d-content .wl-rail .hot-row{min-height:32px;padding-block:5px}
+ .d-content .wl-rail .hot-range{padding-top:6px;margin-top:3px}
+ .d-content .wl-side{padding-block:10px}.d-content .wl-side .wl-iconset{row-gap:9px}.d-content .wl-side .wl-group-title{margin-bottom:9px}
+}
+@media(min-width:1121px) and (max-height:820px){.d-content .wl-tile .wl-picture{aspect-ratio:2.16!important}}
+@media(max-width:920px){body.d-web[data-layout=sidebar]{--wl-right:98px}}
 
 </style>
 </head>
@@ -5411,6 +5506,7 @@ function header(){
     return `<header class="mobile-header"><div class="mobile-default">${action('back','‹ 返回','back-btn')}<h2>${title}</h2>${link('home','首页','home-btn')}</div>
       <div class="mobile-compact">${goBack}${drawerButton}${brand}${searchButton}${me}</div></header>`;
   }
+  if(sidebarDemo.active())return sidebarDemo.header(logo,searchBox);
   const links=NAV.map(d=>link(d.page,esc(d.name),'nav-link'+(isNavActive(d)?' active':''),navParams(d))).join('');
   return `<header class="compact-header"><div class="compact-inner">${logo}<nav aria-label="快捷分类">${links}</nav>${searchBox}${me}</div></header>`;
 }
@@ -5518,6 +5614,7 @@ function render(preserve=false){
   $('#phone-tools').innerHTML=phone&&!help&&route!=='account'?tools(true):'';
   if(!help&&!mobileAccount)chatPromo.mount(phone);
   if(!phone)bindRecentHistory();
+  sidebarDemo.mounted();
   if(!missing&&['detail','discussion'].includes(route))restoreDraft();
   if(route==='account')syncAccountNav();
   if(help)scrollChat();
@@ -5581,9 +5678,124 @@ document.addEventListener('click',event=>{
   if(d?.action==='hide-spot'){phoneSpotHidden=true;event.target.closest('.phone-spot')?.remove();$('#phone-tools .download-tool')?.focus({preventScroll:true})}
   if(d?.action==='install')modal(`${d.app} · ${d.os}`,`<p>当前离线演示未接入${d.os==='iOS'?' App Store 链接':' Android 安装包'}。</p>${action('close','返回下载页','btn full')}`);
 });
-// Web layout comparison. The product header, fixed tools, routes and footer are shared with the main demo.
+// Shared Web navigation for layout D. Category labels and URLs come from the demo router.
+const sidebarDemo=(()=>{
+  const draw=paths=>`<svg class="glyph" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true">${paths}</svg>`;
+  const icons={首页:draw('<path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/>'),每日推荐:glyph('Sparkles'),榜单:glyph('Trophy'),热点资讯:glyph('Flame'),深夜精选:draw('<path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>'),娱乐天地:glyph('Tv'),原创混剪:glyph('Clapperboard'),AI短剧:glyph('CirclePlay'),ACG:glyph('BookOpen'),社区:glyph('MessageCircle'),官方信息:glyph('Bell'),精品导航:glyph('Compass')};
+  const foldIcon=draw('<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M16 9l-3 3 3 3"/>');
+  const listIcon=draw('<path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/>');
+  const sections=[['',NAV.slice(0,3)],['内容频道',NAV.slice(3,10)],['更多服务',NAV.slice(10)]];
+  let slim=false,expanded='',current='',selected='',previousScroll=0,resetScroll=false,reading='cards';
+  const active=()=>state.mode==='web'&&layoutLab.sidebar();
+  function selection(){
+    if(route==='detail'&&!dailyDetail()&&!unavailable()){
+      const from=history.state?.previous;
+      if(from){
+        const hash=new URL(from,location.href).hash;
+        if(hash.startsWith('#/category?')){const params=new URLSearchParams(hash.split('?')[1]);return [params.get('name'),params.get('sub')||'全部']}
+      }
+    }
+    const name=NAV.find(isNavActive)?.name||'';
+    if(name==='社区')return [name,q.get('channel')||'推荐'];
+    if(name==='官方信息')return [name,q.get('sub')||'官方公告'];
+    if(name==='ACG')return [name,q.get('type')||(Number(q.get('id'))>=100?'漫画':'小说')];
+    return [name,q.get('sub')||'全部'];
+  }
+  function sync(){
+    const on=active(),root=document.body;
+    root.classList.toggle('d-web',on);
+    root.classList.toggle('d-slim',on&&slim);
+    const scroll=document.querySelector('.d-sections');
+    previousScroll=scroll?.scrollTop||0;
+    if(!on){current='';expanded='';return}
+    const [name,sub]=selection();
+    resetScroll=!scroll||name!==current||sub!==selected;
+    if(resetScroll)expanded=name;
+    current=name;selected=sub;
+  }
+  function children(d){
+    if(d.page==='community'){
+      const template=document.createElement('template');template.innerHTML=communityNav();
+      return [...template.content.querySelectorAll('a')].map(a=>[a.textContent.trim(),a.getAttribute('href')]);
+    }
+    if(!d.items)return [];
+    const values=channelLists.has(d.name)?['全部',...d.items]:d.items;
+    return values.map(t=>[t,href(d.page,navParams(d,t==='全部'?undefined:t))]);
+  }
+  function entry(d){
+    const name=d.name,id='d-section-'+NAV.indexOf(d),picked=current===name,links=children(d),open=links.length&&name===expanded&&!slim;
+    const sublinks=links.map(([t,url])=>`<a href="${url}"${picked&&selected===t?' aria-current="page"':''}>${esc(t)}</a>`).join('');
+    const toggle=`<button type="button" data-d-expand="${name}" aria-label="${name}子分类" aria-controls="${id}" aria-expanded="${!!open}">${glyph('ChevronRight')}</button>`;
+    const url=href(d.page,navParams(d));
+    return `<div class="d-item${picked?' d-selected':''}"><div class="d-line"><a class="d-link" href="${url}" aria-label="${name}" title="${name}"${picked?' aria-current="'+(links.length?'true':'page')+'"':''}>${icons[name]}<span>${name}</span></a>${links.length?toggle:''}</div>${links.length?`<div class="d-children" id="${id}"${open?'':' hidden'}>${sublinks}</div>`:''}</div>`;
+  }
+  function menu(){
+    return sections.map(([title,entries])=>`<div class="d-group">${title?`<div class="d-caption">${title}</div>`:''}${entries.map(entry).join('')}</div>`).join('');
+  }
+  function header(logo,searchBox){
+    const avatar=`<div class="avatar-access${state.login&&unread()?' has-unread':''}">${selfAvatar('account-circle')}</div>`;
+    const label=slim?'展开侧栏':'收起侧栏';
+    return `<header class="compact-header d-header"><div class="compact-inner">${logo}${searchBox.replace('placeholder="搜内容"','placeholder="搜索视频、文章、作者或标签"')}${avatar}</div></header>
+      <aside class="d-sidebar" aria-label="侧栏"><nav class="d-sections" aria-label="分类导航">${menu()}</nav><button class="d-fold" type="button" title="${label}" aria-label="${label}" aria-expanded="${!slim}">${foldIcon}<span>${label}</span></button></aside>`;
+  }
+  function reveal(el){
+    const scroll=document.querySelector('.d-sections');if(!scroll||!el)return;
+    const r=el.getBoundingClientRect(),frame=scroll.getBoundingClientRect(),scale=frame.height/scroll.offsetHeight;
+    if(r.bottom>frame.bottom-10)scroll.scrollTop+=(r.bottom-frame.bottom+10)/scale;
+    else if(r.top<frame.top+10)scroll.scrollTop-=(frame.top+10-r.top)/scale;
+  }
+  function mounted(){
+    const scroll=document.querySelector('.d-sections');if(!scroll)return;
+    scroll.scrollTop=previousScroll;
+    if(resetScroll){
+      if(['首页','每日推荐','榜单'].includes(current))scroll.scrollTop=0;
+      else reveal(scroll.querySelector('.d-children:not([hidden]) [aria-current]')||scroll.querySelector('.d-selected .d-line'));
+    }
+  }
+  function fold(){
+    const aside=document.querySelector('.d-sidebar'),button=aside.querySelector('.d-fold'),scroll=aside.querySelector('.d-sections');
+    slim=!slim;document.body.classList.toggle('d-slim',slim);
+    const label=slim?'展开侧栏':'收起侧栏';
+    button.title=label;button.setAttribute('aria-label',label);button.setAttribute('aria-expanded',String(!slim));button.querySelector('span').textContent=label;
+    scroll.innerHTML=menu();reveal(scroll.querySelector('.d-selected .d-line'));
+  }
+  function switcher(){
+    return `<div class="d-switch" role="group" aria-label="内容排版">${[['cards','卡片视图',glyph('LayoutGrid')],['rows','列表视图',listIcon]].map(([v,t,i])=>`<button type="button" data-d-view="${v}" aria-label="${t}" title="${t}" aria-pressed="${v===reading}">${i}</button>`).join('')}</div>`;
+  }
+  document.addEventListener('click',e=>{
+    if(!active())return;
+    if(e.target.closest('.d-fold')){fold();return}
+    const btn=e.target.closest('[data-d-expand]');
+    if(btn){
+      const name=btn.dataset.dExpand;expanded=expanded===name?'':name;
+      for(const b of document.querySelectorAll('[data-d-expand]')){
+        const open=expanded===b.dataset.dExpand;
+        b.setAttribute('aria-expanded',String(open));document.getElementById(b.getAttribute('aria-controls')).hidden=!open;
+      }
+      const group=btn.closest('.d-item');
+      reveal(group.offsetHeight>document.querySelector('.d-sections').clientHeight?btn:group);return;
+    }
+    const anchor=e.target.closest('.d-link');
+    if(anchor&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
+      if(slim&&anchor.nextElementSibling){expanded=anchor.getAttribute('aria-label');fold()}
+      if(anchor.hash===location.hash){
+        e.preventDefault();const name=anchor.getAttribute('aria-label');
+        expanded=name;render();scrollToY(0);reveal(document.querySelector('.d-selected .d-line'));
+      }
+      return;
+    }
+    const pick=e.target.closest('[data-d-view]');
+    if(pick&&pick.dataset.dView!==reading){
+      reading=pick.dataset.dView;render(true);
+      document.querySelector('[data-d-view][aria-pressed=true]')?.focus({preventScroll:true});
+    }
+  });
+  return {header,sync,active,mounted,switcher,rows:()=>reading==='rows'};
+})();
+
+// Web layout comparison. Layout D uses a separate navigation shell.
 const layoutLab=(()=>{
-  const modes={grid:'三列画廊',feature:'焦点大图',list:'双列速览',original:'原版'};
+  const modes={grid:'三列画廊',feature:'焦点大图',list:'双列速览',sidebar:'左侧导航',original:'原版'};
   const selector=document.querySelector('#layout-lab');
   const requested=new URLSearchParams(location.search).get('layout');
   let mode=Object.hasOwn(modes,requested)?requested:'grid';
@@ -5591,9 +5803,10 @@ const layoutLab=(()=>{
   const originals=latestWorks.map(item=>item.cover);
   const applies=()=>state.mode==='web'&&(route==='home'||route==='category'&&homeChannel());
   const enabled=()=>applies()&&mode!=='original';
-  selector.innerHTML=`<div class="lab-tabs">${Object.entries(modes).map(([k,v],i)=>`<button type="button" data-layout="${k}" title="${v}">${i<3?`<b>${'ABC'[i]}</b>`:''}<span>${v}</span></button>`).join('')}</div><button type="button" class="lab-jump" title="跳到页脚上方的广告区">推广区 ${glyph('ArrowUp')}</button>`;
+  selector.innerHTML=`<div class="lab-tabs">${Object.entries(modes).map(([k,v],i)=>`<button type="button" data-layout="${k}" title="${v}">${i<4?`<b>${'ABCD'[i]}</b>`:''}<span>${v}</span></button>`).join('')}</div><button type="button" class="lab-jump" title="跳到页脚上方的广告区">推广区 ${glyph('ArrowUp')}</button>`;
   function sync(){
     document.body.dataset.layout=enabled()?mode:'';
+    sidebarDemo.sync();
     // A card and the story it opens should present the same artwork.
     latestWorks.forEach((item,i)=>{item.cover=mode!=='original'&&state.mode==='web'&&covers[i]?covers[i]:originals[i]});
     selector.hidden=!applies();
@@ -5638,7 +5851,7 @@ const layoutLab=(()=>{
       const p=portfolio[i===9?2:i%3];
       return link('download',`<small>广告</small>${glyph(p.icon)}<strong>${p.name}</strong><span>${notes[i]}</span>${glyph('ChevronRight')}`,'wl-banner wl-'+p.theme,{app:p.name});
     }).join('');
-    return `<section class="footer-ads wl-promo wl-width" aria-label="页脚推广"><div class="wl-banners">${banners}</div>${sponsors(1,mode==='list'?'wl-inline':'')}</section>`;
+    return `<section class="footer-ads wl-promo wl-width" aria-label="页脚推广"><div class="wl-banners">${banners}</div>${sponsors(1,mode==='list'||mode==='sidebar'?'wl-inline':'')}</section>`;
   }
   const play=`<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8a1.6 1.6 0 0 1 2.4-1.4l11.1 7.2a1.65 1.65 0 0 1 0 2.8L9.4 20.6A1.6 1.6 0 0 1 7 19.2Z"/></svg>`;
   function card(p,daily,type='tile'){
@@ -5656,6 +5869,7 @@ const layoutLab=(()=>{
     let content=heading+meta+description;
     if(immersive)content=kind+heading+(type==='lead'?meta+description:description);
     if(type==='row')content=kind+heading+description+meta;
+    if(mode==='sidebar'&&type==='row'&&!daily)content=kind+heading+'<p class="d-summary">'+esc(p.summary)+'</p>'+meta;
     return `<article class="wl-post wl-${type}">${link('detail',image+`<div class="wl-info">${content}</div>`,'wl-open',daily?{id:p.id,from:'daily'}:{id:p.id})}</article>`;
   }
   function page(list,heading,daily){
@@ -5663,9 +5877,19 @@ const layoutLab=(()=>{
     const renderCards=(start,end,type)=>items.slice(start,end).map(p=>card(p,daily,type)).join('');
     const tiles=(start,end,type='tile')=>`<div class="wl-cards" style="--cols:${Math.min(count,end)-start}">${renderCards(start,end,type)}</div>`;
     const intro=`<div class="wl-title"><h1>${esc(heading)}</h1><span>${daily?'编辑精选 · 每日 10 条视频':route==='home'?'按发布时间排序':q.get('sub')?esc(q.get('name')):'全部内容'}</span></div>`;
-    const side=(extra='')=>`<aside class="wl-rail">${extra}${hotPanel()}${mode==='grid'?sponsors(0,'wl-side'):''}</aside>`;
+    const side=(extra='')=>`<aside class="wl-rail">${extra}${hotPanel()}${['grid','sidebar'].includes(mode)?sponsors(0,'wl-side'):''}</aside>`;
     let body='';
-    if(mode==='grid'){
+    if(mode==='sidebar'){
+      const rows=sidebarDemo.rows(),step=rows?1:2;
+      const head=q.get('sub')?`<div class="wl-title d-child-title">${link('category',esc(q.get('name')),'',{name:q.get('name')})}${glyph('ChevronRight')}<h1>${esc(heading)}</h1></div>`:intro;
+      let feed='';
+      for(let start=0;start<count;start+=step){
+        feed+=tiles(start,start+step,rows?'row':'tile');
+        const total=Math.min(step,adCount-start);
+        if(total>0)feed+=brandRow(start,total,true);
+      }
+      body=`<div class="wl-split d-content"><section><div class="d-heading">${head}${sidebarDemo.switcher()}</div><div class="wl-flow">${feed}</div>${pager(list)}</section>${side()}</div>`;
+    }else if(mode==='grid'){
       let feed='',used=0;
       for(const [start,end] of [[0,3],[3,6],[6,8],[8,10]]){
         if(start>=count)break;
@@ -5690,7 +5914,7 @@ const layoutLab=(()=>{
     }
     return `${categoryNav()}<main class="main wl-main wl-width">${body}</main>`;
   }
-  return {page,ads,sync,enabled};
+  return {page,ads,sync,enabled,sidebar:()=>mode==='sidebar'};
 })();
 
 parseRoute();
