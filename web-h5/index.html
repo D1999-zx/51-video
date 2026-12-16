@@ -8,9 +8,9 @@
   <link rel="icon" href="data:,">
   <style>
 :root{--brand:#009b83;--soft:#e4f5f0;--night:#172b2b;--ink:#1d2630;--muted:#74808c;--line:#e5e8ec;--page:#f5f6f8;--hot:#ee4b55;--white:#fff;font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;color:var(--ink);font-size:14px;line-height:1.5;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0;background:var(--page);padding-top:72px}button,input,textarea,select{font:inherit;color:inherit}button,a,select{touch-action:manipulation}button,a{cursor:pointer}button{border:0;background:none}a{color:inherit;text-decoration:none}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #60c9b6;outline-offset:3px}button:hover:not(:disabled),a:hover{filter:brightness(.97)}p,h1,h2,h3,h4{margin:0}h1{font-size:28px;line-height:1.5}h2{font-size:24px;line-height:1.5}h3{font-size:18px}small,.small{font-size:12px}img{display:block;max-width:100%}[hidden]{display:none!important}.muted{color:var(--muted)}.brand{color:var(--brand)}.ico{width:21px;height:21px;display:inline-block;object-fit:contain;vertical-align:middle;flex:none}.row{display:flex;align-items:center;gap:12px}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.stack{display:flex;flex-direction:column;gap:16px}.grow{flex:1;min-width:0}.wrap{flex-wrap:wrap}.btn{padding:10px 20px;min-height:40px;background:var(--brand);color:white;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}.btn.soft{background:var(--soft);color:var(--brand)}.btn.white{background:white;color:var(--brand);border:1px solid var(--line)}.btn.dark{background:var(--night)}.btn.danger{color:#d9515e;background:#fff1f2}.btn.compact{padding:6px 15px;min-height:32px;font-size:12px}.btn.round{border-radius:28px}.text-btn{color:var(--brand);padding:6px 0}.chip{display:inline-flex;background:var(--soft);color:var(--brand);padding:3px 12px;border-radius:5px;font-size:12px;align-items:center;gap:5px}.panel{border:1px solid var(--line);background:#fff;border-radius:12px;padding:20px}.empty{text-align:center;padding:56px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted)}.empty .ico{width:40px;height:40px;opacity:.7}
+*{box-sizing:border-box}body{margin:0;background:var(--page);padding-top:72px}button,input,textarea,select{font:inherit;color:inherit}button,a,select{touch-action:manipulation}button,a{cursor:pointer}button{border:0;background:none}a{color:inherit;text-decoration:none}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #60c9b6;outline-offset:3px}:where(button:not(:disabled),a):hover:not(:where(.compact-header *, .mobile-header *, .quick-discovery *, .subnav *)){filter:brightness(.97)}p,h1,h2,h3,h4{margin:0}h1{font-size:28px;line-height:1.5}h2{font-size:24px;line-height:1.5}h3{font-size:18px}small,.small{font-size:12px}img{display:block;max-width:100%}[hidden]{display:none!important}.muted{color:var(--muted)}.brand{color:var(--brand)}.ico{width:21px;height:21px;display:inline-block;object-fit:contain;vertical-align:middle;flex:none}.row{display:flex;align-items:center;gap:12px}.between{display:flex;align-items:center;justify-content:space-between;gap:12px}.stack{display:flex;flex-direction:column;gap:16px}.grow{flex:1;min-width:0}.wrap{flex-wrap:wrap}.btn{padding:10px 20px;min-height:40px;background:var(--brand);color:white;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}.btn.soft{background:var(--soft);color:var(--brand)}.btn.white{background:white;color:var(--brand);border:1px solid var(--line)}.btn.dark{background:var(--night)}.btn.danger{color:#d9515e;background:#fff1f2}.btn.compact{padding:6px 15px;min-height:32px;font-size:12px}.btn.round{border-radius:28px}.text-btn{color:var(--brand);padding:6px 0}.chip{display:inline-flex;background:var(--soft);color:var(--brand);padding:3px 12px;border-radius:5px;font-size:12px;align-items:center;gap:5px}.panel{border:1px solid var(--line);background:#fff;border-radius:12px;padding:20px}.empty{text-align:center;padding:56px 20px;display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--muted)}.empty .ico{width:40px;height:40px;opacity:.7}
 .demo-chrome{position:fixed;top:0;left:0;right:0;height:72px;background:#edf0f3ed;backdrop-filter:blur(12px);z-index:100;display:flex;align-items:center;padding:12px 20px;gap:22px;border-bottom:1px solid #dfe5e8}.view-switch{display:flex;background:#fff;padding:4px;border:1px solid #dde5e6;border-radius:12px;box-shadow:0 4px 18px #20383a12}.view-switch button{padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600}.view-switch button.active{background:var(--night);color:white}.demo-pages{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.demo-pages select{border:1px solid #dce4e7;border-radius:8px;background:#fff;padding:8px 28px 8px 12px;min-width:150px}.demo-brand{margin-left:auto;font-size:13px;font-weight:700;display:flex;align-items:center;gap:8px}.demo-brand span{font-weight:400;color:var(--muted)}.demo-brand i{width:7px;height:7px;background:var(--brand);border-radius:50%}
-#viewport{position:relative;margin:0 auto;min-width:0;background:var(--page)}.logo{display:flex;align-items:center;gap:8px;font-size:23px;font-weight:700;white-space:nowrap}.logo b{font-size:36px;color:#46d0b2;line-height:1}.header-search{width:560px;max-width:48%;display:flex;align-items:center;gap:12px;background:white;border-radius:28px;padding:8px 14px;color:var(--muted)}.header-search input{background:transparent;border:0;outline:none;min-width:0;flex:1;font-size:14px}.header-search .btn{min-height:36px;padding:6px 24px}.account-circle{width:44px;height:44px;background:#e7f2ed;display:grid;place-items:center;border-radius:50%}.nav-item{position:relative}.nav-link{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:8px;white-space:nowrap;font-size:14px}.nav-link.active{background:var(--soft);color:var(--brand)}.nav-link .ico{width:13px;height:13px}.nav-menu{position:absolute;left:0;top:100%;min-width:156px;background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 30px #162b2b18;padding:6px;display:none;z-index:30}.nav-menu a{display:block;padding:10px 14px;border-radius:6px;white-space:nowrap}.nav-menu a:hover{background:var(--soft);color:var(--brand)}.nav-item:hover .nav-menu,.nav-item:focus-within .nav-menu,.nav-item.open .nav-menu{display:block}.subnav{background:white}.subnav-inner{max-width:1180px;margin:auto;display:flex;gap:10px;align-items:center;min-height:64px;flex-wrap:wrap;padding:10px 0}.subnav a{padding:10px 18px;border-radius:8px;font-size:13px}.subnav a.active{background:var(--soft);color:var(--brand)}
+#viewport{position:relative;margin:0 auto;min-width:0;background:var(--page)}.logo{display:flex;align-items:center;gap:8px;font-size:23px;font-weight:700;white-space:nowrap}.logo b{font-size:36px;color:#46d0b2;line-height:1}.header-search{width:560px;max-width:48%;display:flex;align-items:center;gap:12px;background:white;border-radius:28px;padding:8px 14px;color:var(--muted)}.header-search input{background:transparent;border:0;outline:none;min-width:0;flex:1;font-size:14px}.header-search .btn{min-height:36px;padding:6px 24px}.account-circle{width:44px;height:44px;background:#e7f2ed;display:grid;place-items:center;border-radius:50%}.nav-link{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:8px;white-space:nowrap;font-size:14px}.nav-link.active{background:var(--soft);color:var(--brand)}.subnav{background:white}.subnav-inner{max-width:1180px;margin:auto;display:flex;gap:10px;align-items:center;min-height:64px;flex-wrap:wrap;padding:10px 0}.subnav a{padding:10px 18px;border-radius:8px;font-size:13px}.subnav a.active{background:var(--soft);color:var(--brand)}
 .main{margin:0 auto;padding:32px 0 40px;min-height:400px}.home-layout{display:grid;align-items:start}.section-heading{margin:0 0 20px;min-height:44px}.section-heading .muted{font-size:13px}.video-card{height:360px;position:relative;overflow:hidden;border-radius:16px;background:var(--night);display:block;color:white}.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.shade{position:absolute;inset:0;background:linear-gradient(180deg,#080f140d 0%,#080f1408 40%,#080f14fa 100%)}.hot-badge{position:absolute;top:24px;left:24px;background:var(--hot);border-radius:8px;padding:5px 18px;font-size:14px}.play{position:absolute;top:30%;left:50%;transform:translateX(-50%);display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fffffff0}.play .ico{width:21px;height:24px;margin-left:4px}.video-info{position:absolute;left:24px;right:24px;bottom:24px}.video-info h3{font-size:22px;line-height:1.5;margin-bottom:12px}.video-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#d4dddd}.video-meta .category{background:#334344;padding:5px 18px;border-radius:8px;color:#ecf4f2;font-size:13px}.video-meta .byline{display:flex;align-items:center;gap:10px;white-space:nowrap}.video-meta time{color:#a7b5b6}.video-meta .ico{width:16px;height:16px}.ad-strip{display:flex;align-items:center;gap:14px;padding:18px 20px;min-height:96px;border-radius:12px;background:var(--soft);margin:20px 0;color:#145648}.ad-strip strong{font-size:16px;display:block}.ad-strip small{color:#6d8e85;display:block;margin-top:3px}.ad-strip .ad-label{background:#ccece1;color:var(--brand);padding:2px 8px;border-radius:5px;font-size:12px;flex:none}.ad-strip .btn{background:white;color:var(--brand);min-height:40px;font-size:13px;padding:8px 20px;margin-left:auto}.ad-strip.slim{min-height:52px;padding:12px 16px;margin:12px 0}.ad-strip.slim strong{font-size:13px}.ad-strip.slim small{display:none}.ad-strip.slim .btn{min-height:28px;padding:3px 12px;font-size:12px}.ad-space{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:112px;border:1px solid var(--line);background:white;border-radius:12px;color:var(--muted);font-size:16px;margin-top:28px}.ad-space small{font-size:12px}.hot-panel{padding:20px;position:sticky;top:92px}.hot-panel h3{font-size:18px}.hot-panel .intro{font-size:11px;margin:18px 0 10px}.hot-row{display:flex;align-items:center;gap:8px;padding:17px 0;border-bottom:1px solid var(--line);min-height:56px}.hot-rank{font-weight:700;color:var(--muted);width:20px;flex:none}.hot-rank.top{color:var(--hot)}.hot-title{flex:1;font-size:12px;min-width:0;line-height:1.5}.hot-heat{font-size:10px;color:var(--muted);white-space:nowrap}.hot-state{font-size:10px;border-radius:3px;background:var(--hot);color:white;padding:1px 4px}.hot-state.new{background:var(--brand)}.hot-range{font-size:11px;color:var(--muted);padding-top:20px}.pagination{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:26px 0}.pagination button{background:white;border-radius:7px;min-width:40px;height:40px;padding:0 16px}.pagination button.active{background:var(--brand);color:white}.pagination button:disabled{background:#e4e9ed;color:var(--muted)}.pagination-info{text-align:center;color:var(--muted);font-size:12px;margin-top:16px}.fixed-tools{position:fixed;right:24px;top:60%;z-index:15;display:flex;flex-direction:column;align-items:center;gap:12px}.floating-ad{background:white;border:1px solid var(--line);border-radius:12px;width:150px;height:150px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}.floating-ad small{color:var(--muted);font-size:10px}.tool-button{padding:10px;background:white;border:1px solid var(--line);border-radius:8px}.tool-button .ico{width:20px;height:20px}
 .site-footer{border-top:1px solid var(--line);padding:32px 0;color:var(--ink)}.footer-inner{margin:auto}.quick-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.quick-links a,.quick-links button{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:22px;text-align:left;font-size:16px;min-height:76px}.quick-links .ico{width:26px;height:26px}.footer-about{display:grid;grid-template-columns:440px minmax(0,1fr);gap:40px;align-items:center;margin:30px 0}.footer-about h3{font-size:20px;margin-bottom:10px}.footer-about p{font-size:13px;color:var(--muted);line-height:1.7}.footer-about .domain{color:var(--brand);margin-top:10px;font-size:12px}.service-links{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:12px}.service-links button{background:white;border-radius:8px;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;text-align:left;grid-column:span 3;font-size:13px}.service-links button:nth-last-child(-n+3){grid-column:span 2}.service-links .ico{width:14px;height:14px}.socials{display:flex;justify-content:center;gap:80px;padding:12px 0 24px}.socials button{display:flex;align-items:center;flex-direction:column;gap:10px;font-size:13px}.socials img{width:56px;height:56px}.legal{text-align:center;color:var(--muted);font-size:12px;line-height:1.6}.legal-links{margin:18px 0 28px}.legal-links button{font-size:12px;color:var(--muted);padding:0 4px}
 .rank-toggle{margin:8px auto 24px;background:#e7ecec;border-radius:12px;display:flex;max-width:288px;padding:4px;gap:8px}.rank-toggle a{flex:1;text-align:center;padding:14px 24px;border-radius:9px;font-size:14px}.rank-toggle a.active{color:white;background:var(--brand)}.rank-filters{max-width:288px;margin:0 auto 24px}.field{display:flex;flex-direction:column;gap:7px;font-size:12px;min-width:0}.field label{color:var(--muted)}select.control,input.control{border:1px solid var(--line);border-radius:8px;background:white;padding:12px;min-height:44px;max-width:100%}.rank-filters .date{width:100%;font-size:14px}.rank-row{display:flex;align-items:center;gap:20px;padding:24px;border:1px solid var(--line);border-radius:12px;background:white;min-height:160px}.rank-number{width:32px;flex:none;color:var(--muted);font-size:28px;font-weight:700}.rank-number.top{color:var(--hot)}.rank-thumb{width:168px;height:108px;object-fit:cover;border-radius:8px;flex:none}.rank-content{display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}.rank-content h3{font-size:18px;line-height:1.5}.rank-byline{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--muted);flex-wrap:wrap}.rank-byline .chip{font-size:11px}.rank-extra{display:flex;align-items:center;gap:15px;font-size:12px;color:var(--muted);flex-wrap:wrap}.rank-extra .ico{width:15px;height:15px}.rank-heat{text-align:center;width:124px;flex:none;color:var(--hot);font-size:24px;font-weight:700}.rank-heat small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:4px}
@@ -51,14 +51,12 @@ body.h5 .chapters:has(.book-row){grid-template-columns:minmax(0,1fr)}body.h5 .ch
 .logo,.class-menu,.text-btn,.tool-button,.quick-discovery a,.hot-panel h3,.identity,.sponsor,.promo-cta,.narrow-ad strong,.feature-line span{display:inline-flex;align-items:center;gap:6px}
 
 .nav-link{gap:5px;padding-inline:12px}
-.nav-item:nth-last-child(-n+2) .nav-menu{left:auto;right:0}
 .compact-header{background:#fff;position:sticky;top:calc(var(--demo-bar) / var(--preview-scale,1));z-index:35;border-bottom:1px solid #dce5e5;box-shadow:0 4px 16px #1e39380c}
 .compact-inner{height:60px;margin:auto;width:100%;display:flex;align-items:center;gap:20px;padding:0 24px}
 .compact-inner .logo,.mobile-compact .logo{font-size:17px;gap:4px;color:#143f39}
 .compact-inner .logo b,.mobile-compact .logo b{font-size:26px;color:var(--brand)}
 .compact-inner nav{display:flex;align-items:center;justify-content:space-between;flex:1}
 .compact-inner .nav-link{padding:9px 7px;font-size:13px;gap:3px}
-.compact-inner .nav-link .ico{width:10px;height:10px}
 .compact-inner .header-search{width:248px;border-radius:30px;gap:6px;padding:5px 6px 5px 12px;background:#f3f6f6}
 .compact-inner .header-search .ico{width:16px;height:16px}
 .compact-inner .header-search .btn{font-size:12px;padding:5px 13px;min-height:28px;border-radius:30px}
@@ -123,9 +121,9 @@ body.h5 .phone-tool{box-shadow:0 2px 9px #1e393813;color:#08755f;width:35px;heig
 @keyframes tagAppear{from{opacity:.5}}
 .search-main .trend-table{position:static;max-height:none}.search-main .section-heading{overflow-wrap:anywhere}
 .search-main .feed-list:not(:empty){margin-bottom:18px}
-.quick-discovery{display:flex;align-items:center;justify-content:space-between;padding:0 5px 14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
-.quick-discovery a{font-size:13px;font-weight:600;gap:5px}.quick-discovery .glyph{color:var(--brand);width:16px}
-.quick-discovery a:nth-child(2) .glyph{color:var(--hot)}.quick-discovery a:last-child .glyph{color:#cc8521}.quick-discovery a.active{color:var(--brand)}
+.quick-discovery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center}
+.quick-discovery a{justify-content:center;font-size:13px;font-weight:600;gap:5px}.quick-discovery .glyph{color:var(--brand);width:16px}
+.quick-discovery a:nth-child(3) .glyph{color:var(--hot)}.quick-discovery a:last-child .glyph{color:#cc8521}.quick-discovery a.active{color:var(--brand)}
 body.h5 .feed-list{gap:9px}
 
 body.h5 .video-card .play{top:11px;right:36px;transform:none;width:30px;height:30px}
@@ -140,7 +138,7 @@ body.h5 .editor-note{font-size:12px;padding:8px 4px 4px}body.h5 .hot-panel{paddi
 .detail-actions{top:auto;bottom:48px;left:calc(20% - 104px)}
 .detail-side .mini-work b{overflow-wrap:anywhere}
 .article-ad{width:100%}
-.article .article-meta{gap:10px}.article-meta .follow{margin-left:auto;order:5}
+.article .article-meta{gap:10px}
 
 
 .community-filter{flex-wrap:wrap}.community-post{margin-bottom:12px;padding:16px}.community-post .grow{overflow-wrap:anywhere}
@@ -156,7 +154,7 @@ body.h5 .community-post:not(.expanded) .community-video{height:116px}
 .community-post.expanded{padding:30px}.expanded .post-text{font-size:16px}.expanded h1{font-size:24px;margin-top:22px}
 .expanded .photo-grid.single-photo img{aspect-ratio:16/9}.community-video strong{left:0}.expanded .post-tags{margin-block:24px}
 .comment p,.comment h4{overflow-wrap:anywhere}.identity{font-size:11px;background:#e4f5f0;color:#047965;border-radius:4px;vertical-align:middle;padding:3px 7px;gap:3px;white-space:nowrap;font-weight:500}
-.identity.member{background:#f0f3f8;color:#566778}.identity .glyph,.follow .glyph{width:14px;height:14px}.follow{gap:4px;flex:none}
+.identity.member{background:#f0f3f8;color:#566778}.identity .glyph{width:14px;height:14px}
 .profile-hero h2{overflow-wrap:anywhere}.profile-main .work-row>img{border-radius:8px}
 body.h5 .profile-hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:16px}
 body.h5 .profile-hero>.grow{display:contents}
@@ -168,8 +166,10 @@ body.h5 .profile-hero .stats{margin:0;gap:0;border-top:1px solid var(--line);pad
 body.h5 .profile-hero .stats span{white-space:nowrap;font-size:12px}
 body.h5 .profile-hero .stats b{font-size:14px;margin-right:5px}
 body.h5 .community-post h3{font-size:15px}body.h5 .community-meta{gap:10px}body.h5 .expanded h1{font-size:21px}
+body.h5 .community-main .community-post :is(.open-discussion,.community-meta){padding-right:46px}
+body.h5 .community-main .community-meta{gap:clamp(5px,calc(10vw - 27px),10px)}
+body.h5 .community-main .community-meta>*{white-space:nowrap}
 body.h5 .expanded .post-text{font-size:15px}body.h5 .identity{font-size:10px;padding:2px 5px}body.h5 .article .article-meta{gap:6px}
-body.h5 .article-meta .follow{padding:5px 8px;min-height:28px;font-size:11px}
 body.h5 .article-meta time{order:8;width:100%}body.h5 .community-post>.row{gap:8px}
 body.h5 .expanded .photo-grid{grid-template-columns:1fr}body.h5 .expanded .photo-grid img{aspect-ratio:auto;width:100%}
 @media(min-width:1220px) and (max-width:1450px){.fixed-tools .floating-ad{display:flex;width:100px;height:100px;font-size:12px}.fixed-tools{right:12px}#app:has(.wide:not(.profile-main,.community-main)) .floating-ad{display:none}}
@@ -629,13 +629,12 @@ body.h5 :is(.records,.record-tools){scroll-margin-top:72px}
   <style>
 body:not(.h5) .compact-inner .nav-link{padding-inline:clamp(1px,calc(2.5vw - 23px),9px)}
 @media(max-width:980px){body:not(.h5) .compact-inner .nav-link{gap:2px;padding-inline:1px;font-size:12px}}
-body.h5 .quick-discovery{position:sticky;top:var(--phone-header-height);z-index:24;gap:4px;min-height:48px;margin:0;padding:0 12px;background:#fff;border-bottom:1px solid var(--line)}
+body.h5 .quick-discovery{position:sticky;top:var(--phone-header-height);z-index:24;min-height:48px;margin:0;padding:0 5px;background:#fff;border-bottom:1px solid var(--line)}
 body.h5 .quick-discovery+.main{padding-top:14px}
 body.h5 .quick-discovery+.subnav .subnav-inner{min-height:48px;padding-block:6px}
 body.h5 .quick-discovery+.subnav+.main{padding-top:14px}
 body.h5 .quick-discovery a{position:relative;gap:3px;white-space:nowrap;min-height:44px}
 body.h5 .quick-discovery a.active::after{position:absolute;content:"";width:18px;height:3px;bottom:0;background:var(--brand);border-radius:4px;left:calc(50% - 9px)}
-body.h5 .quick-discovery a:nth-child(4) .glyph{color:var(--hot)}
 .phone-spot{position:relative;width:56px;aspect-ratio:1;box-shadow:0 3px 10px #1a225f24;border-radius:12px}
 .spot-link{border-radius:inherit;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:linear-gradient(135deg,#8476f3,#3b57cf);color:white;padding-bottom:5px;font-size:11px;gap:1px}
 .spot-link small{position:absolute;left:6px;top:3px;font-size:9px;opacity:.94}
@@ -643,62 +642,6 @@ body.h5 .quick-discovery a:nth-child(4) .glyph{color:var(--hot)}
 .spot-close{width:28px;height:28px;display:grid;place-items:center;position:absolute;top:-10px;right:-6px;padding:0}
 .spot-close span{display:grid;place-items:center;width:16px;height:16px;background:#162141e8;color:white;line-height:14px;font-size:13px;border-radius:50%;border:1px solid #fff}
 
-/* Following */
-.following-main h1,.following-main h2{font-size:19px;line-height:1.5;margin:0}
-.follow-hint p{font-size:14px;margin:6px 0 0;color:#65747e}
-.follow-hint{display:flex;align-items:center;gap:16px;padding:18px 24px;margin-bottom:16px;background:linear-gradient(110deg,#def4ef,#f0f9f6);border-radius:12px;color:#164941}
-.follow-hint>.glyph{box-sizing:content-box;width:26px;height:26px;padding:12px;border-radius:50%;color:#008974;background:#ffffffcf}
-.follow-hint p{margin-top:2px;color:#47746b;font-size:13px}
-.creator-controls,.manage-creators,.creator-link,.timeline-author,.timeline-head{display:flex;align-items:center;gap:9px}
-.creator-controls{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
-.creator-controls b{color:var(--ink)}
-.creator-controls button{border:1px solid var(--line);display:grid;place-items:center;border-radius:50%;width:30px;height:30px;padding:0;color:#40524f}
-.creator-controls button:hover{background:var(--soft);color:var(--brand)}
-.creator-controls .glyph,.manage-creators .glyph{width:16px;height:16px}
-.creator-controls .previous svg{transform:rotate(180deg)}
-.creator-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:18px}
-.creator-tile,.creator-link{display:flex;align-items:center;flex-direction:column;gap:12px;text-align:center;min-width:0}
-.creator-tile+.creator-tile{border-left:1px solid #eff1f3}
-.creator-link{gap:8px}
-.creator-icon{display:inline-grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--from),var(--to));color:#fff;box-shadow:inset 0 0 0 1px #00000008}
-.creator-icon .glyph{width:52%;height:52%;stroke-width:1.7}
-.tone-0{--from:#54c9b2;--to:#066f73}.tone-1{--from:#f3b874;--to:#db7241}.tone-2{--from:#92aaf0;--to:#5153b5}.tone-3{--from:#bd97e6;--to:#8a4c9c}.tone-4{--from:#72c5e2;--to:#246396}
-.creator-link small,.timeline-item small,.timeline-head time{color:var(--muted);font-size:12px}
-.creator-link small{display:block;margin-top:2px}
-.following-main .follow{border-radius:20px;padding:5px 14px;min-width:88px}
-.following-main .follow.white{background:#f5f7f8;color:#6b7781;border-color:transparent}
-.timeline{margin-top:26px}.timeline>.between{margin-bottom:14px}
-.manage-creators{color:#087d6d;gap:2px;font-size:13px}
-.timeline-head{gap:12px;margin-bottom:14px}.timeline-head .follow{margin-left:auto}
-.timeline-head .creator-icon{width:32px;height:32px}
-.timeline-link{display:grid;grid-template-columns:clamp(158px,26%,260px) 1fr;align-items:center;gap:16px}
-.timeline-link img{width:100%;height:100%;min-height:110px;border-radius:8px;object-fit:cover}
-.timeline-copy{min-width:0}.timeline-copy h3{font-size:17px;line-height:1.5;margin:5px 0}
-.timeline-copy p{font-size:13px;color:#65747e;line-height:1.6;margin:0 0 6px}
-.top-channel,.timeline-type{font-size:12px;color:#027662;font-weight:600}
-.top-channel{color:#d94d42}.timeline-link:hover h3,.creator-link:hover strong,.timeline-author:hover{color:var(--brand)}
-@media(max-width:1080px){body:not(.h5) .suggestions{padding-inline:10px}body:not(.h5) .creator-link strong{font-size:13px}}
-body.h5 .following-main h1,body.h5 .following-main h2{font-size:17px}
-body.h5 .follow-hint{padding:13px 11px;gap:10px;margin-bottom:12px}
-body.h5 .follow-hint p{font-size:12px}body.h5 .follow-hint>.glyph{width:20px;height:20px;padding:9px}
-body.h5 .suggestions{padding:12px 14px 5px}
-body.h5 .creator-list{display:block;margin-top:4px}
-body.h5 .creator-tile,body.h5 .creator-link{flex-direction:row;text-align:left;gap:10px}
-body.h5 .creator-tile{justify-content:space-between;height:62px}
-body.h5 #viewport:has(.phone-spot) .creator-tile .follow{margin-right:44px}
-body.h5 #viewport:has(.phone-spot) .timeline-head{padding-right:44px;flex-wrap:wrap}
-body.h5 #viewport:has(.phone-spot) .manage-creators{margin-right:54px}
-body.h5 .creator-tile+.creator-tile{border-left:0;border-top:1px solid #f1f3f4}
-body.h5 .creator-link .creator-icon{width:38px;height:38px}
-body.h5 .following-main .follow{min-width:74px;padding:5px 8px;min-height:30px}
-body.h5 .timeline{margin-top:18px}body.h5 .timeline>.between{margin-bottom:10px}
-body.h5 .timeline-item{padding:12px}body.h5 .timeline-head{gap:7px;font-size:13px;margin-bottom:10px}
-body.h5 .timeline-head time,body.h5 .timeline-item small{font-size:11px}
-body.h5 .timeline-author{gap:6px}body.h5 .timeline-author .creator-icon{width:28px;height:28px}
-body.h5 .timeline-link{grid-template-columns:31% 1fr;gap:10px}
-body.h5 .timeline-link img{min-height:82px;max-height:116px}
-body.h5 .timeline-copy h3{font-size:14px;margin-block:3px}body.h5 .timeline-copy p{display:none}
-body.h5 .timeline-head .follow{min-width:68px;padding:4px 6px}
 .book-labels,.comic-topics div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .book-labels{margin-top:5px}
 body .book-info .book-labels .chip,body.h5 .book-topic{min-width:0;width:fit-content;flex:0 0 auto;white-space:nowrap}
@@ -728,7 +671,7 @@ body:not(.h5) .wish-main{padding-top:31px}
 .wish-search input::placeholder,.wish-reply input::placeholder{color:#89949f}
 .wish-search button{color:var(--wish-accent);font-weight:600;padding:0 22px;height:42px;position:relative}
 .wish-search button:before{content:'';position:absolute;left:0;top:12px;bottom:12px;border-left:1px solid var(--line)}
-.wish-filter,.wish-filter nav,.wish-pager form,.wish-meta,.wish-actions,.wish-button,.wish-vote,.wish-follow,.wish-summary,.wish-comment,.wish-reply,.wish-bottom,.wish-anon,.wish-types{display:flex;align-items:center}
+.wish-filter,.wish-filter nav,.wish-pager form,.wish-meta,.wish-actions,.wish-button,.wish-vote,.wish-summary,.wish-comment,.wish-reply,.wish-bottom,.wish-anon,.wish-types{display:flex;align-items:center}
 .wish-filter{justify-content:space-between;border-bottom:1px solid #dce2e6;margin:12px 0 24px;color:var(--wish-copy)}
 .wish-filter a{display:block;white-space:nowrap}
 .wish-filter nav:first-child a{position:relative;padding:17px 18px;min-width:80px;text-align:center;font-size:15px}
@@ -750,9 +693,6 @@ body:not(.h5) .wish-main{padding-top:31px}
 .wish-tag,.wish-comment b{flex:none;display:inline-block;background:var(--brand);color:white;font-weight:500;border-radius:5px;font-size:13px;line-height:24px;padding:0 10px;vertical-align:1px;white-space:nowrap}
 .wish-tag{margin-left:3px;align-self:flex-start;margin-top:4px}
 .wish-meta{gap:9px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:10px}
-.wish-follow{padding:1px 0;color:var(--wish-accent);font-size:13px;gap:3px;margin-left:4px}
-.wish-follow[aria-pressed=true]{color:var(--wish-copy)}
-.wish-follow .glyph{width:14px;height:14px}
 .wish-actions{gap:10px;flex:none}
 .wish-button{height:40px;justify-content:center;background:var(--white);padding:0 16px;font-size:13px;border:1px solid #dce3e6;color:var(--wish-copy);border-radius:8px;white-space:nowrap;gap:6px}
 .wish-main .wish-reward,.wish-main .wish-button:hover,.wish-main .wish-like[aria-pressed=true]{color:var(--wish-accent);background:var(--soft);border-color:var(--wish-edge)}
@@ -863,7 +803,6 @@ body.h5 .wish-head{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
 body.h5 .wish-info h2,body.h5 .wish-title{font-size:16px;gap:7px;line-height:1.5}
 body.h5 .wish-tag{font-size:11px;line-height:19px;margin:2px 0 0;padding:0 6px;border-radius:4px}
 body.h5 .wish-meta{margin-top:8px;gap:6px;font-size:12px}
-body.h5 .wish-follow{font-size:12px;padding:3px 0}
 body.h5 .wish-actions{justify-self:end;gap:7px}
 body.h5 .wish-button{height:34px;min-width:auto;font-size:12px;padding:0 11px;border-radius:6px;gap:4px}
 body.h5 .wish-summary,body.h5 .wish-discuss{font-size:12px;padding-top:12px;gap:10px}
@@ -1408,6 +1347,7 @@ body.h5 .member-directory .avatar{width:46px;height:46px;font-size:19px}
 body.h5 .center-owner strong{font-size:16px}body.h5 .center-owner small{font-size:12px;color:#537571}
 body.h5 .member-directory nav{display:flex;flex-direction:column;gap:10px}
 body.h5 .member-directory .center-section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 0;padding:10px 6px 7px;background:#fff;border-radius:13px;border:1px solid #e8edee}
+body.h5 .member-directory .center-section:has(>a:nth-of-type(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
 body.h5 .member-directory h3{grid-column:1/-1;margin:0 8px 1px;font-size:14px;color:#283d40;font-weight:600}
 body.h5 .member-directory .center-entry{gap:7px;line-height:18px;padding:7px 0 5px;min-height:58px;font-size:13px;white-space:nowrap}
 body.h5 .member-directory .center-entry :is(.glyph,.ico){width:22px;height:22px}
@@ -1442,7 +1382,7 @@ body:not(.h5) .account-nav>.all-services{display:flex;align-items:center;justify
 body:not(.h5) .center-sheet.dialog{width:490px;padding:24px 24px 18px;border-radius:18px;max-height:calc(100dvh - 48px)}body:not(.h5) .center-sheet .center-entry{font-size:14px}body:not(.h5) .center-sheet .center-entry:hover{color:var(--brand)}
 
 /* Member posts and the app guide */
-.my-posts{margin:16px 0 0;padding-bottom:13px;border-bottom:1px solid var(--line)}.my-posts strong{font-size:16px}.my-posts span,.invite-log h3 span{font-size:13px;font-weight:500;color:#007e6d;margin-left:5px}.my-posts .btn{min-height:36px}.my-posts .glyph{width:16px;height:16px}body.h5 .my-posts{margin:0}
+.my-posts{margin:16px 0 0;padding-bottom:13px;border-bottom:1px solid var(--line)}.my-posts strong{font-size:16px}.my-posts span,.invite-log h3 span{font-size:13px;font-weight:500;color:#007e6d;margin-left:5px}body.h5 .my-posts{margin:0}
 .ai-guide,.creator-guide,.invite-log{container-type:inline-size}
 .ai-guide{display:flex;flex-direction:column;align-items:center;padding:18px clamp(16px,3%,30px) 32px;margin-top:20px;background:radial-gradient(ellipse at 48% 0%,#bcf4e6,transparent 65%),linear-gradient(#ecfcf8 0%,#f7fdfb 60%,#f7fcfb 100%);border-radius:16px;border:1px solid #dbf0e9;text-align:center}
 .ai-scene{width:min(100%,370px);aspect-ratio:400/225;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgNDAwIDIyNSI+CiA8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDI9Ii40IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzA3Mzg1MCIvPjxzdG9wIG9mZnNldD0iLjU0IiBzdG9wLWNvbG9yPSIjMTFhY2E1Ii8+PHN0b3Agb2Zmc2V0PSIuODUiIHN0b3AtY29sb3I9IiNmZmUyYWEiLz48L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0iZ2xvdyIgeDI9Ii44NSIgeTI9Ii42NSI+PHN0b3Agc3RvcC1jb2xvcj0iIzQwZWRjMSIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAwOTU4MiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJtZXRhbCIgeDI9Ii42IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iI2E4ZmZlOSIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjNDJiOGE5Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMTE2MjYwIi8+PC9saW5lYXJHcmFkaWVudD4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImF1cm9yYSIgeDI9Ii4zIiB5Mj0iLjkiPjxzdG9wIHN0b3AtY29sb3I9IiM1YmZjZTIiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiM2OGZmYmEiIHN0b3Atb3BhY2l0eT0iMCIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPHBhdGggaWQ9InN0YXIiIGQ9Ik0wLTE4UTItMiAxNiAwIDIgMiAwIDE4LTIgMi0xNiAwLTItMiAwLTE4Ii8+CiAgPGNsaXBQYXRoIGlkPSJmaWxtIj48cmVjdCB3aWR0aD0iMjE5IiBoZWlnaHQ9IjEzNSIgcng9IjExIi8+PC9jbGlwUGF0aD4KICA8ZyBpZD0iaG9sZXMiIHN0cm9rZT0iI2QyZmZmMyIgc3Ryb2tlLWRhc2hhcnJheT0iOSA3IiBzdHJva2Utd2lkdGg9IjUiPjxwYXRoIGQ9Ik04IDdIMjE2TTggMTI4SDIxNiIvPjwvZz4KIDwvZGVmcz4KIDxlbGxpcHNlIGN4PSIyMDQiIGN5PSIyMDEiIHJ4PSIxMjQiIHJ5PSI5IiBmaWxsPSIjYWJkOWNkIiBvcGFjaXR5PSIuNTIiLz4KIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDk3IDYwKSByb3RhdGUoOSAxMTAgNjcpIj48cmVjdCB3aWR0aD0iMjE5IiBoZWlnaHQ9IjEzNSIgcng9IjEzIiBmaWxsPSJ1cmwoI21ldGFsKSIvPjx1c2UgeGxpbms6aHJlZj0iI2hvbGVzIi8+PC9nPgogPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNzggMzgpIHJvdGF0ZSgtOCAxMTAgNjcpIj4KICA8cmVjdCB4PSItNCIgeT0iMSIgd2lkdGg9IjIyOSIgaGVpZ2h0PSIxNDEiIHJ4PSIxNCIgZmlsbD0iIzEyNjY2YSIvPgogIDxnIGNsaXAtcGF0aD0idXJsKCNmaWxtKSI+CiAgIDxyZWN0IHdpZHRoPSIyMTkiIGhlaWdodD0iMTM1IiBmaWxsPSJ1cmwoI3NreSkiLz4KICAgPHBhdGggZmlsbD0idXJsKCNhdXJvcmEpIiBkPSJNLTMgOTZRODMgNjYgOTIgMzZUMjEyIDBRMTA5IDI2IDEzNCA0NFQtMyAxMDlaIi8+CiAgIDxwYXRoIGZpbGw9InVybCgjYXVyb3JhKSIgZD0iTTQyIDk1UTE2MCAzMSAyMTcgMzVWNTFRMTIxIDQ0IDQyIDk1WiIvPgogICA8Y2lyY2xlIGN4PSIxNjEiIGN5PSI1MiIgcj0iMjEiIGZpbGw9IiNmZmYzYzkiLz4KICAgPHBhdGggZmlsbD0iIzM1OTM5NCIgZD0iTTAgOTggMzQgNzEgNzEgOTMgMTAxIDc1IDEyOCA5MiAxNjMgODAgMTg3IDk3IDIxOSA2N1YxMzRIMFoiLz4KICAgPHBhdGggZmlsbD0iIzBhNWQ2NCIgZD0iTTAgMTA2IDIxIDg2IDYwIDEwMCA4MiA5NCAxMjAgMTEwIDE3NCA5NSAyMTkgMTA2VjEzNUgwWiIvPgogICA8cGF0aCBmaWxsPSIjMDYyZjM5IiBkPSJNMCA5N1E5MiAxMzcgMjE5IDgyVjE0MkgwWiIvPgogICA8cGF0aCBzdHJva2U9IiMwMzNlNDciIHN0cm9rZS13aWR0aD0iMTQiIGQ9Ik0wIDZIMjE5TTAgMTI5SDIxOSIvPgogICA8dXNlIHhsaW5rOmhyZWY9IiNob2xlcyIvPgogICA8ZyBmaWxsPSIjZTJmZmY0Ij48dXNlIHhsaW5rOmhyZWY9IiNzdGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgzNCA0Mykgc2NhbGUoLjQ0KSIvPjx1c2UgeGxpbms6aHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY4IDU4KSBzY2FsZSguMjMpIi8+PGNpcmNsZSBjeD0iNTgiIGN5PSIyNyIgcj0iMS40Ii8+PGNpcmNsZSBjeD0iMTE0IiBjeT0iMjciIHI9IjEiLz48Y2lyY2xlIGN4PSIxODMiIGN5PSI2NCIgcj0iMS4zIi8+PGNpcmNsZSBjeD0iMTk1IiBjeT0iMzEiIHI9IjEiLz48L2c+CiAgPC9nPgogIDxyZWN0IHdpZHRoPSIyMTkiIGhlaWdodD0iMTM1IiByeD0iMTEiIHN0cm9rZT0iIzc0ZGZjNyIgc3Ryb2tlLXdpZHRoPSIyIiBmaWxsPSJub25lIi8+CiAgPGNpcmNsZSBjeD0iMTA5IiBjeT0iNjciIHI9IjI3IiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMS43IiBmaWxsPSIjMGI0YjQ5IiBmaWxsLW9wYWNpdHk9Ii4zNSIvPgogIDxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xMDMgNTRROTkgNTIgOTkgNTdWNzhROTkgODIgMTAzIDgwTDEyMiA2OVExMjUgNjcgMTIyIDY1WiIvPgogPC9nPgogPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjU4IDExMSkgcm90YXRlKDkgMzkgMzkpIj48cmVjdCB3aWR0aD0iODMiIGhlaWdodD0iODMiIHJ4PSIyNCIgeT0iNCIgZmlsbD0iIzAxNzk2OSIvPjxyZWN0IHdpZHRoPSI4MyIgaGVpZ2h0PSI4MyIgcng9IjI0IiBmaWxsPSJ1cmwoI2dsb3cpIiBzdHJva2U9IiM5MWZmZTMiIHN0cm9rZS13aWR0aD0iMiIvPgogPHVzZSB4bGluazpocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzYgNDUpIHNjYWxlKDEuNSkiIGZpbGw9IiNmZmYiLz48dXNlIHhsaW5rOmhyZWY9IiNzdGFyIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2MSAyMikgc2NhbGUoLjU2KSIgZmlsbD0iI2ZmZiIvPjwvZz4KIDx1c2UgeGxpbms6aHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU0IDg0KSBzY2FsZSguODUpIiBmaWxsPSIjMTZjOGFkIi8+PHVzZSB4bGluazpocmVmPSIjc3RhciIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMzI4IDUzKSBzY2FsZSgxLjA2KSIgZmlsbD0iI2ZmYzI2MyIvPjx1c2UgeGxpbms6aHJlZj0iI3N0YXIiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDc1IDE3NCkgc2NhbGUoLjQ5KSIgZmlsbD0iI2ZmYmE1NSIvPgo8L3N2Zz4NCg==") center / contain no-repeat}
@@ -1698,7 +1638,6 @@ body.h5 .daily-video .article .post-ad{margin:0;min-height:var(--post-height)}
 body.h5 .daily-video .article-topics h2{display:none}
 body.h5 #viewport:has(.phone-spot) .daily-video :is(.daily-summary,.daily-title,.article-topics){padding-right:48px}
 body.h5 .daily-title .article-meta>span{order:7;flex-basis:100%;padding-left:35px;margin-top:-5px}
-body.h5 .daily-video .article-meta .follow{padding:6px 12px;min-height:30px;font-size:12px}
 body.h5 .daily-video .daily-title .daily-author{max-width:100%}
 body.h5 .daily-video .daily-title h1{overflow-wrap:anywhere}
 body.h5 .comments-open{position:static}
@@ -1716,7 +1655,6 @@ body.h5 .comments-open .comment-form .btn{min-height:38px;padding:6px 10px;white
 .avatar-access,.message-shortcut,.drawer-shortcuts a,.explore-grid a,.explore-group{display:flex;align-items:center;justify-content:center}
 .avatar-access{gap:10px;flex:none}
 .message-shortcut{width:36px;height:36px;border-radius:50%;background:#edf7f4;color:#116d60}
-.message-shortcut:hover{background:var(--brand);color:#fff}
 .message-shortcut .glyph{width:19px;height:19px}
 .avatar-access .account-circle{position:relative;overflow:visible}
 .avatar-access.has-unread .account-circle:after{content:'';position:absolute;right:0;top:0;width:11px;height:11px;border-radius:50%;border:2px solid white;background:#f24856;box-sizing:border-box}
@@ -1857,15 +1795,6 @@ body.h5 .rank-mobile-heat .rank-change{margin-left:0}
 body.h5 .daily-video .article .post-ad .promo-cta{white-space:nowrap}
 body.h5 .phone-actions{padding-bottom:calc(6px + env(safe-area-inset-bottom))}
 body.h5 .creator-kinds a{padding:6px 10px;font-size:12px}
-.suggestions{min-width:0;max-width:100%}
-.suggestions .creator-list,body.h5 .suggestions .creator-list{display:flex;align-items:stretch;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#b6dad1 transparent;padding:0 0 10px;margin-top:14px;position:relative}
-.suggestions .creator-tile{flex:0 0 20%;scroll-snap-align:start}
-body.h5 .suggestions .creator-tile,body.h5 .suggestions .creator-link{height:auto;flex-direction:column;text-align:center;gap:8px;border-top:0}
-body.h5 .suggestions .creator-tile{flex:0 0 110px;padding:4px;justify-content:flex-start}
-body.h5 .suggestions .creator-tile+.creator-tile{border-left:1px solid var(--line)}
-body.h5 .suggestions .creator-link strong{font-size:13px}
-body.h5 .suggestions .creator-link small{font-size:11px}
-body.h5 #viewport:has(.phone-spot) .suggestions .creator-tile .follow{margin:0}
 .rank-change{display:inline-flex;justify-content:center;min-height:22px;border-radius:6px;padding:3px 7px;line-height:1.3;font-size:12px;font-weight:600;white-space:nowrap;vertical-align:middle;letter-spacing:0}
 .rank-heat .rank-change{margin-top:7px}
 .rank-change.rise{background:#ffefea;color:#c34729}
@@ -1887,7 +1816,7 @@ body.h5 .result-reason{padding:9px 10px;font-size:11px;gap:5px 8px}
 .guest-access{display:flex;align-items:center;white-space:nowrap;flex:none;gap:8px;color:#244441;font-size:13px}
 .guest-access .account-circle{flex:none;width:34px;height:34px;padding:0;background:#e0f5ee}
 .visitor-name{font-variant-numeric:tabular-nums;font-weight:600;line-height:36px}
-.visitor-name:hover{color:#007c68}
+.drawer .visitor-name:hover{color:#007c68}
 .visitor-login{flex:none;min-height:34px;padding:6px 13px;border-radius:24px;background:#00836e;color:white;font-weight:600;font-size:13px;line-height:1.4;white-space:nowrap}
 .visitor-login:hover{background:#006f5e}
 .drawer .guest-access{padding:10px;background:#f1f9f7;border-radius:12px;margin-bottom:14px}
@@ -1934,7 +1863,7 @@ body.h5 .mobile-header.search-header .visitor-name{display:none}
       <button data-mode="h5" aria-pressed="false">H5 端</button>
     </div>
     <label class="demo-pages"><span>页面</span><select id="page-jump" aria-label="快速切换演示页面">
-      <option value="following">关注</option><option value="home" selected>首页 B 版</option><option value="category?name=每日推荐">每日推荐</option>
+      <option value="home" selected>首页 B 版</option><option value="category?name=每日推荐">每日推荐</option>
       <option value="discover">发现</option><option value="search">搜索</option><option value="search?q=城柿夜航">搜索无结果</option>
       <option value="search?trends=1">实时热点</option><option value="ranking">榜单</option><option value="detail?from=daily">每日推荐 · 视频详情</option><option value="detail?id=1">帖子详情</option><option value="author">发帖人主页</option>
       <option value="community">社区</option><option value="discussion?id=c2">社区详情</option><option value="acg">ACG</option>
@@ -2006,7 +1935,7 @@ const isDemo=()=>identityKey==='demo';
 const myName=()=>isDemo()?'星河漫游者':sessionProfiles.get(identityKey)?.name||assignedProfile.name;
 const memberId=()=>isDemo()?'51008628':sessionProfiles.get(identityKey)?.id||assignedProfile.id;
 function personalState(){
-  const fields={historyDates:{},likes:[],favorites:[],subscriptions:[],comments:[],posts:[],history:[],searches:isDemo()?['城市夜行','原创混剪','AI短剧']:[],balance:isDemo()?12580:0,orders:[],readMessages:[]};
+  const fields={historyDates:{},likes:[],favorites:[],comments:[],posts:[],history:[],searches:isDemo()?['城市夜行','原创混剪','AI短剧']:[],balance:isDemo()?12580:0,orders:[],readMessages:[]};
   return {...Object.fromEntries(Object.entries(fields).map(([key,value])=>[key,read(key,value)])),login:identityKey!=='guest',plan:1,pay:'支付宝',coupon:''};
 }
 if(read('login',false))identityKey='demo';
@@ -2014,7 +1943,7 @@ const requestedMode=new URLSearchParams(location.search).get('view');
 const state={mode:['web','h5'].includes(requestedMode)?requestedMode:read('mode',innerWidth<=600?'h5':'web'),...personalState(),hotBatch:0,sort:'最新',communitySort:'最新',communityType:'全部',commentSort:'最热',bookFont:19,night:false};
 function switchAccount(key){
   identityKey=key;
-  Object.assign(state,personalState());initLibrary();creatorPage=1;resetExperience();videoDemo.reset();
+  Object.assign(state,personalState());initLibrary();resetExperience();videoDemo.reset();
   supportLog=read('supportLog',[]);supportDraft='';pendingReplies=0;
   wall.reloadUser();eventHub.reloadUser();
 }
@@ -2046,14 +1975,18 @@ const colors=['#e4f5f0','#e9edfc','#f8eaf1','#f8edde','#e8f1ed','#ede8fa','#f4e9
 const BOOKS=[['海风吹过旧街','都市激情',86,'14.2','3.8','城'],['山海来信','奇幻',45,'12.8','3.1','幻'],['星河与他','同人',92,'11.4','2.9','星'],['屋檐下的秘密','家庭乱伦',38,'10.7','2.6','屋'],['江城旧梦','都市激情',64,'9.8','2.4','江'],['长夜有星','贤者小说',57,'8.9','2.2','长'],['刀鸣山海','武侠',73,'8.2','2.0','刀'],['雾中来信','奇幻',51,'7.5','1.8','雾'],['镜头之外','明星',42,'6.8','1.6','镜'],['平行日记','同人',36,'5.9','1.4','平']].map((v,i)=>({id:i,title:v[0],genre:v[1],chapters:v[2],views:v[3],saved:v[4],letter:v[5],color:colors[i],type:'小说',complete:[2,4,7].includes(i)}));
 const COMICS=['夏日回声','夏日列车','星空杂志社','玻璃海岸','旧照片','午夜电台','轻风日记','未完成的信','远行计划','海边的约定'].map((title,i)=>({id:100+i,title,genre:['单行本','青春','同人','韩漫','短篇'][i%5],chapters:18+i*3,views:(12.8-i*.8).toFixed(1),saved:(3.6-i*.2).toFixed(1),letter:title[0],color:colors[i],type:'漫画',complete:i%3===1}));
 const PLANS=[{label:'新人专享',coins:1000,gift:100,price:9.9,old:12},{label:'人气之选',coins:3000,gift:450,price:29.9,old:36},{label:'超值加赠',coins:6000,gift:1200,price:59.9,old:72},{label:'畅享礼包',coins:10000,gift:2500,price:99,old:120}];
-const MESSAGES=[['互动消息','光影记录员回复了你的评论','我们是日落后半小时出发的。下期会把拍摄路线也标出来，方便你跟着走。','今天 10:30'],['关注更新','你关注的用户发布了新动态','海边散步的人发布了「沿着礁石海岸，遇见退潮后的微光」。','昨天 18:20'],['系统通知','欢迎来到51视频','发现感兴趣的内容，收藏喜欢的作品，和同好分享新鲜事。','12-07 09:00']];
+// Keep the original IDs for saved read receipts and links to message details.
+const MESSAGES={
+  0:["互动消息","光影记录员回复了你的评论","我们是日落后半小时出发的。下期会把拍摄路线也标出来，方便你跟着走。","今天 10:30"],
+  2:["系统通知","欢迎来到51视频","发现感兴趣的内容，收藏喜欢的作品，和同好分享新鲜事。","12-07 09:00"]
+};
+const messageIds=Object.keys(MESSAGES).map(Number);
 function currentPost(){
   const id=q.get('id')??'1';
   const p=POSTS.find(x=>String(x.id)===id);
   return p||null;
 }
-const messageVisible=i=>i!==1||state.mode==='h5';
-function unread(){return isDemo()?MESSAGES.filter((_,i)=>messageVisible(i)&&!state.readMessages.includes(i)).length:0}
+function unread(){return isDemo()?messageIds.filter(i=>!state.readMessages.includes(i)).length:0}
 function navParams(d,sub){return d.page==='acg'?{type:sub||'小说'}:d.page==='category'?{name:d.name,...(sub?{sub}: {})}: {}}
 function isNavActive(d){if(dailyDetail())return d.name==='每日推荐';return (route==='discussion'&&d.page==='community')||(route==='notice'&&d.name==='官方信息')||(route===d.page&&(!['category','acg'].includes(route)||route==='acg'||q.get('name')===d.name))||(d.name==='首页'&&['detail','author','account','search'].includes(route))||(d.name==='ACG'&&['book','reader'].includes(route))}
 function footer(){let links=['商务合作','往期内容','常见问题','求瓜投稿','回家的路','最新地址','加入我们','关于我们'];return `<footer class="site-footer"><div class="footer-inner"><div class="quick-links">${link('home',icon('home')+'视频首页')}${action('download',icon('app')+'官方 App')}${link('products',icon('gift')+'精品导航')}${action('service',icon('people')+'吃瓜 QQ 群','','data-label="吃瓜 QQ 群"')}</div><div class="footer-about"><div><h3>51视频 · 看片吃瓜，发现更多精彩</h3><p>51视频一直致力于为广大瓜友提供优质内容，<br>欢迎分享给你的小伙伴们。</p><p class="domain">牢记永久域名 51sptv.com · 访问异常时${infoHub.go('最新地址','查看最新地址','info-domain')}</p></div><div><strong class="small">服务与站点</strong><div class="service-links">${links.map(t=>t==='往期内容'?link('ranking','往期内容'+icon('arrow'),'',{period:'day',date:dayOffset(beijingTime().slice(0,10),-1)}):action('service',esc(t)+icon('arrow'),'','data-label="'+t+'"')).join('')}</div></div></div><div class="socials">${[[A.home.imgTg,'官方TG群'],[A.home.img3,'官方推特'],[A.home.imgGitHub,'GitHub'],[A.home.img4,'邮箱']].map(([src,label])=>action('service',`<img src="${src}" alt=""><span>${label}</span>`,'',`data-label="${label}"`)).join('')}</div><div class="legal"><div class="legal-links">${['用户协议','隐私政策','DMCA','2257 合规声明'].map((t,i)=>(i?' · ':'')+action('service',t,'',`data-label="${t}"`)).join('')}</div>Copyright © 2026 51视频网 | All Rights Reserved.<br>Powered by 51sptv.com</div></div></footer>`;}
@@ -2152,7 +2085,6 @@ function wallet(){const p=PLANS[state.plan],vipGift=membership.topUp(p.coins);re
 function accountContent(tab){if(tab==='wallet')return wallet();if(tab==='messages')return messageCenter();const service=SERVICES.find(x=>x[0]===tab)||SERVICES[0];let result=`<div class="between"><h1>${service[1]}</h1>${['history','favorites'].includes(tab)?action(tab==='history'?'clear-history':'manage-favorites',tab==='history'?'清空历史':'清空收藏','text-btn'):''}</div>${service[2]?`<p class="subtitle">${service[2]}</p>`:''}`;
 if(tab==='orders'){let list=[...state.orders,...(isDemo()?[{id:'51D202612070001',price:29.9,coins:3450,time:'2026-12-07 10:30',method:'支付宝',status:'success'},{id:'51D202611260002',price:9.9,coins:1100,time:'2026-11-26 14:28',method:'微信支付',status:'success'},{id:'51D202611200003',price:59.9,coins:7200,time:'2026-11-20 18:20',method:'支付宝',status:'closed'}]:[])],filter=q.get('status')||'all';if(filter!=='all')list=list.filter(o=>o.status===filter);result+=`<div class="row wrap"><select class="control" data-account-filter="status" aria-label="订单状态"><option value="all">全部订单</option><option value="success" ${filter==='success'?'selected':''}>已完成</option><option value="closed" ${filter==='closed'?'selected':''}>已关闭</option></select><small class="muted">共 ${list.length} 笔订单</small></div>${list.map(o=>o.type==='vip'?membership.orderRow(o):`<div class="order-row"><div><strong>${fmt(o.coins)} 金币</strong><p>订单号 ${o.id}</p><p>${o.time} · ${o.method}</p></div><div><strong>¥ ${o.price.toFixed(2)}</strong><br><small style="color:${o.status==='closed'?'var(--muted)':'var(--brand)'}">${o.status==='closed'?'已关闭':'充值成功'}</small></div></div>`).join('')}`;}
 if(tab==='history'||tab==='favorites')result+=libraryPanel();
-if(tab==='subscriptions')result+=followingList();
 if(Object.hasOwn(personalPanels,tab))result+=personalPanels[tab]();
 return result;}
 function scrollYNow(){return state.mode==='h5'?$('#app-scroll').scrollTop:window.scrollY}
@@ -2165,7 +2097,7 @@ let visitId=crypto.randomUUID();
 const visits=new Map();
 history.replaceState({...history.state,visitId},'');
 function changeRoute(e){
-  visits.set(visitId,{y:scrollYNow(),mode:state.mode,sort:state.sort,communityType:state.communityType,communitySort:state.communitySort,hotBatch:state.hotBatch,creatorPage,tagBatch,showAllTags});
+  visits.set(visitId,{y:scrollYNow(),mode:state.mode,sort:state.sort,communityType:state.communityType,communitySort:state.communitySort,hotBatch:state.hotBatch,tagBatch,showAllTags});
   const previous=history.state?.visitId;
   const snapshot=visits.get(previous);
   showAllTags=snapshot?.showAllTags??false;
@@ -2175,12 +2107,12 @@ function changeRoute(e){
   if(snapshot){
     const {sort,communityType,communitySort,hotBatch}=snapshot;
     Object.assign(state,{sort,communityType,communitySort,hotBatch});
-    creatorPage=snapshot.creatorPage;tagBatch=snapshot.tagBatch;
+    tagBatch=snapshot.tagBatch;
   }
   parseRoute(snapshot);
 }
-function parseRoute(snapshot){if($('#toast').dataset.origin!==location.hash)$('#toast').hidden=true;closeModal();let raw=location.hash.replace(/^#\/?/,'')||DEFAULT_PAGE;let split=raw.indexOf('?');route=split<0?raw:raw.slice(0,split);q=new URLSearchParams(split<0?'':raw.slice(split+1));if(!['following','home','category','ranking','detail','author','community','acg','account','search','book','reader','products','discussion','download','notice','support','discover'].includes(route))route='home';
-  if(state.mode==='web'&&(route==='following'||route==='category'&&q.get('name')==='关注')){
+function parseRoute(snapshot){if($('#toast').dataset.origin!==location.hash)$('#toast').hidden=true;closeModal();let raw=location.hash.replace(/^#\/?/,'')||DEFAULT_PAGE;let split=raw.indexOf('?');route=split<0?raw:raw.slice(0,split);q=new URLSearchParams(split<0?'':raw.slice(split+1));
+  if(!Object.hasOwn(routeViews,route)||route==='category'&&q.get('name')==='关注'){
     route=DEFAULT_PAGE;q=new URLSearchParams();history.replaceState(history.state,'',href(route));
   }
   if(route==='detail'&&q.get('from')==='daily'&&!q.has('id')){q.set('id',editorPicks()[0].id);history.replaceState(history.state,'',href('detail',q))}
@@ -2189,10 +2121,10 @@ function parseRoute(snapshot){if($('#toast').dataset.origin!==location.hash)$('#
   }
   if(route==='account'){
     const tab=q.get('tab'),phone=state.mode==='h5';
-    if((!SERVICES.some(s=>s[0]===tab))||(phone&&tab==='groups')||(!phone&&tab==='subscriptions')){
+    if((!SERVICES.some(s=>s[0]===tab))||(phone&&tab==='groups')){
       q=new URLSearchParams(phone?{}:{tab:'wallet'});
       history.replaceState(history.state,'',href('account'));
-    }else if(tab==='messages'&&!messageVisible(Number(q.get('message')))){
+    }else if(tab==='messages'&&q.has('message')&&!MESSAGES[Number(q.get('message'))]){
       q.delete('message');history.replaceState(history.state,'',href('account',q));
     }else if(['ai','my-community'].includes(tab)&&q.has('filter')){
       q.delete('filter');history.replaceState(history.state,'',href('account',q));
@@ -2213,7 +2145,6 @@ function closeModal(){if(!$('#overlay')||$('#overlay').hidden)return;$('#overlay
 function modal(title,content,cls=''){lastFocus=document.activeElement;$('#overlay').hidden=false;$('#overlay').className='';$('#overlay').innerHTML=`<section class="dialog ${cls}" role="dialog" aria-modal="true" aria-label="${esc(title)}">${action('close','×','dialog-close','aria-label="关闭弹窗"')}<h2>${esc(title)}</h2>${content}</section>`;document.body.classList.add('overlay-lock');requestAnimationFrame(()=>$('#overlay').querySelector('input:not([type=checkbox]):not([type=hidden]),textarea,button')?.focus());}
 function drawer(){
   const sections=NAV.filter(d=>!['community','acg'].includes(d.page));
-  sections.splice(1,0,{name:'关注',page:'following'});
   lastFocus=document.activeElement;$('#overlay').hidden=false;$('#overlay').className='drawer-overlay';$('#overlay').innerHTML=`<aside class="drawer" role="dialog" aria-modal="true" aria-label="侧边导航">${action('close','×','dialog-close','aria-label="关闭侧边导航"')}<div class="logo"><b>51</b> 视频</div>${state.login?'':guestAccess(true)}${drawerShortcuts()}<nav class="drawer-nav">${sections.map(d=>d.items?`<details ${isNavActive(d)?'open':''}><summary>${d.name}</summary>${d.items.map(t=>link(d.page,t,'',navParams(d,t))).join('')}</details>`:link(d.page,d.name,isNavActive(d)?'active':'',navParams(d))).join('')}${link('search','实时热点','',{trends:1})}${link('account','浏览历史','drawer-history',{tab:'history'})}${action('feedback','问题反馈','drawer-feedback')}${link('support','在线客服')}${link('download','下载 App')}</nav><p class="small muted" style="padding:24px 14px">51视频 · 每一天，都有新发现</p></aside>`;document.body.classList.add('overlay-lock');$('#overlay button').focus();}
 function toggleList(key,id){let list=state[key];state[key]=list.includes(id)?list.filter(v=>v!==id):[...list,id];save(key,state[key]);return state[key].includes(id)}
 function copy(text){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(text).then(()=>toast('已复制到剪贴板'),()=>fallbackCopy(text));fallbackCopy(text);}
@@ -2230,7 +2161,6 @@ document.addEventListener('click',e=>{
    const next=modeButton.dataset.mode;
    if(next===state.mode)return;
    state.mode=next;save('mode',next);closeModal();
-   if(route==='following'&&next==='web'){parseRoute();return}
    if(route==='account'){
      if(!q.has('tab')||(next==='h5'&&['wallet','groups'].includes(q.get('tab'))))history.replaceState(history.state,'',href('account'));
      parseRoute();return;
@@ -2248,13 +2178,13 @@ document.addEventListener('click',e=>{
  if(key==='shift-period'){navigate('ranking',{period:d.period,date:d.date});return}
  if(key==='shuffle'){state.hotBatch=(state.hotBatch+1)%3;updateTrends();return}if(key==='page'){const n=Number(d.page);if(n<1)return;const params=Object.fromEntries(q);params.page=n;navigate(route,params);return}
 
-  if(key==='author-sort'){state.sort=d.value;q.delete('page');history.replaceState(history.state,'',href('author',q));render(true);return}if(key==='subscribe'&&state.mode==='h5'){const on=toggleList('subscriptions',d.name);if(route==='following')updateFollowing(on);else render(true);toast(on?'已关注 '+d.name:'已取消关注');return}
+  if(key==='author-sort'){state.sort=d.value;q.delete('page');history.replaceState(history.state,'',href('author',q));render(true);return}
  if(key==='like'||key==='community-like'||key==='comment-like'){const on=toggleList('likes',d.id);if(key==='comment-like')refreshThread();else render(true);toast(on?'点赞成功':'已取消点赞');return}
  if(key==='favorite'||key==='remove-favorite'){changeFavorite(d.id);return}
  if(key==='carousel-next'||key==='carousel-prev'){$('#related-flow')?.scrollBy({left:key==='carousel-next'?280:-280,behavior:'smooth'});return}if(key==='comments'){if(state.mode==='h5'&&dailyDetail())showVideoComments();else scrollToEl('#comments');return}if(key==='share'){share();return}if(key==='copy-share'){copy(location.href);return}if(key==='copy-domain'){copy('https://51sptv.com');return}
- if(key==='community-sort'){state.communitySort=d.value;refreshCommunity();return}if(key==='community-type'){state.communityType=d.value;refreshCommunity();return}if(key==='community-reset'){state.communityType='全部';navigate('community');render();return}if(key==='compose'){navigate('download',{from:'community'});return}
+ if(key==='community-sort'){state.communitySort=d.value;refreshCommunity();return}if(key==='community-type'){state.communityType=d.value;refreshCommunity();return}if(key==='community-reset'){state.communityType='全部';navigate('community');render();return}
  if(key==='plan'){state.plan=Number(d.index);if(!walletBonus())state.coupon='';render(true);return}if(key==='payment'){state.pay=d.value;render(true);return}if(key==='recharge'){recharge();return}if(key==='confirm-recharge'){confirmRecharge();return}
- if(key==='read-message'||key==='read-all'){if(key==='read-all'){state.readMessages=MESSAGES.map((_,i)=>i).filter(i=>messageVisible(i)||state.readMessages.includes(i));save('readMessages',state.readMessages);toast('全部消息已标为已读')}else markRead(Number(d.index));render(true);return}
+ if(key==='read-message'||key==='read-all'){if(key==='read-all'){state.readMessages=messageIds.slice();save('readMessages',state.readMessages);toast('全部消息已标为已读')}else markRead(Number(d.index));render(true);return}
  if(key==='clear-history'){confirmClear('history','清空浏览历史');return}if(key==='manage-favorites'){resetExperience();redrawFavorites();confirmClear('favorites','清空收藏');return}if(key==='confirm-clear'){clearRecords(d.key);closeModal();render(true);toast('已清空');return}if(key==='delete-history'){removeRecord('history',d.id);render(true);return}
  if(key==='search-word'){navigate('search',{q:d.word});return}if(key==='clear-searches'){state.searches=[];refreshSearchHistory();return}if(key==='delete-search'){state.searches=state.searches.filter(t=>t!==d.word);refreshSearchHistory();return}
  if(key==='image'){modal('图片预览',`<img src="${esc(d.src)}" alt="图片预览">`,'image-dialog');return}
@@ -2601,18 +2531,6 @@ function identity(name){
   if(officialAuthors.has(name))return '<span class="identity official">'+glyph('BadgeCheck')+'官方账号</span>';
   return isMember(name)?'<span class="identity member">社区用户</span>':'';
 }
-function followButton(name){
-  if(state.mode!=='h5'||isDemo()&&name==='星河漫游者')return '';
-  const on=state.subscriptions.includes(name);
-  return action('subscribe',on?glyph('Check')+'已关注':glyph('Plus')+'关注','btn compact follow '+(on?'white':''),`data-name="${esc(name)}" aria-pressed="${on}" title="${on?'取消关注':'关注'}${esc(name)}"`);
-}
-function followingList(){
-  const groups=['全部','视频作者','社区用户'];
-  const filter=groups.includes(q.get('group'))?q.get('group'):q.get('group')==='官方账号'?'视频作者':'全部';
-  const list=state.subscriptions.filter(name=>filter==='全部'||isMember(name)===(filter==='社区用户'));
-  return `<div class="row wrap">${groups.map(group=>link('account',group,'btn compact '+(filter===group?'soft':'white'),{tab:'subscriptions',group})).join('')}</div>
-    <div class="content-list">${list.map(name=>`<div class="content-row">${avatar(name)}<div class="grow">${link('author','<h3>'+esc(name)+'</h3>','',{name})}${identity(name)}</div>${followButton(name)}</div>`).join('')||`<div class="empty">暂未关注${filter==='全部'?'任何账号':filter}${link(filter==='社区用户'?'community':'home','发现更多','btn soft')}</div>`}</div>`;
-}
 function postComments(p){
   const lines=p.reply?[p.reply,`看到「${p.title}」就忍不住点进来了，期待你的下一次分享。`]:[p.tags?'谢谢分享，期待下次更新。':p.summary+' 这个细节特别打动我。','看完还想知道更多背后的故事。'];
   return lines.map((text,i)=>({id:`${p.id}-base${i}`,text,name:['小林的日记','沿路看风景'][i],time:['1小时前','昨天'][i],likes:18-i*7}));
@@ -2626,7 +2544,7 @@ function communityMedia(c,full){
 function communityPost(c,full=false){
   const liked=state.likes.includes(c.id),name=esc(c.author),title=esc(c.title||c.text.slice(0,24));
   return `<article class="panel community-post ${full?'expanded':''}" data-post="${esc(c.id)}">
-    <div class="row">${link('author',avatar(c.author),'',{name:c.author})}<div class="grow">${link('author',`<strong>${name}</strong>`,'',{name:c.author})} ${identity(c.author)}<br><small class="muted">${esc(c.category)}</small></div>${followButton(c.author)}</div>
+    <div class="row">${link('author',avatar(c.author),'',{name:c.author})}<div class="grow">${link('author',`<strong>${name}</strong>`,'',{name:c.author})} ${identity(c.author)}<br><small class="muted">${esc(c.category)}</small></div></div>
     ${full?`<h1>${title}</h1><p class="post-text">${esc(c.text)}</p>${c.body?`<p class="post-text">${esc(c.body)}</p>`:''}`:link('discussion',`<h3>${markedTitle(c.title||c.text.slice(0,24))}</h3><p class="post-text">${esc(c.text)}</p>`,'open-discussion',{id:c.id})}
     ${communityMedia(c,full)}<div class="post-tags">${c.tags.map(t=>link('community','#'+esc(t),'chip',{topic:t})).join('')}</div>
     <div class="community-meta"><time>${c.new?'刚刚':c.time||'12-09'}</time><span>浏览 ${c.views}</span>
@@ -2647,7 +2565,7 @@ function community(){
   let posts=discussions().filter(p=>(state.communityType==='全部'||p.type===state.communityType)&&(!tag||p.tags.includes(tag)||p.category===tag||tag==='街巷新鲜事'&&p.id==='c1'));
   if(state.communitySort==='热门')posts.sort((a,b)=>b.likes-a.likes);
   const filters=(label,values,key,active)=>`<div class="filter-group"><span>${label}</span>${values.map(t=>action(key,t,t===active?'active':'',`data-value="${t}"`)).join('')}</div>`;
-  return `${communityNav()}<main class="main wide community-main"><div class="between page-intro"><div><h1>${esc(title)}</h1><p>和同好分享新鲜事，看看大家正在聊什么</p></div>${link('download',glyph('Plus')+'我要发帖','btn compose-link',{from:'community'})}</div>
+  return `${communityNav()}<main class="main wide community-main"><div class="page-intro"><h1>${esc(title)}</h1><p>看看大家正在聊什么，和同好一起交流</p></div>
     <div class="two-columns"><section><div class="panel community-filter"><div><strong>${esc(title)}</strong><br><small class="muted">${posts.length} 条动态</small></div>
     ${filters('排序',['最新','热门'],'community-sort',state.communitySort)}${filters('内容',['全部','文字','图片','视频'],'community-type',state.communityType)}</div>
     ${posts.length?interleavePosts(pageItems(posts),communityPost):`<div class="panel empty"><h3>这里还没有动态</h3>${action('community-reset','查看全部动态','btn soft')}</div>`}${pager(posts)}</section>
@@ -2823,11 +2741,11 @@ function articleTopics(p){
 }
 function detail(){const p=currentPost(),isArticle=articleIds.has(p.id),city=p.id===1,figure=city?A.detailbody.img:p.cover,video=city?A.detailbody.img1:p.cover;
   const daily=dailyDetail(),{related:matches,popular}=similarWorks(p);
-  const standard=()=>`<h1>${esc(p.detailTitle||p.title)}</h1><div class="article-meta">${articleIds.has(p.id)?'<span class="chip">文章</span>':''}${link('author',p.author,'brand',{name:p.author})}${identity(p.author)}${followButton(p.author)}<time>${p.time}</time><span>2.8万阅读</span></div><div class="article-copy"><h3>${p.body[0]}</h3><p>${p.body[1]}</p><p>${p.body[2]}</p></div>${postAd(p.id)}<figure class="article-figure">${action('image',`<img src="${figure}" alt="${esc(p.summary)}">`,'',`data-src="${figure}" aria-label="放大正文图片" style="padding:0;width:100%"`)}<figcaption>图 / ${city?'城市夜色与街角光影':'原创内容精选'}，示例图片</figcaption></figure><div class="article-copy"><p>${isArticle?esc(p.afterword):city?'从远景的城市轮廓，到近处的一束暖光，画面中的每一个转场，都在回应同一个问题：我们熟悉的地方，是否还有从未认真看过的一面？点击下方视频，跟随镜头完整走过这段夜行路线。':'每一个值得记录的瞬间，都有属于它的故事。点击下方视频，继续探索镜头背后的创作过程。'}</p></div>${isArticle?'':videoDemo.markup(video)}${articleTopics(p)}`;
+  const standard=()=>`<h1>${esc(p.detailTitle||p.title)}</h1><div class="article-meta">${articleIds.has(p.id)?'<span class="chip">文章</span>':''}${link('author',p.author,'brand',{name:p.author})}${identity(p.author)}<time>${p.time}</time><span>2.8万阅读</span></div><div class="article-copy"><h3>${p.body[0]}</h3><p>${p.body[1]}</p><p>${p.body[2]}</p></div>${postAd(p.id)}<figure class="article-figure">${action('image',`<img src="${figure}" alt="${esc(p.summary)}">`,'',`data-src="${figure}" aria-label="放大正文图片" style="padding:0;width:100%"`)}<figcaption>图 / ${city?'城市夜色与街角光影':'原创内容精选'}，示例图片</figcaption></figure><div class="article-copy"><p>${isArticle?esc(p.afterword):city?'从远景的城市轮廓，到近处的一束暖光，画面中的每一个转场，都在回应同一个问题：我们熟悉的地方，是否还有从未认真看过的一面？点击下方视频，跟随镜头完整走过这段夜行路线。':'每一个值得记录的瞬间，都有属于它的故事。点击下方视频，继续探索镜头背后的创作过程。'}</p></div>${isArticle?'':videoDemo.markup(video)}${articleTopics(p)}`;
   const story=daily?`<div class="article-copy"><h3>${p.body[0]}</h3><p>${p.body[1]}</p><p>${p.body[2]}</p></div><figure class="article-figure">${action('image',`<img src="${figure}" alt="${esc(p.summary)}">`,'',`data-src="${figure}" aria-label="放大正文图片" style="padding:0;width:100%"`)}<figcaption>图 / ${city?'城市夜色与街角光影':'原创内容精选'}，示例图片</figcaption></figure><div class="article-copy"><p>${isArticle?esc(p.afterword):city?'从远景的城市轮廓，到近处的一束暖光，画面中的每一个转场，都在回应同一个问题：我们熟悉的地方，是否还有从未认真看过的一面？':'每一个值得记录的瞬间，都有属于它的故事。'}</p></div>`:'';
   return `<main class="main detail-main ${daily?'daily-video':''}"><div class="breadcrumb">${daily?link('category','‹ 每日推荐','brand',{name:'每日推荐'}):link('home','首页')} &gt; ${link('category',p.category.split('·')[0],'',{name:p.category.split('·')[0]})} &gt; ${esc(p.category.split('·')[1])}</div><article class="panel article">${daily?dailyBody(p,video,story):standard()}${state.mode==='h5'?mobileRelated(p,popular,matches):''}<div class="adjacent">${adjacentLinks(p,daily)}</div><div class="copyright"><strong>版权声明</strong>本文内容由作者发布，版权归原作者所有。未经授权请勿转载或用于商业用途。如涉及权利问题，请通过官方渠道联系处理。</div><div class="notice-box"><h3>官方公告 · 记得收藏回家的路</h3>${[['最新地址','https://51sptv.com','访问地址 →'],['永久地址','https://51sptv.com','复制地址 →'],['邮件获取最新地址','官方邮箱待配置','邮件获取 →'],['下载51视频APP','体验更多精彩内容','立即下载 →'],['官方微信','官方微信入口','查看微信 →'],['官方QQ群','官方QQ群入口','加入QQ群 →']].map(([t,d,b],i)=>`<div class="notice-line"><span>${t}</span><span class="muted">${d}</span>${action(i===1?'copy-domain':i===3?'download':'service',b,'btn '+(i===3?'':'soft'),`data-label="${t}"`)}</div>`).join('')}</div>${state.mode==='h5'?authorMini(p):''}</article>${comments(p)}<aside class="detail-actions" aria-label="帖子互动">${actionButtons(p)}</aside><aside class="detail-side">${authorMini(p)}${popular.length?`<div class="panel"><h3>他的热门作品</h3>${popular.map((w,i)=>link('detail',`<span class="brand">${i+1}</span><img src="${w.cover}" alt=""><div><b>${w.title}</b><small>热度 ${w.heat.toFixed(1)}万</small></div>`,'mini-work',{id:w.id})).join('')}${link('author','查看更多作品 →','btn soft compact',{name:p.author})}</div>`:''}<div class="panel related-works"><h3>相关推荐</h3>${matches.slice(0,3).map(v=>link('detail',`<img src="${v.cover}" alt=""><div><b>${v.title}</b><small>${esc(v.why)}</small></div>`,'mini-work',{id:v.id})).join('')}</div></aside></main>`;}
 function authorMini(p){
-  return `<div class="panel author-mini">${link('author',avatar(p.author)+'<h3>'+esc(p.author)+'</h3>','',{name:p.author})}${identity(p.author)}<p>${esc(profileDetails(p.author,worksBy(p.author))[0])}</p>${followButton(p.author)}</div>`;
+  return `<div class="panel author-mini">${link('author',avatar(p.author)+'<h3>'+esc(p.author)+'</h3>','',{name:p.author})}${identity(p.author)}<p>${esc(profileDetails(p.author,worksBy(p.author))[0])}</p></div>`;
 }
 function mobileRelated(p,popular,matches){
   const item=v=>link('detail',`<img src="${v.cover}" alt=""><strong>${v.title}</strong><small>${v.why?esc(v.why):'热度 '+v.heat.toFixed(1)+'万'}</small>`,'carousel-card',{id:v.id});
@@ -2846,7 +2764,7 @@ const shortCount=n=>n>=10000?(n/10000).toFixed(1)+'万':fmt(n);
 function authorStats(name,items,compact=false){
   const [fans,likes]=demoAudience.get(name)||[0,0];
   const liked=items.filter(item=>state.likes.includes(item.type?item.id:'p'+item.id)).length;
-  const counts=[[shortCount(fans+Number(state.subscriptions.includes(name))),'粉丝'],[shortCount(likes+liked),'获赞'],[items.length,'作品']];
+  const counts=[[shortCount(fans),'粉丝'],[shortCount(likes+liked),'获赞'],[items.length,'作品']];
   return `<div class="${compact?'similar-stats':'stats'}">${counts.map(([value,label])=>'<span><b>'+value+'</b>'+label+'</span>').join('')}</div>`;
 }
 function recommendedAuthor(name){
@@ -2875,7 +2793,7 @@ function author(){
   const card=v=>v.type?communityPost(v):link('detail',`<img src="${v.cover}" alt=""><div class="grow"><h3>${v.title}</h3><p>${v.summary}</p><div class="work-meta"><span class="brand">${articleIds.has(v.id)?'文章 · ':''}${v.category}</span><span>${v.time} · ${v.heat.toFixed(1)}万热度 · ${totalComments(v)} 评论</span></div></div>`,'work-row',{id:v.id});
   const item=v=>v===pinned&&active==='全部'?'<section class="pinned-work"><div class="pin-label">'+glyph('ArrowUp')+' 置顶作品</div>'+card(v)+'</section>':card(v);
   return `<main class="main wide profile-main"><section class="panel profile-hero">${avatar(name,'large')}<div class="grow"><h2>${esc(name)} ${identity(name)}</h2>
-    <p>${esc(bio)}</p><div class="creator-tags">${tags.split(' ').map(chip).join('')}</div>${authorStats(name,works)}</div>${followButton(name)}</section>
+    <p>${esc(bio)}</p><div class="creator-tags">${tags.split(' ').map(chip).join('')}</div>${authorStats(name,works)}</div></section>
     <div class="two-columns"><section><div class="between section-heading"><h2>TA 的${member?'动态':'作品'}</h2><div class="tab-buttons">${['最新','最热'].map(t=>action('author-sort',t,t===state.sort?'active':'',`data-value="${t}"`)).join('')}</div></div>
     <nav class="creator-kinds" aria-label="作品分类">${filters}</nav>${interleavePosts(pageItems(list),item)}${pager(list)}</section><aside class="panel similar-authors"><h3>其他账号推荐</h3><div class="similar-list">${others.map(recommendedAuthor).join('')}</div></aside></div></main>`;
 }
@@ -3125,11 +3043,11 @@ let phoneSpotHidden=false;
 // Home channels share one H5 navigation row, including the standalone hot list.
 function isTrendPage(){return route==='search'&&q.has('trends')&&!(q.get('q')||'').trim()}
 function homeChannel(){
-  return ['home','following','ranking'].includes(route)||isTrendPage()||
+  return ['home','ranking'].includes(route)||isTrendPage()||
     route==='category'&&(q.get('name')==='每日推荐'||channelLists.has(q.get('name')));
 }
 function mobileDiscovery(){
-  const tabs=[['following','关注'],['home','最新'],['category','每日推荐',{name:'每日推荐'}],
+  const tabs=[['home','首页'],['category','每日推荐',{name:'每日推荐'}],
     ['search',glyph('Flame')+'实时热点',{trends:1}],['ranking',glyph('Trophy')+'榜单']];
   const links=tabs.map(([page,label,params])=>{
     const active=page===route&&(page!=='category'||q.get('name')==='每日推荐');
@@ -3164,94 +3082,10 @@ for(const [i,[author,fans,likes,channel,cover,topic,topics,...body]] of guests.e
       time:`12-${String(10-j*2).padStart(2,'0')} ${20-i}:30`,heat:64.3-i-j*2,comments:35+i*4+j,summary:body[j],body});
   }
 }
-const creators=['光影记录员','街角观察员','落日放映室','51创作实验室','海边散步的人',
-  '51编辑部','白昼唱片','早市路过的阿然','山野来客','木吉他手',
-  '小满的镜头','风中来信','星环造梦局','沿途拾光','冬青剪辑室',
-  '小岛电台','南巷日记','镜头以北','月光邮局','晚风剧场'];
-const emblems=['Camera','Compass','Clapperboard','Sparkles','Send','Newspaper','Radio','Heart','Images','Music','Video','BookOpen','Star','Headphones','Tv','Radio','PenLine','Camera','Send','Clapperboard'];
-const creatorsPerPage=5;
-let creatorPage=1;
-function portrait(name){
-  const index=creators.indexOf(name);
-  return index<0?avatar(name):`<span class="creator-icon tone-${index%5}">${glyph(emblems[index])}</span>`;
-}
-function creatorCard(name){
-  const [fans]=demoAudience.get(name);
-  const label=`${portrait(name)}<span><strong>${esc(name)}</strong><small>${shortCount(fans)} 粉丝</small></span>`;
-  return `<div class="creator-tile">${link('author',label,'creator-link',{name})}${followButton(name)}</div>`;
-}
-function creatorSuggestions(){
-  const available=creators.filter(name=>!state.subscriptions.includes(name)).slice(0,15);
-  const pages=Math.ceil(available.length/creatorsPerPage);
-  if(!pages){creatorPage=1;return ''}
-  creatorPage=Math.min(creatorPage,pages);
-
-  const arrow=(step,label)=>action('creator-page',glyph('ChevronRight'),step===-1?'previous':'',`aria-label="${label}" data-step="${step}"`);
-  const controls=pages>1?`<div class="creator-controls">${arrow(-1,'上一页推荐')}<span aria-live="polite"><b>${creatorPage}</b> / ${pages}</span>${arrow(1,'下一页推荐')}</div>`:'';
-  return `<section class="panel suggestions" aria-label="推荐关注"><div class="between"><h2>推荐关注</h2>${controls}</div>
-    <div class="creator-list">${available.map(creatorCard).join('')}</div></section>`;
-}
-document.addEventListener('click',e=>{
-  const button=e.target.closest('[data-action="creator-page"]');
-  if(!button)return;
-  const list=$('.creator-list'),pages=Math.ceil(list.children.length/creatorsPerPage);
-  creatorPage=(creatorPage-1+Number(button.dataset.step)+pages)%pages+1;
-  scrollCreators('smooth');
-  $(`.creator-controls button[data-step="${button.dataset.step}"]`).focus({preventScroll:true});
-});
-function scrollCreators(behavior='instant'){
-  const list=$('.creator-list');if(!list)return;
-  const target=list.children[(creatorPage-1)*creatorsPerPage];
-  if(target)list.scrollTo({left:target.offsetLeft-list.firstElementChild.offsetLeft,behavior});
-  const page=$('.creator-controls b');if(page)page.textContent=creatorPage;
-  list.onscrollend=()=>{
-    const size=list.children[1]?.offsetLeft-list.children[0].offsetLeft||1;
-    const index=list.scrollLeft+list.clientWidth>=list.scrollWidth-2?list.children.length-1:Math.round(list.scrollLeft/size);
-    creatorPage=Math.floor(index/creatorsPerPage)+1;if(page)page.textContent=creatorPage;
-  };
-}
-function featuredPerCategory(){
-  const best=new Map();
-  for(const p of POSTS){
-    const channel=p.category.split('·')[0];
-    if(!best.has(channel)||p.heat>best.get(channel).heat)best.set(channel,p);
-  }
-  return [...best.values()].sort((a,b)=>b.heat-a.heat);
-}
 function postedAt(p){
   if(p.new||p.time==='刚刚')return '刚刚';
   return (p.time||'12-09').padEnd(6,' ');
 }
-function subscriptionPosts(){
-  return [...POSTS,...discussions()].filter(p=>state.subscriptions.includes(p.author))
-    .sort((a,b)=>postedAt(a)===postedAt(b)?0:postedAt(a)>postedAt(b)?-1:1);
-}
-function timelineItem(p,featured){
-  const author=link('author',portrait(p.author)+`<strong>${esc(p.author)}</strong>`,'timeline-author',{name:p.author});
-  const channel=p.category.split('·')[0];
-  const meta=featured?`<span class="top-channel">${esc(channel)} · 热度第一</span>`:`<span class="timeline-type">${p.type?'社区 · '+esc(p.type):esc(channel)}</span>`;
-  const item=`<img src="${esc(p.cover||art[0])}" alt=""><div class="timeline-copy">${articleIds.has(p.id)?chip('文章'):''}${meta}<h3>${esc(p.title||p.text?.slice(0,26))}</h3><p>${esc(p.summary||p.text)}</p><small>${p.type?'浏览 '+esc(p.views):p.heat.toFixed(1)+'万热度'}　${totalComments(p)} 评论</small></div>`;
-  return `<article class="panel timeline-item" data-id="${esc(p.id)}"><div class="timeline-head">${author}<time>${esc(postedAt(p).trim())}</time>${followButton(p.author)}</div>${link(p.type?'discussion':'detail',item,'timeline-link',{id:p.id})}</article>`;
-}
-function following(){
-  const open='<main class="main following-main">';
-  const empty=!state.subscriptions.length;
-  const list=empty?featuredPerCategory():subscriptionPosts();
-  const hint=`<section class="follow-hint">${glyph('Users')}<div><h1>还没有关注的人</h1><p>关注一些感兴趣的人，首页会有更多内容</p></div></section>`;
-  const shown=pageItems(list);
-  const stream=interleavePosts(shown,p=>timelineItem(p,empty)+(!empty&&p===shown[Math.min(1,shown.length-1)]?creatorSuggestions():''),'feed-ad');
-  return `${open}${empty?hint+creatorSuggestions():''}<section class="timeline"><div class="between"><h2>${empty?'各分类热门':'关注动态'}</h2>${empty?'<small class="muted">各分类热度最高的帖子</small>':link('account','管理关注 '+glyph('ChevronRight'),'manage-creators',{tab:'subscriptions'})}</div>
-    <div class="feed-list">${stream||'<div class="panel empty">关注的人还没有发布内容</div>'+creatorSuggestions()}</div>${pager(list)}</section></main>`;
-}
-function updateFollowing(on){
-  const firstOrLast=state.subscriptions.length===Number(on);
-  if(q.has('page')){
-    q.delete('page');history.replaceState(history.state,'',href('following',Object.fromEntries(q)));
-  }
-  render(!firstOrLast);
-  if(firstOrLast)scrollToY(0);
-}
-
 </script>
   <script>
 'use strict';
@@ -3263,7 +3097,7 @@ const wall=(()=>{
   const types=['社会热门','明星曝光','网黄新作','成人短剧'];
   const stages=['全部','征集中','已圆梦','已结束'];
   const size=4;
-  const loadWall=()=>read('wall-v1',{mine:[],likes:isDemo()?['w3']:[],follows:[],pending:[]});
+  const loadWall=()=>read('wall-v1',{mine:[],likes:isDemo()?['w3']:[],pending:[]});
   let db=loadWall();
   const examples=[
     ['想看跨年晚会从第一次彩排到直播的完整时间线','瓜友阿茶',128,1,2,[['瓜友A','希望按时间顺序整理',26],['小夏','幕后准备也想看',19],['追光的人','想听导播讲讲临时换场的故事。',9]]],
@@ -3314,11 +3148,6 @@ const wall=(()=>{
     const n=base+Number(on);
     return action('wish-like',small?heart+n:`${n} ${heart} ${label}`,small?'wish-vote':'wish-button wish-like',`data-key="${id}" aria-pressed="${on}" aria-label="${small?'评论':''}${label} ${n}"`);
   }
-  function followBtn(w){
-    if(state.mode!=='h5')return '';
-    const on=db.follows.includes(w.id);
-    return action('wish-follow',on?glyph('Check')+'已关注':'+ 关注','wish-follow',`aria-label="${on?'取消关注':'关注'}这条心愿" aria-pressed="${on}"`);
-  }
   function related(w){
     const posts=[...new Set(w.articles)].map(id=>POSTS.find(p=>p.id===id)).filter(Boolean).slice(0,3);
     return posts.length?`<section class="wish-related" aria-label="圆梦内容">${posts.map(p=>link('detail',`${glyph('Newspaper')}<span>${esc(p.detailTitle||p.title)}</span><b>查看内容 →</b>`,'wish-story',{id:p.id})).join('')}</section>`:'';
@@ -3344,7 +3173,7 @@ const wall=(()=>{
     return `<article class="wish-card stage-${w.stage}" data-wish="${w.id}">
       <span class="wish-ribbon"><span>${stages[w.stage]}</span></span>
       <div class="wish-head"><div class="wish-info"><h2>${detail?title:itemLink(w,title,'wish-title')}</h2>
-        <div class="wish-meta"><span>${esc(w.name)}</span><time>· ${age(w)}</time>${w.type?`<span>· ${esc(w.type)}</span>`:''}${followBtn(w)}</div></div>
+        <div class="wish-meta"><span>${esc(w.name)}</span><time>· ${age(w)}</time>${w.type?`<span>· ${esc(w.type)}</span>`:''}</div></div>
         <div class="wish-actions">${w.stage===1?action('wish-reward','<i class="wish-send"></i>有偿投稿','wish-button wish-reward'):''}${likeBtn(w.id,w.base)}</div>
       </div>
       ${detail?extra+discuss(w):`<div class="wish-summary">评论 ${w.comments.length} ${itemLink(w,!w.comments.length&&!closed?'抢首评 →':'查看全部评论 →','wish-view')}</div>${commentList(w,false)}${extra}`}
@@ -3482,11 +3311,6 @@ const wall=(()=>{
     const w=all().find(item=>item.id===button.closest('[data-wish]')?.dataset.wish);
     if(!w)return;
     const toggle=(arr,value)=>arr.includes(value)?arr.filter(k=>k!==value):[...arr,value];
-    if(key==='wish-follow'&&state.mode==='h5'){
-      const on=db.follows.includes(w.id);
-      if(!commit({follows:toggle(db.follows,w.id)},on?'取消关注失败，请重试':'关注失败，请重试'))return;
-      button.outerHTML=followBtn(w);toast(on?'已取消关注':'已关注这条心愿');
-    }
     if(key==='wish-like'){
       if(!commit({likes:toggle(db.likes,id)}))return;
       const small=id!==w.id;
@@ -3819,7 +3643,7 @@ const infoHub=(()=>{
     const request=q.get('intent')==='wish';
     const tabs=`<nav class="ih-tabs" aria-label="选择参与方式">${go('求瓜投稿','我要投稿',request?'':'selected')}${go('求瓜投稿','我要求瓜',request?'selected':'',{intent:'wish'})}</nav>`;
     const intro=hero('求瓜投稿','有线索，发给编辑。想找内容，去心愿墙告诉大家。','PenLine',tabs);
-    if(request)return intro+split(box('说说你想找什么',`<p>写下你记得的关键词、时间或事件线索。已有相同心愿？可以${state.mode==='h5'?'关注它、':''}点赞或在评论区补充信息。</p>
+    if(request)return intro+split(box('说说你想找什么',`<p>写下你记得的关键词、时间或事件线索。已有相同心愿？可以点赞或在评论区补充信息。</p>
       <form class="ih-form" data-form="ih-wish"><label for="ih-query">心愿描述</label><textarea id="ih-query" name="wish" maxlength="120" required placeholder="例如：想找上周城市音乐节的幕后花絮，特别是最后一场演出。"></textarea><div class="ih-meter"><span>10–120 字，可在下一步选择匿名</span><output>0 / 120</output></div>${buttons('<button class="ih-btn" type="submit">去发布心愿'+glyph('ChevronRight')+'</button>'+go('求瓜心愿墙','先逛心愿墙','ih-quiet'))}</form>`),box('求瓜须知','<p>请勿发布政治、血腥暴力或涉及未成年人的不当内容。避免留下个人联系方式及他人隐私。</p>')+shortcut('求瓜心愿墙','Heart','看看大家正在找什么'));
     return intro+split(box('投稿流程',`<ol class="ih-steps"><li><b>准备标题和素材</b><p>写清时间、背景与经过，附上公开来源、图片说明和相关视频。</p>${buttons(action('ih-template',glyph('PenLine')+'整理投稿文案','ih-quiet')+clip(pitchTemplate,'复制模板','ih-text'))}</li>
       <li><b>在 Telegram 找到投稿联系人</b><p>搜索用户名 <strong>@ningzhi001</strong>，核对后再发送材料。</p>${buttons(out('https://t.me/ningzhi001','联系编辑','ih-btn')+clip('@ningzhi001','复制账号'))}</li>
@@ -3986,14 +3810,13 @@ function finishLogin(message,name='demo'){
   if(route==='account'){
     parseRoute();
     if(['redeem','invite-code'].includes(q.get('tab')))$('.center-form input[name=code]')?.focus();
-  }else if(route==='following')navigate('following');
-  else navigate('account');
+  }else navigate('account');
   toast(message);
 }
 function auth(register=false,service=''){
   const passwordLabel=register?'设置密码':'密码';
   const purpose=signInActions[service];
-  const resume=purpose?'使用体验账号，继续'+purpose:route==='following'||route==='account'?'使用体验账号登录':'以体验账号进入个人中心';
+  const resume=purpose?'使用体验账号，继续'+purpose:route==='account'?'使用体验账号登录':'以体验账号进入个人中心';
   modal(register?'注册账号':purpose?'登录后即可'+purpose:'欢迎回来',`<div class="auth-tabs">${action('login-tab','登录',!register?'active':'')}${action('register-tab','注册',register?'active':'')}</div>
     <div class="password-note"><b>请妥善保管账号和密码</b>本站不支持找回或重置密码，遗忘后将无法恢复。</div>
     <form data-form="auth" data-register="${register}" novalidate autocomplete="off">
@@ -4030,28 +3853,27 @@ function submitAuth(form){
   finishLogin(register?'体验账号注册成功':'体验账号登录成功',name);
 }
 
-const messageTargets=[
-  {glyph:'MessageCircle',label:'定位回复',page:'detail',params:{id:1,comment:'team-reply'},source:'城市夜行计划：从落日到凌晨，重新发现街角的故事'},
-  {glyph:'Users',label:'查看原帖',page:'discussion',params:{id:'c3'},source:'沿着礁石海岸，遇见退潮后的微光'},
-  {glyph:'Bell',label:'查看官方公告',page:'category',params:{name:'官方信息',sub:'官方公告'},source:'社区交流公约、站点公告与使用指南'}
-];
+const messageTargets={
+  0:{glyph:'MessageCircle',label:'定位回复',page:'detail',params:{id:1,comment:'team-reply'},source:'城市夜行计划：从落日到凌晨，重新发现街角的故事'},
+  2:{glyph:'Bell',label:'查看官方公告',page:'category',params:{name:'官方信息',sub:'官方公告'},source:'社区交流公约、站点公告与使用指南'}
+};
 function markRead(i){
-  if(!isDemo()||!MESSAGES[i]||!messageVisible(i)||state.readMessages.includes(i))return;
+  if(!isDemo()||!MESSAGES[i]||state.readMessages.includes(i))return;
   state.readMessages.push(i);save('readMessages',state.readMessages);
 }
 function messageCenter(){
   if(!isDemo())return '<h1>我的消息</h1><div class="empty">暂时没有新消息</div>';
   const unreadOnly=q.get('unread')==='1',tab='messages',params={tab,...(unreadOnly?{unread:1}:{})};
   const index=q.has('message')?Number(q.get('message')):-1;
-  if(MESSAGES[index]&&messageVisible(index)){
+  if(MESSAGES[index]){
     const [type,title,body,time]=MESSAGES[index],target=messageTargets[index];
     return `<article class="message-detail">${action('back','‹ 返回消息列表','brand')}
       <div class="notice-meta"><i>${glyph(target.glyph)}</i>${type}<time>${time}</time></div><h1>${title}</h1><p>${body}</p>
-      ${index===0?sampleDeleted()?'<blockquote>原评论已删除</blockquote>':'<blockquote>我的评论：这段夜景是在什么时间拍的？想跟着你的路线走一遍。</blockquote>':index===1?'<blockquote>'+esc(COMMUNITY[2].text)+'</blockquote>':'<p>从首页发现新作品，收藏后可在「我的收藏」里找到喜欢的作品。在帖子下回复他人时，请尊重彼此的想法，友善交流。</p>'}
+      ${index===0?sampleDeleted()?'<blockquote>原评论已删除</blockquote>':'<blockquote>我的评论：这段夜景是在什么时间拍的？想跟着你的路线走一遍。</blockquote>':'<p>从首页发现新作品，收藏后可在「我的收藏」里找到喜欢的作品。在帖子下回复他人时，请尊重彼此的想法，友善交流。</p>'}
       <div class="message-source"><small>${index===2?'了解更多':'相关内容'}</small><h3>${target.source}</h3>${link(target.page,target.label+' →','btn',target.params)}</div></article>`;
   }
-  const rows=MESSAGES.map(([type,title,body,time],i)=>{
-    if(!messageVisible(i))return '';
+  const rows=messageIds.map(i=>{
+    const [type,title,body,time]=MESSAGES[i];
     const read=state.readMessages.includes(i),target=messageTargets[i];if(unreadOnly&&read)return '';
     const detail={...params,message:i};
     return `<article class="message-row"><i class="notice-meta-icon">${glyph(target.glyph)}</i><div class="grow">
@@ -4642,7 +4464,6 @@ const SERVICES=[
   ['orders','我的订单','查看充值与会员订单','orders'],
   ['history','浏览历史','最近看过的精彩，都在这里','history'],
   ['favorites','我的收藏','喜欢的内容，随时再看','service-heart'],
-  ['subscriptions','我的关注','查看关注的视频作者与社区用户','users'],
   ['messages','我的消息','互动提醒和系统通知','Bell'],
   ['purchases','我的购买','已用金币解锁的作品可以随时重看。','Bookmark'],
   ['my-community','我的社区','','MessageCircle'],
@@ -4655,7 +4476,7 @@ const SERVICES=[
   ['groups','官方吃瓜群','选择常用平台，查看群入口和交流须知。','Users'],
   ['faq','常见问题','按主题查看解答，或直接联系在线客服。','BookOpen']
 ];
-const accountGroups=[['账户与权益',['wallet','checkin','vip','orders','coupons']],['我的内容',['history','favorites','subscriptions','purchases']],['互动与创作',['messages','my-community','ai','verify']],['邀请与推广',['invite','invite-code','redeem','groups']],['帮助与服务',['support','faq']]];
+const accountGroups=[['账户与权益',['wallet','checkin','vip','orders','coupons']],['我的内容',['history','favorites','purchases']],['互动与创作',['messages','my-community','ai','verify']],['邀请与推广',['invite','invite-code','redeem','groups']],['帮助与服务',['support','faq']]];
 function centerLink(tab){
   if(tab==='support')return link('support',glyph('Headphones')+'<span>在线客服</span>','center-entry center-support');
   const [,name,,image]=SERVICES.find(s=>s[0]===tab),current=q.get('tab')===tab;
@@ -4664,7 +4485,7 @@ function centerLink(tab){
 }
 function groupedEntries(){
   return accountGroups.map(([name,keys])=>{
-    const shown=keys.filter(key=>state.mode==='web'?!['support','subscriptions'].includes(key):!['groups','vip','checkin'].includes(key));
+    const shown=keys.filter(key=>state.mode==='web'?key!=='support':!['groups','vip','checkin'].includes(key));
     return `<section class="center-section"><h3>${name}</h3>${shown.map(key=>centerLink(key)).join('')}</section>`;
   }).join('');
 }
@@ -4709,7 +4530,7 @@ function purchases(){
 }
 function myCommunity(){
   const mine=[...state.posts,...(isDemo()?mySamples:[])].filter(post=>post.author===myName());
-  return `<div class="personal-actions my-posts"><strong>我的发帖 <span>${mine.length}</span></strong>${link('download',glyph('PenLine')+' 我要发帖','btn compact',{app:'51视频',from:'community'})}</div>`+
+  return `<div class="personal-actions my-posts"><strong>我的发帖 <span>${mine.length}</span></strong></div>`+
     (mine.length?'':emptyCenter('还没有发布过动态',link('community','看看社区','brand')))+mine.map(c=>workItem(c.id,`${c.time||'12-09'} · ${totalComments(c)} 条评论 · ${c.views} 浏览`,'查看动态')).join('');
 }
 function aiGuide(){
@@ -4781,7 +4602,7 @@ function invitations(){
 }
 function communityGroups(){return [['吃瓜 QQ 群','官方 QQ 群','和大家分享新鲜事、聊热门话题。'],['官方TG群','官方 TG 群','获取社区新动态，参与话题讨论。']].map(([key,title,body])=>`<div class="center-block social-item">${glyph('Users')}<div><h3>${title}</h3><p>${body}</p></div>${action('service','查看入口','btn compact soft',`data-label="${key}"`)}</div>`).join('')+'<p class="center-note">入群后请先阅读群公告，文明交流，请勿向他人透露密码或验证码。</p>'}
 function faq(){
-  const pairs=[['密码忘记了怎么办？','本站不提供密码找回或重置功能，请妥善保管账号和密码。'],['充值后在哪里查到账情况？','打开「我的订单」核对充值状态和到账金币，余额显示在「我的钱包」中。',toSection('orders','查看我的订单')],['购买过的作品可以再看吗？','可以。在「我的购买」里选择已解锁的作品，打开即可继续观看或阅读。',toSection('purchases','查看我的购买')],['怎样使用加赠券？','在「我的卡券」点击去使用，选择符合金额要求的充值套餐，确认充值即可获得额外金币。',toSection('coupons','查看我的卡券')],['如何在社区发布动态？','打开 App 后进入社区，点击「我要发帖」。在网页的「我的社区」里可以查看自己发布的帖子。',link('download','下载 App','brand')],['签到奖励在哪里领取？','打开「每日签到」领取金币。北京时间每天零点刷新，连续签到每七天一轮，漏签后重新开始。',toSection('checkin','去签到')],['如何升级和领取每周金币？','在「每日签到」完成观看视频、评论帖子或邀请好友任务会自动获得经验。白银及以上用户每周可按等级领取一次金币，周一零点刷新。',toSection('checkin','查看每日任务')],['VIP 到期会自动续费吗？','月卡有效期为 30 天，不自动续费，手动续费从原到期日顺延。永久卡长期有效，无需续费。记录可在「我的订单」查看。',toSection('vip','查看 VIP 会员')],['如何查看他人对我的回复？','在「我的消息」点击回复提醒，即可跳转到相应的评论位置。',toSection('messages','查看我的消息')]];
+  const pairs=[['密码忘记了怎么办？','本站不提供密码找回或重置功能，请妥善保管账号和密码。'],['充值后在哪里查到账情况？','打开「我的订单」核对充值状态和到账金币，余额显示在「我的钱包」中。',toSection('orders','查看我的订单')],['购买过的作品可以再看吗？','可以。在「我的购买」里选择已解锁的作品，打开即可继续观看或阅读。',toSection('purchases','查看我的购买')],['怎样使用加赠券？','在「我的卡券」点击去使用，选择符合金额要求的充值套餐，确认充值即可获得额外金币。',toSection('coupons','查看我的卡券')],['在哪里查看我的社区动态？','在个人中心打开「我的社区」，点击已有动态即可查看详情和评论。',toSection('my-community','查看我的社区')],['签到奖励在哪里领取？','打开「每日签到」领取金币。北京时间每天零点刷新，连续签到每七天一轮，漏签后重新开始。',toSection('checkin','去签到')],['如何升级和领取每周金币？','在「每日签到」完成观看视频、评论帖子或邀请好友任务会自动获得经验。白银及以上用户每周可按等级领取一次金币，周一零点刷新。',toSection('checkin','查看每日任务')],['VIP 到期会自动续费吗？','月卡有效期为 30 天，不自动续费，手动续费从原到期日顺延。永久卡长期有效，无需续费。记录可在「我的订单」查看。',toSection('vip','查看 VIP 会员')],['如何查看他人对我的回复？','在「我的消息」点击回复提醒，即可跳转到相应的评论位置。',toSection('messages','查看我的消息')]];
   return pairs.map(([title,body,cta])=>`<details class="center-faq" name="faq"><summary>${title}${glyph('ChevronRight')}</summary><p>${body}</p>${cta||''}</details>`).join('')+`<div class="personal-actions">还有疑问？${link('support',glyph('Headphones')+' 在线客服','btn soft compact')}</div>`;
 }
 const personalPanels={checkin:membership.checkin,vip:membership.vipPage,purchases,'my-community':myCommunity,ai:aiGuide,verify:verification,coupons,redeem:()=>codePanel(true),invite:invitations,'invite-code':()=>codePanel(false),groups:communityGroups,faq};
@@ -5142,7 +4963,7 @@ function dailyBody(p,video,story){
   const [theme,note]=editorNotes[p.id];
   return `${videoDemo.markup(video)}<div class="daily-title"><h1>${esc(p.detailTitle||p.title)}</h1>
     <div class="article-meta">${link('author',avatar(p.author)+'<strong>'+esc(p.author)+'</strong>','daily-author',{name:p.author})}
-    <span>${postTime(p)} · ${p.heat.toFixed(1)}万热度</span>${followButton(p.author)}</div></div>
+    <span>${postTime(p)} · ${p.heat.toFixed(1)}万热度</span></div></div>
     ${postAd(p.id)}<details class="daily-summary"><summary><b>视频简介</b><span></span><span class="daily-preview">${esc(p.summary||p.body[1])}</span></summary>
     <div class="daily-note"><b>${esc(theme)}</b>${esc(note)}</div>${story}</details>${articleTopics(p)}`;
 }
@@ -5380,7 +5201,7 @@ function glyph(key){
 const portfolio=[
   {name:'51嗨聊',icon:'MessageCircle',theme:'chat',category:'社交互动',tagline:'遇见聊得来的同好',intro:'从感兴趣的话题进入房间，和同好一起听歌、畅聊、交换日常。',features:[['Headphones','语音房','随时加入感兴趣的房间'],['Users','兴趣圈','找到聊得来的朋友'],['Send','即时聊天','与好友分享片刻心情']]},
   {name:'51吃瓜',icon:'Flame',theme:'news',category:'热点资讯',tagline:'一站追踪热门话题',intro:'浏览当天热议，沿着事件时间线回看关键进展，和大家聊聊自己的看法。',features:[['TrendingUp','热点速览','快速浏览大家在聊什么'],['Newspaper','事件追踪','按时间了解话题进展'],['Bookmark','收藏夹','留住感兴趣的内容']]},
-  {name:'51视频',icon:'CirclePlay',theme:'watch',category:'影音社区',tagline:'每一天，都有新发现',intro:'在手机上看视频、追更新，随时记录生活，分享你的新鲜事。',features:[['Video','精选视频','随时观看原创作品'],['PenLine','社区发帖','发布文字、图片和视频'],['Bell','关注动态','及时收到作者的新消息']]}
+  {name:'51视频',icon:'CirclePlay',theme:'watch',category:'影音社区',tagline:'每一天，都有新发现',intro:'在手机上看视频、追更新，随时记录生活，分享你的新鲜事。',features:[['Video','精选视频','随时观看原创作品'],['MessageCircle','社区互动','参与讨论，交流看法'],['Bell','消息提醒','及时查看评论回复']]}
 ];
 const productMark=p=>`<span class="product-mark ${p.theme}">${glyph(p.icon)}<b>51</b></span>`;
 function products(){
@@ -5392,17 +5213,17 @@ function products(){
       ${link('download','查看应用 '+glyph('ArrowUpRight'),'btn',{app:p.name,from:'products'})}</article>`).join('')}</div></main>`;
 }
 function download(){
-  const p=portfolio.find(v=>v.name===q.get('app'))||portfolio[2],posting=q.get('from')==='community',ai=q.get('from')==='ai',verify=q.get('from')==='verify';
+  const p=portfolio.find(v=>v.name===q.get('app'))||portfolio[2],ai=q.get('from')==='ai',verify=q.get('from')==='verify';
   return `<main class="main download-main ${p.theme}"><div class="breadcrumb">${action('back','‹ 返回','text-btn')}　/　应用下载</div>
-    <section class="download-body">${productMark(p)}<h1>${p.name} App</h1><h2>${posting?'在 App 里发布你的第一条动态':ai?'在 51视频 App 体验 AI 创作':verify?'在 App 申请博主认证':p.tagline}</h2>
-    <p>${posting?'打开 App 后进入「社区」，点击「＋」即可分享文字、图片或视频。':verify?'打开 App 后前往「我的」→「在线客服」，提交博主认证申请。':ai?'打开 App 后进入「个人中心」中的「我的 AI」，开始创作短片或漫剧。':p.intro}</p>
+    <section class="download-body">${productMark(p)}<h1>${p.name} App</h1><h2>${ai?'在 51视频 App 体验 AI 创作':verify?'在 App 申请博主认证':p.tagline}</h2>
+    <p>${verify?'打开 App 后前往「我的」→「在线客服」，提交博主认证申请。':ai?'打开 App 后进入「个人中心」中的「我的 AI」，开始创作短片或漫剧。':p.intro}</p>
     <div class="platforms">${['Android','iOS'].map(os=>action('install',glyph(os==='iOS'?'Smartphone':'Download')+os+' 版下载','btn',`data-os="${os}" data-app="${p.name}"`)).join('')}</div>
     <div class="app-benefits">${p.features.map(([i,n,d])=>`<div>${glyph(i)}<strong>${n}</strong><small>${d}</small></div>`).join('')}</div>
-    ${ai?toSection('ai','返回我的 AI','text-btn'):posting?link('community','返回社区','text-btn'):link('products','浏览更多应用','text-btn')}</section></main>`;
+    ${ai?toSection('ai','返回我的 AI','text-btn'):link('products','浏览更多应用','text-btn')}</section></main>`;
 }
 const notices=[
-  ['社区发帖入口调整通知','社区发帖已移至 51视频 App。网页版和 H5 仍可查看动态、点赞和发表评论。','打开 App 后进入社区并点击「＋」，选择文字、图片或视频即可发布。'],
-  ['如何查看已关注的作者','在帖子或动态中点击「关注」，就能在个人中心找到喜欢的作者。','点击个人中心的「我的关注」，可以按视频作者和社区用户分别查看。'],
+  ['社区互动指南','在社区里可以按话题浏览动态，也可以选择只看文字、图片或视频。','点击动态查看全文，和大家交流看法。喜欢的动态可以收藏，稍后再看。'],
+  ['如何整理收藏夹','在个人中心打开「我的收藏」，新建收藏夹，为喜欢的作品分组。','点击「批量管理」，选中作品后即可移动到指定收藏夹。'],
   ['每日推荐栏目更新说明','每天为你选出十条值得看的作品，每一条都附有编辑推荐理由。','从首页进入「每日推荐」，按喜好挑选今天的内容。'],
   ['实时热点与榜单的区别','实时热点展示近一小时热度上升的帖子，榜单展示按日、周或月统计的作品热度。','点击热点标题可直接查看帖子详情，在榜单内可以切换日榜、周榜、月榜并选择时间。'],
   ['收藏与浏览记录使用说明','在帖子详情点击收藏，即可在个人中心找回喜欢的作品。','浏览历史支持按日期查看，清空记录不会影响已经收藏的作品。'],
@@ -5419,13 +5240,11 @@ function official(){
   if(wall.active())return wall.page();
   if(infoHub.active())return infoHub.page(sub);
   const id=route==='notice'?Number(q.get('id')):undefined;
-  const entries=notices.slice();
-  if(state.mode==='web')entries[1]=['如何整理收藏夹','在个人中心打开「我的收藏」，新建收藏夹，为喜欢的作品分组。','点击「批量管理」，选中作品后即可移动到指定收藏夹。'];
-  const article=entries[id];
+  const article=notices[id];
   return `${categoryNav()}<main class="main official-main">${article?`<div class="breadcrumb">${link('category','‹ 官方公告','brand',noticeParams)}</div><article class="panel article"><h1>${esc(route==='notice'?article[0]:sub)}</h1>
     <div class="article-meta"><span>51视频官方</span>${identity('51视频官方')}<time>12-${String(12-id).padStart(2,'0')}</time></div><div class="article-copy"><p>${article[1]}</p><p>${article[2]}</p></div>
-    <div>${id===9?infoHub.go('回家的路','查看找回方式','btn soft'):id===1?(state.mode==='h5'?link('account','我的关注','btn soft',{tab:'subscriptions'}):link('account','我的收藏','btn soft',{tab:'favorites'})):id===6?infoHub.go('求瓜投稿','查看投稿方式','btn soft'):id===0?link('download','下载 App','btn soft',{from:'community'}):link('home','返回首页','btn soft')}</div></article>`:
-    `<div class="section-heading between"><h1>官方公告</h1><small class="muted">共 ${entries.length} 条</small></div><div class="notice-list">${entries.map(([title],i)=>link('notice',`${glyph('Bell')}<strong>${title}</strong><time>12-${String(12-i).padStart(2,'0')}</time>${glyph('ChevronRight')}`,'notice-link',{id:i})).join('')}</div>`}</main>`;
+    <div>${id===9?infoHub.go('回家的路','查看找回方式','btn soft'):id===1?link('account','我的收藏','btn soft',{tab:'favorites'}):id===6?infoHub.go('求瓜投稿','查看投稿方式','btn soft'):id===0?link('community','浏览社区','btn soft'):link('home','返回首页','btn soft')}</div></article>`:
+    `<div class="section-heading between"><h1>官方公告</h1><small class="muted">共 ${notices.length} 条</small></div><div class="notice-list">${notices.map(([title],i)=>link('notice',`${glyph('Bell')}<strong>${title}</strong><time>12-${String(12-i).padStart(2,'0')}</time>${glyph('ChevronRight')}`,'notice-link',{id:i})).join('')}</div>`}</main>`;
 }
 function postAd(i,extra='feed-ad single-ad'){
   const p=portfolio[i%portfolio.length];
@@ -5443,7 +5262,7 @@ function footerAds(){
   }).join('')}</div></section>`).join('')}</section>`;
 }
 
-const titles={discover:'发现',support:'在线客服',following:'关注',home:'首页',ranking:'热度榜单',detail:'帖子详情',author:'作者主页',community:'社区',discussion:'社区详情',acg:'ACG',account:'个人中心',search:'搜索',book:'作品详情',reader:'阅读',products:'精品导航',download:'下载 App',notice:'官方公告'};
+const titles={discover:'发现',support:'在线客服',home:'首页',ranking:'热度榜单',detail:'帖子详情',author:'作者主页',community:'社区',discussion:'社区详情',acg:'ACG',account:'个人中心',search:'搜索',book:'作品详情',reader:'阅读',products:'精品导航',download:'下载 App',notice:'官方公告'};
 function pageLabel(){
   if(dailyDetail())return '视频详情';
   if(eventHub.active())return eventHub.title();
@@ -5472,7 +5291,7 @@ function header(){
     return `<header class="mobile-header"><div class="mobile-default">${action('back','‹ 返回','back-btn')}<h2>${title}</h2>${link('home','首页','home-btn')}</div>
       <div class="mobile-compact">${goBack}${drawerButton}${brand}${searchButton}${me}</div></header>`;
   }
-  const links=NAV.map(d=>`<div class="nav-item">${link(d.page,esc(d.name)+(d.items?icon('down'):''),'nav-link'+(isNavActive(d)?' active':''),navParams(d))}${d.items?`<div class="nav-menu">${d.items.map(sub=>link(d.page,esc(sub),'',navParams(d,sub))).join('')}</div>`:''}</div>`).join('');
+  const links=NAV.map(d=>link(d.page,esc(d.name),'nav-link'+(isNavActive(d)?' active':''),navParams(d))).join('');
   return `<header class="compact-header"><div class="compact-inner">${logo}<nav aria-label="快捷分类">${links}</nav>${searchBox}${me}</div></header>`;
 }
 function historyTool(){
@@ -5534,7 +5353,7 @@ function sizePreview(){
 addEventListener('resize',()=>{sizePreview();syncNavigation()});
 const pairedSize=new ResizeObserver(entries=>{
   for(const {target,borderBoxSize} of entries){
-    const next=target.nextElementSibling?.matches('.suggestions')?target.nextElementSibling.nextElementSibling:target.nextElementSibling;
+    const next=target.nextElementSibling;
     if(next?.matches('.paired,.feed-ad:not(.single-ad)'))next.style.height=(borderBoxSize?.[0]?.blockSize??target.offsetHeight)+'px';
   }
 });
@@ -5542,7 +5361,7 @@ function pairAds(){
   pairedSize.disconnect();
   // The compact list rows have variable heights, including when text wraps on H5.
   for(const spot of document.querySelectorAll('.paired,.feed-ad:not(.single-ad)')){
-    const prev=spot.previousElementSibling?.matches('.suggestions')?spot.previousElementSibling.previousElementSibling:spot.previousElementSibling;
+    const prev=spot.previousElementSibling;
     if(prev){spot.style.height=prev.offsetHeight+'px';pairedSize.observe(prev,{box:'border-box'})}
   }
 }
@@ -5554,7 +5373,7 @@ for(const [name,sections] of channelLists){
   }
   $('#page-jump').append(group);
 }
-const routeViews={discover,support,following,home,category:home,ranking,detail,author,community,discussion,acg,account,search,book,reader,products,download,notice:official};
+const routeViews={discover,support,home,category:home,ranking,detail,author,community,discussion,acg,account,search,book,reader,products,download,notice:official};
 const jumps={account:'account',detail:'detail?id=1',discussion:'discussion?id=c2',notice:'category?name=官方信息&sub=官方公告',reader:'acg',book:'acg'};
 function render(preserve=false){
   hideHotTip();
@@ -5587,8 +5406,6 @@ function render(preserve=false){
     const name=q.get('name'),sub=q.get('sub');
     quick.value='category?name='+name+(channelLists.get(name).has(sub)?'&sub='+sub:'');
   }
-  const followingOption=quick.querySelector('option[value="following"]');
-  followingOption.hidden=followingOption.disabled=!phone;
   const groupOption=quick.querySelector('option[value="account?tab=groups"]');
   groupOption.hidden=groupOption.disabled=phone;
   if(missing)quick.value={book:'book?id=missing',chapter:'reader?id=0&chapter=999',post:q.get('id')==='offline'?'detail?id=offline':'detail?id=deleted',discussion:'discussion?id=missing',author:'author?name=已注销用户'}[missing];
@@ -5602,7 +5419,6 @@ function render(preserve=false){
   videoDemo.sync();
   if(videoDemo.preset()&&!missing)quick.value='detail?id=1&fault=1';
   if(!missing)growth.focusTask(!preserve);
-  if(route==='following')scrollCreators();
   pairAds();if(wall.active()&&!preserve)wall.onEntry();if(preserve)scrollToY(y);syncNavigation();
 }
 function returnFromPage(){
