@@ -1760,9 +1760,23 @@ body.h5 .comments-open .comment-form .btn{min-height:38px;padding:6px 10px;white
 body.h5 .avatar-access{gap:4px}
 body.h5 .avatar-access .account-circle{width:34px;height:34px}
 body.h5 .message-shortcut{width:32px;height:34px;background:transparent;color:#244c48}
-body.h5 .mobile-compact{gap:6px}
-body.h5 .mobile-compact .mobile-search{gap:4px;padding:0 5px;white-space:nowrap}
-body.h5 .mobile-default .mobile-search span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* One stable brand and search row above the channel cover. */
+body.h5 #app:has(>.browse-header){--phone-header-height:54px}
+body.h5 .mobile-header:is(.browse-header,.search-header,.condensed){padding:6px 10px;gap:7px}
+body.h5 .mobile-header :is(.browse-row,.mobile-compact){gap:7px}
+body.h5 .mobile-header .logo{color:#153e3a;flex:none;min-height:40px;font-size:15px;gap:3px;letter-spacing:-.3px}
+body.h5 .mobile-header .logo b{color:var(--brand);font-size:24px;letter-spacing:-1px}
+body.h5 .mobile-header :is(.menu-btn,.icon-back){display:grid;place-items:center;flex:none;min-width:0;width:32px;min-height:40px;padding:0;color:#254542}
+body.h5 .mobile-header .icon-back{width:28px;margin-right:-4px}
+body.h5 .icon-back .glyph{transform:rotate(180deg)}
+body.h5 .mobile-header :is(.menu-btn,.icon-back) .glyph{width:21px;height:21px}
+body.h5 .mobile-header .mobile-search{gap:6px;margin-left:3px;padding:0 12px;justify-content:flex-start;white-space:nowrap;container-type:inline-size}
+body.h5 .mobile-search .glyph{width:16px;height:16px}
+body.h5 .mobile-search i{font-style:normal}
+@container (max-width:126px){body.h5 .mobile-search i{display:none}}
+body.h5 .mobile-header .account-circle{flex:none}
+body.h5 .search-header .header-search input{text-overflow:ellipsis}
+body.h5 .search-header .header-search .btn{flex:none;white-space:nowrap}
 .main-tabs{border-top:1px solid #e5edeb;padding:5px 6px calc(5px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px #072d2b06;background:#fff}
 .main-tabs a{min-height:48px;flex:1;flex-direction:column;gap:3px;font-size:11px;color:#65757b}
 .main-tabs .glyph{width:21px;height:21px}
@@ -1770,6 +1784,23 @@ body.h5 .mobile-default .mobile-search span{overflow:hidden;text-overflow:ellips
 .main-tabs [aria-current] .glyph{fill:#d7f4ea}
 body.h5 #app.has-bottom{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 body.h5 #app-scroll:has(.has-bottom)~#phone-tools{bottom:calc(78px + env(safe-area-inset-bottom))}
+/* The bottom bar never intercepts taps when folded. Home promotions stay anchored. */
+body.h5 #phone-bar.tabs-away:not(:has(:focus-visible)){pointer-events:none}
+body.h5 #phone-bar.tabs-away:not(:has(:focus-visible)) .main-tabs{transform:translateY(calc(100% + 8px))}
+body.h5 #phone-bar.tabs-away:not(:has(:focus-visible))+#phone-tools:not(:has(.home-download)){transform:translateY(60px)}
+@media(prefers-reduced-motion:no-preference){
+  body.h5 .main-tabs,body.h5 #phone-bar:has(.main-tabs)+#phone-tools{transition:transform .2s ease-out}
+}
+/* On short screens keep both promotion slots clear of the date and channel controls. */
+@media(max-height:750px){
+  body.h5 #app-scroll:has(.quick-discovery)~#phone-tools:not(.show):not(:has(.home-download)) .phone-tool:not(.home-download){display:none}
+}
+@media(max-height:640px){
+  body.h5 #app:has(.quick-discovery) .mobile-banner{height:104px}
+  body.h5 #app-scroll:has(.quick-discovery)~#phone-tools{bottom:calc(68px + env(safe-area-inset-bottom))}
+  body.h5 #app-scroll:has(.quick-discovery)~#phone-tools:not(.show):not(:has(.home-download)){flex-direction:row-reverse;align-items:center;gap:10px}
+  body.h5 #app-scroll:has(.quick-discovery)~#phone-tools:not(.show):not(:has(.home-download)) .chat-promo{z-index:1}
+}
 .explore{display:grid;gap:16px;align-items:start}
 .explore h1{font-size:22px;margin-bottom:12px}
 .explore h2{font-size:17px}
@@ -1791,7 +1822,7 @@ body.h5 .explore-grid a,body.h5 .explore-groups nav{font-size:12px}
 body.h5 .explore-groups>div{gap:10px}
 body.h5 .explore-groups nav{gap:10px}
 body.h5 #viewport:has(.phone-spot) .explore-groups{padding-right:36px}
-@media(max-width:359px){body.h5 .mobile-compact .logo span,body.h5 .mobile-compact .mobile-search .glyph{display:none}body.h5 .quick-discovery a{font-size:12px}}
+@media(max-width:359px){body.h5 .mobile-header:is(.browse-header,.search-header,.condensed){padding-inline:7px;gap:4px}body.h5 .mobile-header :is(.browse-row,.mobile-compact){gap:4px}body.h5 .mobile-header .mobile-search{padding-inline:8px;gap:4px}body.h5 .search-header .header-search{gap:4px;padding-left:7px}body.h5 .search-header .header-search .btn{padding-inline:8px}body.h5 .quick-discovery a{font-size:12px}}
 @media(max-width:1100px){body:not(.h5) .compact-inner{padding-inline:8px;gap:6px}body:not(.h5) .compact-inner .avatar-access{gap:3px}body:not(.h5) .compact-inner .message-shortcut{width:28px;height:28px}body:not(.h5) .compact-inner .header-search{width:126px}}
 /* Collection controls and watching history */
 .record-cover{position:relative;display:block;overflow:hidden;border-radius:7px;flex:none}
@@ -3100,8 +3131,7 @@ function mobileDiscovery(){
     const active=page===route&&(page!=='category'||q.get('name')==='每日推荐');
     return `<a href="${href(page,params)}"${active?' class="active" aria-current="page"':''}>${label}</a>`;
   });
-  const banner=['home','following'].includes(route)?mobileBanner():'';
-  return `${banner}<nav aria-label="首页导航" class="quick-discovery">${links.join('')}</nav>`;
+  return `${mobileBanner()}<nav aria-label="首页导航" class="quick-discovery">${links.join('')}</nav>`;
 }
 function phoneSpot(){
   if(phoneSpotHidden)return '';
@@ -5361,13 +5391,20 @@ function header(){
   const logo=link('home','<b>51</b><span>视频</span>','logo');
   const showAccount=state.login&&!guestAccount();
   const me=showAccount?avatarAccess():action('auth',icon('user'),'account-circle','aria-label="登录 / 注册" title="登录 / 注册"');
-  const menu=action('drawer',glyph('Menu')+'分类','class-menu','aria-label="打开侧边导航"');
   const keyword=route==='search'?esc(q.get('q')||''):'';
   const phone=state.mode==='h5',discover=route==='search'&&!q.get('q')&&!q.has('trends');
   const searchBox=`<form class="header-search" data-form="search">${icon('search')}<input type="search" name="keyword" enterkeyhint="search" autocomplete="off" placeholder="搜索你感兴趣的内容" aria-label="搜索你感兴趣的内容" value="${keyword}"><button class="btn" type="submit">搜索</button>${phone||discover?'':'<div class="search-popover" hidden></div>'}</form>`;
-  if(phone&&route==='search'&&!isTrendPage())return `<header class="mobile-header search-header">${keyword?action('drawer',icon('menu'),'menu-btn','aria-label="打开侧边导航"'):action('back','‹','back-btn','aria-label="返回"')}${searchBox}${keyword?me:''}</header>`;
-  if(state.mode==='h5')return `<header class="mobile-header"><div class="mobile-default">${back?action('back','‹ 返回','back-btn'):action('drawer',icon('menu'),'menu-btn','aria-label="打开侧边导航"')}${back?`<h2>${route==='account'&&q.get('tab')==='messages'&&q.has('message')?'消息详情':esc(pageLabel())}</h2>`:action('search',icon('search')+'<span>搜索你感兴趣的内容</span>','mobile-search','aria-label="搜索内容"')}${back?link('home','首页','home-btn'):me}</div>
-    <div class="mobile-compact">${back?action('back','‹','back-btn','aria-label="返回"'):''}${logo}${menu}${action('search',glyph('Search')+'搜索','mobile-search','aria-label="搜索内容"')}${me}</div></header>`;
+  if(phone){
+    const brand=`<a class="logo" href="${href('home')}" aria-label="51视频首页"><b>51</b><span>视频</span></a>`;
+    const drawerButton=action('drawer',glyph('Menu'),'menu-btn','aria-label="打开侧边导航"');
+    const goBack=action('back',glyph('ChevronRight'),'back-btn icon-back','aria-label="返回"');
+    if(route==='search'&&!isTrendPage())return `<header class="mobile-header search-header">${keyword?drawerButton:goBack}${brand}${searchBox}${keyword?me:''}</header>`;
+    const searchButton=action('search',glyph('Search')+'<span>搜索<i>感兴趣的内容</i></span>','mobile-search','aria-label="搜索内容"');
+    if(!back||homeChannel())return `<header class="mobile-header browse-header"><div class="mobile-default browse-row">${back?goBack:''}${drawerButton}${brand}${searchButton}${me}</div></header>`;
+    const title=route==='account'&&q.get('tab')==='messages'&&q.has('message')?'消息详情':esc(pageLabel());
+    return `<header class="mobile-header"><div class="mobile-default">${action('back','‹ 返回','back-btn')}<h2>${title}</h2>${link('home','首页','home-btn')}</div>
+      <div class="mobile-compact">${goBack}${drawerButton}${brand}${searchButton}${me}</div></header>`;
+  }
   const links=NAV.map(d=>`<div class="nav-item">${link(d.page,esc(d.name)+(d.items?icon('down'):''),'nav-link'+(isNavActive(d)?' active':''),navParams(d))}${d.items?`<div class="nav-menu">${d.items.map(sub=>link(d.page,esc(sub),'',navParams(d,sub))).join('')}</div>`:''}</div>`).join('');
   if(dailyDetail()||route==='support'||unavailable()||wall.active()||infoHub.active())return `<header class="compact-header wish-header"><div class="compact-inner">${logo}<nav aria-label="快捷分类">${links}</nav>${searchBox}${me}</div></header>`;
   return `<header class="site-hero">${bannerArt(false)}<div class="hero-top">${searchBox}<div class="account-entry">${me}</div></div></header>
@@ -5403,13 +5440,33 @@ function tools(phone=false){
   if(phone)return (route==='detail'?action('feedback',icon('comment'),'phone-tool','aria-label="反馈"'):'')+(downloadBtn&&!isOfficial()?phoneSpot():'')+downloadBtn+top;
   return `<aside class="fixed-tools${wall.active()?' wish-tools':''}">${isOfficial()?'':action('ad','<small>广告</small><strong>品牌推广位</strong>','floating-ad')}${historyTool()}${action('feedback',glyph('MessageCircle')+'<span>反馈</span>','tool-button feedback-tool','aria-label="问题反馈"')}${downloadBtn}${top}${wall.active()?wall.fab():''}</aside>`;
 }
+// The channel strip stays pinned. Move only the main destinations out of the reading area.
+let tabAnchor=0;
+function syncChannelTabs(y,coverHeight){
+  const bar=$('#phone-bar'),scroller=$('#app-scroll');
+  const away=bar.classList.contains('tabs-away');
+  if(y<coverHeight||y+scroller.clientHeight>=scroller.scrollHeight-2){
+    bar.classList.remove('tabs-away');tabAnchor=y;return;
+  }
+  tabAnchor=away?Math.max(y,tabAnchor):Math.min(y,tabAnchor);
+  if(away?tabAnchor-y>=14:y-tabAnchor>=26){
+    bar.classList.toggle('tabs-away',!away);tabAnchor=y;
+  }
+}
 function syncNavigation(){
   const phone=state.mode==='h5';
   if(phone){
     if(wall.active())wall.placeFab();
     if(infoHub.active())infoHub.placeTools();
     const threshold=$('.mobile-banner')?.offsetHeight||60,y=scrollYNow();
-    $('.mobile-header')?.classList.toggle('condensed',route==='ranking'||isTrendPage()||(route!=='account'&&y>=threshold));
+    const head=$('.mobile-header'),row=head?.querySelector('.browse-row');
+    const compact=route==='ranking'||isTrendPage()||(route!=='account'&&y>=threshold);
+    head?.classList.toggle('condensed',compact);
+    if(row){
+      row.classList.toggle('mobile-compact',compact);
+      row.classList.toggle('mobile-default',!compact);
+    }
+    if(homeChannel())syncChannelTabs(y,threshold);
     const commentsRect=$('#comments')?.getBoundingClientRect(),bounds=$('#app-scroll').getBoundingClientRect();
     const video=$('#demo-player')?.getBoundingClientRect(),tools=$('#phone-tools').getBoundingClientRect();
     $('#phone-tools').classList.toggle('over-player',!!video&&video.top<tools.bottom&&video.bottom>tools.top);
@@ -5477,6 +5534,9 @@ function render(preserve=false){
     if(strip&&strip.scrollWidth>strip.clientWidth){
       strip.scrollLeft=active.getBoundingClientRect().left-strip.getBoundingClientRect().left-(strip.clientWidth-active.offsetWidth)/2;
     }
+  }
+  if(!preserve||!phone||!homeChannel()){
+    $('#phone-bar').classList.remove('tabs-away');tabAnchor=0;
   }
   $('#phone-bar').innerHTML=article&&phone?`<nav class="phone-actions" aria-label="帖子互动">${actionButtons(currentPost())}</nav>`:tabs?mainTabs():'';
   $('#phone-tools').innerHTML=phone&&!help&&route!=='account'?tools(true):'';
