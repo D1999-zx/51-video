@@ -1355,7 +1355,7 @@ body.h5 #app-scroll:has([data-route=account] .message-row,[data-route=account] .
 /* Member navigation */
 .account-layout{align-items:start}.account-content,.account-nav{min-width:0}.account-content{overflow-wrap:anywhere}
 body:not(.h5) .account-nav{position:sticky;top:var(--rail-top);max-height:calc(100dvh / var(--preview-scale,1) - var(--rail-top) - 14px);min-height:308px;gap:10px;padding:12px}
-.center-owner{display:flex;align-items:center;gap:10px;padding:4px 2px}.center-owner>div{min-width:0;line-height:1.4}.center-owner strong{font-size:14px;display:block;white-space:nowrap}.center-owner small{display:block;margin-top:2px;color:var(--muted);font-size:11px;white-space:nowrap}.center-owner .self-avatar{padding:0;flex:none}
+.center-owner{display:flex;align-items:center;gap:10px;padding:4px 2px}.center-owner>div{min-width:0;line-height:1.4}.center-owner strong{font-size:14px;display:block;white-space:normal;overflow-wrap:anywhere}.center-owner small{display:block;margin-top:2px;color:var(--muted);font-size:11px;white-space:nowrap}.center-owner .self-avatar{padding:0;flex:none}
 body .account-nav a.center-support{display:flex;flex-direction:row;flex:none;gap:6px;min-height:40px;justify-content:center;align-items:center;background:#e9f8f4;padding:8px 6px;color:#007862;white-space:nowrap;line-height:20px;font-size:14px;font-weight:600;border-radius:9px;float:none;margin:0}
 .account-nav .center-support .glyph{width:18px;height:18px}.account-nav .center-support .glyph:last-child{width:14px}.account-nav a.center-support:hover{background:#cef3e8}
 body:not(.h5) .account-nav nav{position:relative;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d3e2df transparent;gap:0}
@@ -1660,6 +1660,7 @@ body.h5 #phone-tools.over-player>*{visibility:hidden}
       </optgroup>
       <optgroup label="内容异常状态">
         <option value="detail?id=1&fault=1">视频线路故障</option>
+        <option value="book?id=missing">作品已下架</option><option value="reader?id=0&chapter=999">章节不存在</option>
         <option value="detail?id=deleted">帖子已删除</option><option value="detail?id=offline">帖子已下架</option>
         <option value="discussion?id=missing">动态不存在</option><option value="author?name=已注销用户">作者不存在</option>
       </optgroup>
@@ -1679,10 +1680,42 @@ window.DESIGN_ASSETS = {"home":{"img":"data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ
 const A=window.DESIGN_ASSETS;
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem('51-demo-'+key))??fallback}catch{return fallback}};
-const save=(key,value)=>{try{localStorage.setItem('51-demo-'+key,JSON.stringify(value))}catch{}};
+// Demo account keeps its historical keys. New registrations live in this tab only.
+const sharedKeys=new Set(['mode','login','comments','sampleCommentDeleted','official-events-v1']);
+const sessionProfiles=new Map();
+let identityKey='guest';
+function storedKey(key){return '51-demo-'+(identityKey==='guest'&&!sharedKeys.has(key)?'guest-':'')+key}
+function read(key,fallback){
+  try{
+    const profile=sessionProfiles.get(identityKey);
+    const raw=profile&&!sharedKeys.has(key)?profile.values.get(key):localStorage.getItem(storedKey(key));
+    return raw?JSON.parse(raw)??fallback:fallback;
+  }catch{return fallback}
+}
+function save(key,value){
+  try{
+    const profile=sessionProfiles.get(identityKey),json=JSON.stringify(value);
+    if(profile&&!sharedKeys.has(key))profile.values.set(key,json);
+    else localStorage.setItem(storedKey(key),json);
+    return true;
+  }catch{return false}
+}
+const isDemo=()=>identityKey==='demo';
+const myName=()=>isDemo()?'星河漫游者':sessionProfiles.get(identityKey)?.name||'游客';
+const memberId=()=>isDemo()?'51008628':sessionProfiles.get(identityKey)?.id;
+function personalState(){
+  const fields={historyDates:{},likes:[],favorites:[],subscriptions:[],comments:[],posts:[],history:[],searches:isDemo()?['城市夜行','原创混剪','AI短剧']:[],balance:isDemo()?12580:0,orders:[],readMessages:[]};
+  return {...Object.fromEntries(Object.entries(fields).map(([key,value])=>[key,read(key,value)])),login:identityKey!=='guest',plan:1,pay:'支付宝',coupon:''};
+}
+if(read('login',false))identityKey='demo';
 const requestedMode=new URLSearchParams(location.search).get('view');
-const state={mode:['web','h5'].includes(requestedMode)?requestedMode:read('mode',innerWidth<=600?'h5':'web'),historyDates:read('historyDates',{}),login:read('login',false),likes:read('likes',[]),favorites:read('favorites',[]),subscriptions:read('subscriptions',[]),comments:read('comments',[]),posts:read('posts',[]),history:read('history',[]),searches:read('searches',['城市夜行','原创混剪','AI短剧']),balance:read('balance',12580),orders:read('orders',[]),readMessages:read('readMessages',[]),plan:1,pay:'支付宝',hotBatch:0,sort:'最新',communitySort:'最新',communityType:'全部',commentSort:'最热',bookFont:19,night:false};
+const state={mode:['web','h5'].includes(requestedMode)?requestedMode:read('mode',innerWidth<=600?'h5':'web'),...personalState(),hotBatch:0,sort:'最新',communitySort:'最新',communityType:'全部',commentSort:'最热',bookFont:19,night:false};
+function switchAccount(key){
+  identityKey=key;
+  Object.assign(state,personalState());initLibrary();creatorPage=1;
+  supportLog=read('supportLog',[]);supportDraft='';pendingReplies=0;
+  wall.reloadUser();eventHub.reloadUser();
+}
 const iconAssets={search:A.home.imgGroup8,user:A.home.imgGroup9,down:A.home.imgGroup10,home:A.home.imgGroup2,app:A.home.imgGroup3,gift:A.home.imgGroup4,people:A.home.imgGroup5,arrow:A.home.imgGroup6,up:A.home.imgGroup7,play:A.home.imgGroup1,comment:A.actions.imgGroup1,commentDark:A.home.imgGroup,'service-heart':A.account.imgHeart,like:A.actions.imgGroup,heart:A.actions.imgGroup2,share:A.actions.imgGroup3,wallet:A.account.imgWallet,orders:A.account.imgOrders,history:A.account.imgHistory,users:A.account.imgUsers,bell:A.account.imgBell,menu:A.mobilehome.imgFrame,eye:A.acg.imgFrame};
 const icon=(name,cls='')=>`<img class="ico ${cls}" src="${iconAssets[name]||iconAssets.arrow}" alt="" aria-hidden="true">`;
 const href=(page,params={})=>{
@@ -1694,7 +1727,7 @@ const link=(page,label,cls='',params={})=>`<a class="${cls}" href="${href(page,p
 const action=(key,label,cls='',extra='')=>`<button type="button" data-action="${key}" class="${cls}" ${extra}>${label}</button>`;
 const chip=text=>`<span class="chip">${esc(text)}</span>`;
 const avatar=(name,cls='')=>`<span class="avatar ${cls}">${esc(name?.[0]||'星')}</span>`;
-const selfAvatar=(buttonClass='',size='')=>action('account',avatar('星',size),'self-avatar '+buttonClass,'aria-label="个人中心" title="个人中心"');
+const selfAvatar=(buttonClass='',size='')=>action('account',avatar(myName(),size),'self-avatar '+buttonClass,'aria-label="个人中心" title="个人中心"');
 const fmt=n=>Number(n).toLocaleString('en-US');
 const DEFAULT_PAGE='home';
 let route=DEFAULT_PAGE,q=new URLSearchParams(),modalType='',lastFocus=null,toastTimer;
@@ -1715,32 +1748,56 @@ const MESSAGES=[['互动消息','光影记录员回复了你的评论','我们�
 function currentPost(){
   const id=q.get('id')??'1';
   const p=POSTS.find(x=>String(x.id)===id);
-  return p?contextualPost(p,q.get('channel'),q.get('sub')):null;
+  return p||null;
 }
-function unread(){return MESSAGES.length-state.readMessages.length}
+function unread(){return isDemo()?MESSAGES.length-state.readMessages.length:0}
 function navParams(d,sub){return d.page==='acg'?{type:sub||'小说'}:d.page==='category'?{name:d.name,...(sub?{sub}: {})}: {}}
 function isNavActive(d){return (route==='discussion'&&d.page==='community')||(route==='notice'&&d.name==='官方信息')||(route===d.page&&(!['category','acg'].includes(route)||route==='acg'||q.get('name')===d.name))||(d.name==='首页'&&['detail','author','account','search'].includes(route))||(d.name==='ACG'&&['book','reader'].includes(route))}
 function footer(){let links=['商务合作','往期内容','常见问题','求瓜投稿','回家的路','最新地址','加入我们','关于我们'];return `<footer class="site-footer"><div class="footer-inner"><div class="quick-links">${link('home',icon('home')+'视频首页')}${action('download',icon('app')+'官方 App')}${link('products',icon('gift')+'精品导航')}${action('service',icon('people')+'吃瓜 QQ 群','','data-label="吃瓜 QQ 群"')}</div><div class="footer-about"><div><h3>51视频 · 看片吃瓜，发现更多精彩</h3><p>51视频一直致力于为广大瓜友提供优质内容，<br>欢迎分享给你的小伙伴们。</p><p class="domain">牢记永久域名 51sptv.com · 访问异常时${infoHub.go('最新地址','查看最新地址','info-domain')}</p></div><div><strong class="small">服务与站点</strong><div class="service-links">${links.map(t=>t==='往期内容'?link('ranking','往期内容'+icon('arrow'),'',{period:'day',date:dayOffset(beijingTime().slice(0,10),-1)}):action('service',esc(t)+icon('arrow'),'','data-label="'+t+'"')).join('')}</div></div></div><div class="socials">${[[A.home.imgTg,'官方TG群'],[A.home.img3,'官方推特'],[A.home.imgGitHub,'GitHub'],[A.home.img4,'邮箱']].map(([src,label])=>action('service',`<img src="${src}" alt=""><span>${label}</span>`,'',`data-label="${label}"`)).join('')}</div><div class="legal"><div class="legal-links">${['用户协议','隐私政策','DMCA','2257 合规声明'].map((t,i)=>(i?' · ':'')+action('service',t,'',`data-label="${t}"`)).join('')}</div>Copyright © 2026 51视频网 | All Rights Reserved.<br>Powered by 51sptv.com</div></div></footer>`;}
-function pagination(total=2,page=Number(q.get('page'))||1){const max=Math.min(total,3);return `<div class="pagination">${action('page','上一页','','data-page="'+(page-1)+'" '+(page<=1?'disabled':''))}${Array.from({length:max},(_,i)=>action('page',String(i+1),page===i+1?'active':'',`data-page="${i+1}" aria-label="第 ${i+1} 页" ${page===i+1?'aria-current="page"':''}`)).join('')}${total>3?'<span class="muted">…</span>'+action('page',total,page===total?'active':'',`data-page="${total}"`):''}${action('page','下一页 →','','data-page="'+(page+1)+'" '+(page>=total?'disabled':''))}</div>`;}
+function pagination(total=2,page=Number(q.get('page'))||1){
+  if(total<=1)return '';
+  const current=Math.min(total,Math.max(1,Math.floor(page)));
+  const turn=(n,label,disabled)=>action('page',label,'','data-page="'+n+'" '+(disabled?'disabled':''));
+  const first=Math.max(1,Math.min(current-1,total-2));
+  const numbers=[...new Set([1,first,first+1,Math.min(total,first+2),total])];
+  const buttons=numbers.map((n,i)=>{
+    const gap=n-numbers[i-1]>1?'<span class="muted">…</span>':'';
+    return gap+action('page',String(n),current===n?'active':'',`data-page="${n}" aria-label="第 ${n} 页" ${current===n?'aria-current="page"':''}`);
+  }).join('');
+  return '<div class="pagination">'+turn(current-1,'上一页',current===1)+buttons+turn(current+1,'下一页 →',current===total)+'</div>';
+}
 function categoryNav(){if(route!=='category')return '';const d=NAV.find(d=>d.name===q.get('name'));return d?.items?`<nav class="subnav"><div class="subnav-inner">${d.items.map(t=>link('category',t,q.get('sub')===t?'active':'',{name:d.name,sub:t})).join('')}</div></nav>`:'';}
 function dailyRankTime(p){return q.get('period')==='day'?'当日排名 · 第 '+p.rank+' 名':'上传于 '+p.time}
-function mobileRank(p){return `<article><div class="rank-row mobile-rank"><div class="mobile-rank-top"><span class="rank-number">${p.rank}</span>${link('detail','<img class="rank-thumb" src="'+p.cover+'" alt="">','',{id:p.id})}<div class="grow">${link('detail','<h3>'+esc(p.title)+'</h3>','',{id:p.id})}<p class="rank-mobile-heat">${p.heat}万热度</p></div></div><div class="rank-byline">${chip(p.category)}${link('author',p.author,'',{name:p.author})}</div><div class="rank-extra"><time>${dailyRankTime(p)}</time><span>${totalComments(p)}条评论</span></div></div></article>`;}
+function mobileRank(p){return `<article><div class="rank-row mobile-rank"><div class="mobile-rank-top"><span class="rank-number">${p.rank}</span>${link('detail','<img class="rank-thumb" src="'+p.cover+'" alt="">','',{id:p.id})}<div class="grow">${link('detail','<h3>'+esc(p.title)+'</h3>','',{id:p.id})}<p class="rank-mobile-heat">${p.heat}万热度</p></div></div><div class="rank-byline">${chip(p.category)}${articleIds.has(p.id)?chip('文章'):''}${link('author',p.author,'',{name:p.author})}</div><div class="rank-extra"><time>${dailyRankTime(p)}</time><span>${totalComments(p)}条评论</span></div></div></article>`;}
 function ranking(){
   const tabs={day:'日榜',week:'周榜',month:'月榜'};
   const period=Object.hasOwn(tabs,q.get('period'))?q.get('period'):'week';
   const daily=period==='day',today=beijingTime().slice(0,10),start=dayOffset(today,-29);
-  const dates=period==='week'?['2026.12.7 — 2026.12.13','2026.11.30 — 2026.12.6','2026.11.23 — 2026.11.29']:['2026年12月','2026年11月','2026年10月'];
+  const monday=dayOffset(today,-((new Date(today).getUTCDay()+6)%7));
+  const dates=indices(3).map(i=>{
+    if(period==='week'){
+      const from=dayOffset(monday,-7*(i+1));
+      return (from+' — '+dayOffset(from,6)).replaceAll('-','.');
+    }
+    const month=new Date(today);month.setUTCDate(1);month.setUTCMonth(month.getUTCMonth()-i);
+    return month.getUTCFullYear()+'年'+(month.getUTCMonth()+1)+'月';
+  });
   const pick=q.get('date'),days=indices(30).map(i=>dayOffset(today,-i));
   const date=daily?(days.includes(pick)?pick:today):(['1','2'].includes(pick)?pick:'0');
   const offset=daily?days.indexOf(date):Number(date);
-  const seed=daily?Math.floor(Date.parse(date)/86400000):0;
-  const list=indices(10).map(i=>({...feedPosts[daily?(seed*3+i*7)%feedPosts.length:period==='month'?9-i:i],rank:i+1,
-    heat:(daily?49.8-i*2.6-(seed%17)/5:98.6-i*3.7+(period==='month'?128:0)-offset*4).toFixed(1)}));
+  const seed=daily?Math.floor(Date.parse(date)/86400000):period==='week'?Math.floor(Date.parse(monday)/604800000)-offset:12*Number(today.slice(0,4))+Number(today.slice(5,7))-offset;
+  const pool=daily?feedPosts:[...feedPosts,...channelHighlights];
+  const score=p=>{
+    const wave=Math.sin((p.id+1)*12.9898+seed*78.233)*43758.5453;
+    return (wave-Math.floor(wave))*80+p.heat*.22;
+  };
+  const list=pool.slice().sort((a,b)=>score(b)-score(a)).slice(0,10).map((p,i)=>({...p,rank:i+1,
+    heat:(score(p)*(daily?0.52:period==='month'?2.35:1)).toFixed(1)}));
   const shift=(n,label)=>action('shift-day',label,'day-shift',days[offset+n]?'data-date="'+days[offset+n]+'"':'disabled');
   const filter=daily?`<div class="day-picker">${shift(1,'‹ 前一天')}<input id="rank-date" aria-label="选择日榜日期" type="date" min="${start}" max="${today}" value="${date}">${shift(-1,'后一天 ›')}</div>
     <div class="day-caption">${offset?dayText(date)+' · 全天热度':'今日热度 · 截至当前'} · 近 30 天可回看${offset?link('ranking','回到今天','brand',{period:'day'}):''}</div>`:
     `<div class="field"><label for="rank-date">时间</label><select class="control date" id="rank-date">${dates.map((t,i)=>`<option value="${i}" ${date===String(i)?'selected':''}>${t}</option>`).join('')}</select></div>`;
-  return `<main class="main"><div class="rank-toggle">${Object.entries(tabs).map(([key,name])=>link('ranking',name,period===key?'active':'',{period:key})).join('')}</div><div class="rank-filters ${daily?'day-filter':''}">${filter}</div><div class="between section-heading"><h3>热度排行 TOP 10</h3><small class="muted">${daily?'按当日热度排序':'按所选时间统计 · 每期10条'}</small></div>${interleavePosts(list,p=>state.mode==='h5'?mobileRank(p):`<article><div class="rank-row"><span class="rank-number ${p.rank<=3?'top':''}">${p.rank}</span>${link('detail',`<img class="rank-thumb" src="${p.cover}" alt="${esc(p.title)}">`,'',{id:p.id})}<div class="rank-content">${link('detail','<h3>'+esc(p.title)+'</h3>','',{id:p.id})}<div class="rank-byline">${chip(p.category)}${link('author',p.author,'',{name:p.author})}</div><div class="rank-extra"><time>${dailyRankTime(p)}</time><span>${icon('comment')} ${totalComments(p)}条评论</span></div></div><div class="rank-heat">${p.heat}万<small>热度</small></div></div></article>`)}</main>`;}
+  return `<main class="main"><div class="rank-toggle">${Object.entries(tabs).map(([key,name])=>link('ranking',name,period===key?'active':'',{period:key})).join('')}</div><div class="rank-filters ${daily?'day-filter':''}">${filter}</div><div class="between section-heading"><h3>热度排行 TOP 10</h3><small class="muted">${daily?'按当日热度排序':'按所选时间统计 · 每期10条'}</small></div>${interleavePosts(list,p=>state.mode==='h5'?mobileRank(p):`<article><div class="rank-row"><span class="rank-number ${p.rank<=3?'top':''}">${p.rank}</span>${link('detail',`<img class="rank-thumb" src="${p.cover}" alt="${esc(p.title)}">`,'',{id:p.id})}<div class="rank-content">${link('detail','<h3>'+esc(p.title)+'</h3>','',{id:p.id})}<div class="rank-byline">${chip(p.category)}${articleIds.has(p.id)?chip('文章'):''}${link('author',p.author,'',{name:p.author})}</div><div class="rank-extra"><time>${dailyRankTime(p)}</time><span>${icon('comment')} ${totalComments(p)}条评论</span></div></div><div class="rank-heat">${p.heat}万<small>热度</small></div></div></article>`)}</main>`;}
 function actionButtons(p){let liked=state.likes.includes('p'+p.id),saved=state.favorites.includes('p'+p.id),count=1280+(liked?1:0);return action('like',icon('like')+`<span>点赞 ${fmt(count)}</span>`,liked?'active':'',`data-id="p${p.id}" aria-pressed="${liked}"`)+action('comments',icon('comment')+`<span>评论 ${totalComments(p)}</span>`)+action('favorite',icon('heart')+`<span>${saved?'已收藏':'收藏'}</span>`,saved?'active':'',`data-id="p${p.id}" aria-pressed="${saved}"`)+action('share',icon('share')+'<span>转发</span>');}
 function communityNav(){const channels=['推荐','成人精选','吃瓜休闲区','海角原创','实时热点','资源互动','达人原创','兴趣癖好','热门大瓜','AI专区','官方活动'];return `<nav class="subnav"><div class="subnav-inner">${channels.map(t=>t==='官方活动'?infoHub.go(t):link('community',t,(q.get('channel')||'推荐')===t?'active':'',{channel:t})).join('')}</div></nav>`;}
 const comicTopics=[['治愈','日常'],['旅行','奇幻'],['黑丝','性感'],['都市','悬疑'],['日常','悬疑'],['黑丝','都市'],['治愈','旅行'],['都市','日常'],['奇幻','旅行'],['治愈','奇幻']];
@@ -1755,13 +1812,29 @@ function comicFilters(tag){
 function bookCover(b){return `<span class="book-cover" style="--cover:${b.color}"><b>${b.letter}</b><small>ACG</small></span>`;}
 function bookRow(b){return link('book',`${bookCover(b)}<div class="book-info grow"><h3>${esc(b.title)}</h3>${bookLabels(b)}<p>${b.complete?'已完结':'连载中'} · 共${b.chapters}${b.type==='漫画'?'话':'章'}</p><div class="book-stats"><span>${icon('eye')} 浏览 ${b.views}万</span><span>收藏 ${b.saved}万</span></div></div>`,'book-row',{id:b.id});}
 function acgNav(){let type=q.get('type')||((Number(q.get('id'))>=100)?'漫画':'小说');return `<nav class="subnav"><div class="subnav-inner">${['小说','漫画'].map(t=>link('acg',t,t===type?'active':'',{type:t})).join('')}</div></nav>`;}
-function acg(){let type=q.get('type')||'小说',genre=q.get('genre'),tag=type==='漫画'?q.get('tag'):null,period=q.get('period'),base=type==='漫画'?COMICS:BOOKS;let list=base.filter(b=>(!genre||b.genre===genre)&&(!tag||b.tags?.includes(tag)));if(period==='month')list=[...list].reverse();if(Number(q.get('page'))>1)list=[...list].reverse();return `${acgNav()}<main class="main wide"><div class="two-columns"><section><div class="page-intro"><h1>${esc(tag||genre||type)}${period?' · '+(period==='week'?'周榜':'月榜'):''}</h1><p>${type==='小说'?'热门连载与精选故事持续更新，按题材发现下一本。':'精选漫画与热门连载，发现每一格里的新故事。'}</p></div><div class="between section-heading"><h3>${period?'热度排行 TOP 10':'精选'+type}</h3><small class="muted">人气作品 · 支持收藏</small></div>${interleavePosts(list,bookRow)}${!list.length?'<div class="panel empty">暂无该题材作品</div>':''}${tag||genre?`<p class="pagination-info">共 ${list.length} 部作品　${link('acg','查看全部'+type,'brand',{type})}</p>`:`<p class="pagination-info">共2,480部作品 · 第${q.get('page')||1}页 / 共248页</p>${pagination(248)}`}</section><aside class="acg-sidebar"><h3>热门榜单</h3><div class="rank-entry">${link('acg','<strong>周榜</strong><small>本周热门</small>','',{type,period:'week'})}${link('acg','<strong>月榜</strong><small>本月人气</small>','',{type,period:'month'})}</div><div class="panel book-topics"><h3>热门话题</h3>${type==='漫画'&&state.mode==='web'?comicFilters(tag):''}${[...new Set(base.map(b=>b.genre))].map((t,i)=>link('acg',t+'<span>'+(24.8-i*3.1).toFixed(1)+'万</span>','book-topic'+(genre===t?' active':''),{type,genre:t})).join('')}<div class="friendly">分类热度每周更新<small>选择话题查看相关作品。</small></div></div></aside></div></main>`;}
-function getBook(){return [...BOOKS,...COMICS].find(b=>b.id===Number(q.get('id')))||BOOKS[0]}
-function book(){const b=getBook(),saved=state.favorites.includes('b'+b.id),unit=b.type==='漫画'?'话':'章',page=Number(q.get('page'))||1;return `${acgNav()}<main class="main wide"><div class="breadcrumb">${link('acg','ACG / '+b.type,'',{type:b.type})}</div><section class="panel book-details"><div class="row" style="align-items:flex-start;gap:24px">${bookCover(b)}<div class="grow"><h1>${esc(b.title)}</h1><div class="row wrap" style="margin:8px 0">${bookLabels(b)}<small class="muted">${b.complete?'已完结':'连载中'} · 共${b.chapters}${unit}</small></div><p>${b.type==='小说'?'她回到离开多年的海港小城，在旧街尽头的书店里遇见故人。那些未说出口的话，随着海风与潮汐再次浮现。':b.intro||'城市的夏天总是很长。某天，转学生遇见住在海边旧屋的少女，一段关于告别、约定与重新出发的故事就此展开。'}</p><p class="small" style="margin-top:12px">作者 · ${b.type==='漫画'?'夏日企划组':'海岸线'}　浏览 ${b.views}万　收藏 ${b.saved}万</p><div class="row wrap" style="margin-top:20px">${link('reader','开始阅读','btn',{id:b.id,chapter:1})}${action('favorite',icon('heart')+(saved?'已收藏':'收藏'),'btn soft',`data-id="b${b.id}"`)}${action('share','分享','btn white')}</div></div></div></section>${postAd(b.id,'paired')}<section class="panel"><div class="between section-heading"><h2>章节目录</h2><small class="muted">显示第${(page-1)*10+1}–${Math.min(page*10,b.chapters)}${unit} · 共${b.chapters}${unit}</small></div><div class="chapters">${Array.from({length:Math.min(10,b.chapters-(page-1)*10)},(_,i)=>{let n=(page-1)*10+i+1;return link('reader',`第${String(n).padStart(2,'0')}${unit} ${['旧街来信','海边的约定','重逢的午后','风铃与旧书','未寄出的信'][i%5]}`,'',{id:b.id,chapter:n})}).join('')}</div>${pagination(Math.ceil(b.chapters/10))}</section><h2 style="margin:28px 0 18px">相似作品推荐</h2><div class="chapters">${(b.type==='漫画'?COMICS:BOOKS).filter(v=>v.id!==b.id).slice(0,6).map(bookRow).join('')}</div></main>`;}
-function reader(){const b=getBook(),ch=Math.min(b.chapters,Math.max(1,Number(q.get('chapter'))||1)),unit=b.type==='漫画'?'话':'章';const paras=['海风吹过旧街时，潮声刚好漫过傍晚。林晚拖着行李箱停在那家旧书店门口，木招牌上褪色的字仍然清晰，像某个人从未离开。','推门时，风铃轻轻响了两声。柜台后的人抬起头，先是怔了一下，随后把手边的书合上。她想好的问候忽然全都忘了，只剩一句：「这条街变化不大。」','「你也没变。」他笑着说。窗外的光落在书页边缘，像一封迟到了很多年的信。林晚低头看见桌上那本旧日记，封面上还留着她当年写下的日期。','她伸手去拿，指尖却先碰到了另一只手。两个人同时停住，街道上的自行车铃声从门外掠过。许多年前没有说完的话，在这一刻重新有了开头。','书店里很安静，只有旧钟缓慢地走着。林晚翻开第一页，纸张之间夹着一张泛黄的明信片，背面只写着一句话：等海风再起时，回来看看。'];return `${acgNav()}<main class="main"><div class="reader-toolbar">${link('book','‹ 返回详情','btn white',{id:b.id})}<div class="row">${action('font-smaller','A−')}${action('font-larger','A＋')}${action('night',state.night?'日间模式':'夜间模式')}</div></div><article class="reader ${state.night?'night':''}" style="font-size:${state.bookFont}px"><h1>${esc(b.title)}<br>第${String(ch).padStart(2,'0')}${unit} ${ch===1?'旧街来信':'海边的约定'}</h1>${b.type==='漫画'?`<div class="comic-pages">${[1,2,3,4].map((n,i)=>`<figure class="comic-panel" style="background:${['#d9e8e5','#e6ded4','#d8dcea','#eee2d2'][i]}"><h3>${['夏日 · 海边的旧屋','「你还是回来了。」','远处的灯塔亮了','未完待续'][i]}</h3><figcaption>${['海风吹过窗边，带来咸咸的潮湿气味。','「你还是回来了。」','两个人都没有说话，只听见浪声一遍遍靠近。','下一话：旧书店的约定'][i]}</figcaption></figure>`).join('')}</div>`:paras.map(t=>'<p>'+t+'</p>').join('')}<div class="between" style="margin-top:40px">${ch>1?link('reader','‹ 上一'+unit,'btn white',{id:b.id,chapter:ch-1}):'<span></span>'}<small class="muted">第 ${ch} / ${b.chapters} ${unit}</small>${ch<b.chapters?link('reader','下一'+unit+' ›','btn',{id:b.id,chapter:ch+1}):link('book','返回作品','btn',{id:b.id})}</div><p class="muted" style="font-size:11px;text-align:center;text-indent:0">作品内容仅供阅读体验展示 · 请支持正版与原创作者</p></article></main>`;}
+function acg(){let type=q.get('type')||'小说',genre=q.get('genre'),tag=type==='漫画'?q.get('tag'):null,period=q.get('period'),base=type==='漫画'?COMICS:BOOKS;let list=base.filter(b=>(!genre||b.genre===genre)&&(!tag||b.tags?.includes(tag)));if(period==='week'||period==='month'){
+    const score=b=>period==='week'?+b.views+((b.id*13+7)%17):+b.saved*3+((b.id*7+1)%19);
+    list=list.sort((a,b)=>score(b)-score(a)).slice(0,PAGE_SIZE);
+  }
+  return `${acgNav()}<main class="main wide"><div class="two-columns"><section><div class="page-intro"><h1>${esc(tag||genre||type)}${period?' · '+(period==='week'?'周榜':'月榜'):''}</h1><p>${type==='小说'?'热门连载与精选故事持续更新，按题材发现下一本。':'精选漫画与热门连载，发现每一格里的新故事。'}</p></div><div class="between section-heading"><h3>${period?'热度排行 TOP 10':'精选'+type}</h3><small class="muted">人气作品 · 支持收藏</small></div>${interleavePosts(pageItems(list),bookRow)}${!list.length?'<div class="panel empty">暂无该题材作品</div>':''}<p class="pagination-info">共 ${list.length} 部作品　${list.length>PAGE_SIZE?'第 '+pageOf(list)+' 页 / 共 '+Math.ceil(list.length/PAGE_SIZE)+' 页':''}${tag||genre||period?link('acg','查看全部'+type,'brand',{type}):''}</p>${pager(list)}</section><aside class="acg-sidebar"><h3>热门榜单</h3><div class="rank-entry">${link('acg','<strong>周榜</strong><small>本周热门</small>','',{type,period:'week'})}${link('acg','<strong>月榜</strong><small>本月人气</small>','',{type,period:'month'})}</div><div class="panel book-topics"><h3>热门话题</h3>${type==='漫画'&&state.mode==='web'?comicFilters(tag):''}${[...new Set(base.map(b=>b.genre))].map((t,i)=>link('acg',t+'<span>'+(24.8-i*3.1).toFixed(1)+'万</span>','book-topic'+(genre===t?' active':''),{type,genre:t})).join('')}<div class="friendly">分类热度每周更新<small>选择话题查看相关作品。</small></div></div></aside></div></main>`;}
+function getBook(){
+  const id=q.get('id');
+  if(!/^(0|[1-9]\d*)$/.test(id))return null;
+  return [...BOOKS,...COMICS].find(b=>b.id===Number(id));
+}
+function chapterNumber(book){
+  const ch=q.get('chapter')??'1';
+  return /^[1-9]\d*$/.test(ch)&&Number(ch)<=book.chapters?Number(ch):null;
+}
+function book(){const b=getBook(),saved=state.favorites.includes('b'+b.id),unit=b.type==='漫画'?'话':'章',page=Math.min(Math.ceil(b.chapters/10),Math.max(1,Math.floor(Number(q.get('page'))||1)));return `${acgNav()}<main class="main wide"><div class="breadcrumb">${link('acg','ACG / '+b.type,'',{type:b.type})}</div><section class="panel book-details"><div class="row" style="align-items:flex-start;gap:24px">${bookCover(b)}<div class="grow"><h1>${esc(b.title)}</h1><div class="row wrap" style="margin:8px 0">${bookLabels(b)}<small class="muted">${b.complete?'已完结':'连载中'} · 共${b.chapters}${unit}</small></div><p>${esc(b.intro||chapterData(b,1).lines.slice(0,2).join(''))}</p><p class="small" style="margin-top:12px">作者 · ${b.type==='漫画'?'夏日企划组':'海岸线'}　浏览 ${b.views}万　收藏 ${b.saved}万</p><div class="row wrap" style="margin-top:20px">${link('reader','开始阅读','btn',{id:b.id,chapter:1})}${action('favorite',icon('heart')+(saved?'已收藏':'收藏'),'btn soft',`data-id="b${b.id}"`)}${action('share','分享','btn white')}</div></div></div></section>${postAd(b.id,'paired')}<section class="panel"><div class="between section-heading"><h2>章节目录</h2><small class="muted">显示第${(page-1)*10+1}–${Math.min(page*10,b.chapters)}${unit} · 共${b.chapters}${unit}</small></div><div class="chapters">${Array.from({length:Math.min(10,b.chapters-(page-1)*10)},(_,i)=>{let n=(page-1)*10+i+1;return link('reader',`第${String(n).padStart(2,'0')}${unit} ${esc(chapterData(b,n).title)}`,'',{id:b.id,chapter:n})}).join('')}</div>${pagination(Math.ceil(b.chapters/10),page)}</section><h2 style="margin:28px 0 18px">相似作品推荐</h2><div class="chapters">${(b.type==='漫画'?COMICS:BOOKS).filter(v=>v.id!==b.id).slice(0,6).map(bookRow).join('')}</div></main>`;}
+function reader(){
+  const b=getBook(),ch=chapterNumber(b),unit=b.type==='漫画'?'话':'章';
+  const {title,lines:paras}=chapterData(b,ch);
+  const panels=['起 · '+title,'转身','线索',ch<b.chapters?'下一话 · '+chapterData(b,ch+1).title:b.complete?'完':'未完待续'];
+  return `${acgNav()}<main class="main"><div class="reader-toolbar">${link('book','‹ 返回详情','btn white',{id:b.id,...(ch>10?{page:Math.ceil(ch/10)}:{})})}<div class="row">${action('font-smaller','A−')}${action('font-larger','A＋')}${action('night',state.night?'日间模式':'夜间模式')}</div></div><article class="reader ${state.night?'night':''}" style="font-size:${state.bookFont}px"><h1>${esc(b.title)}<br>第${String(ch).padStart(2,'0')}${unit} ${esc(title)}</h1>${b.type==='漫画'?`<div class="comic-pages">${[1,2,3,4].map((n,i)=>`<figure class="comic-panel" style="background:${['#d9e8e5','#e6ded4','#d8dcea','#eee2d2'][i]}"><h3>${esc(panels[i])}</h3><figcaption>${esc(paras[i])}</figcaption></figure>`).join('')}</div>`:paras.map(t=>'<p>'+t+'</p>').join('')}<div class="between" style="margin-top:40px">${ch>1?link('reader','‹ 上一'+unit,'btn white',{id:b.id,chapter:ch-1}):'<span></span>'}<small class="muted">第 ${ch} / ${b.chapters} ${unit}</small>${ch<b.chapters?link('reader','下一'+unit+' ›','btn',{id:b.id,chapter:ch+1}):link('book','返回作品','btn',{id:b.id})}</div><p class="muted" style="font-size:11px;text-align:center;text-indent:0">作品内容仅供阅读体验展示 · 请支持正版与原创作者</p></article></main>`;}
 function wallet(){const p=PLANS[state.plan],vipGift=membership.topUp(p.coins);return `<h1>我的钱包</h1><p class="subtitle">充值金币，发现更多精彩内容</p><div class="wallet-balance"><small class="muted">当前金币余额</small><div><b>${fmt(state.balance)}</b>金币</div><p>金币可用于解锁内容和开通 VIP，充值后实时到账</p></div><div class="between"><h3>选择充值套餐</h3><small class="muted">限时加赠 · 充值越多赠送越多</small></div><div class="plans">${PLANS.map((p,i)=>action('plan',`<span class="tag">${p.label}</span><strong>${fmt(p.coins)} 金币</strong><small>加赠 ${fmt(p.gift)} 金币</small><span class="price">¥ ${p.price.toFixed(2)}</span><del>¥ ${p.old.toFixed(2)}</del>`,'plan '+(i===state.plan?'active':''),`data-index="${i}" aria-pressed="${i===state.plan}"`)).join('')}</div>${walletCoupon()}${vipGift?`<p class="vip-wallet-note">${membership.mark('vip')}VIP 额外加赠 ${fmt(vipGift)} 金币</p>`:''}<h3>选择支付方式</h3><div class="pay-methods">${['支付宝','微信支付','银行卡'].map(t=>action('payment',(state.pay===t?'◉　':'○　')+t,state.pay===t?'active':'',`data-value="${t}"`)).join('')}</div><div class="pay-footer"><div><p class="small brand">预计到账 ${fmt(p.coins+p.gift+walletBonus()+vipGift)} 金币（含赠送 ${fmt(p.gift+walletBonus()+vipGift)}）</p><p>应付金额 <strong>¥ ${p.price.toFixed(2)}</strong></p></div>${action('recharge','立即充值','btn')}</div><small class="muted">点击充值即表示您已阅读并同意${action('service','《金币充值服务协议》','brand','data-label="金币充值服务协议"')}</small><div class="tips"><strong>温馨提示</strong><br>1. 充值成功后金币自动到账，可在“我的订单”查看充值记录。<br>2. 支付遇到延迟时，请勿重复付款；可稍后刷新余额或联系在线客服。<br>3. 金币仅限本站消费使用，不支持提现、转赠。<br>4. 本演示中的充值为模拟操作，不产生真实扣款。</div>`;}
 function accountContent(tab){if(tab==='wallet')return wallet();if(tab==='messages')return messageCenter();const service=SERVICES.find(x=>x[0]===tab)||SERVICES[0];let result=`<div class="between"><h1>${service[1]}</h1>${['history','favorites'].includes(tab)?action(tab==='history'?'clear-history':'manage-favorites',tab==='history'?'清空历史':'清空收藏','text-btn'):''}</div>${service[2]?`<p class="subtitle">${service[2]}</p>`:''}`;
-if(tab==='orders'){let list=[...state.orders,{id:'51D202612070001',price:29.9,coins:3450,time:'2026-12-07 10:30',method:'支付宝',status:'success'},{id:'51D202611260002',price:9.9,coins:1100,time:'2026-11-26 14:28',method:'微信支付',status:'success'},{id:'51D202611200003',price:59.9,coins:7200,time:'2026-11-20 18:20',method:'支付宝',status:'closed'}],filter=q.get('status')||'all';if(filter!=='all')list=list.filter(o=>o.status===filter);result+=`<div class="row wrap"><select class="control" data-account-filter="status" aria-label="订单状态"><option value="all">全部订单</option><option value="success" ${filter==='success'?'selected':''}>已完成</option><option value="closed" ${filter==='closed'?'selected':''}>已关闭</option></select><small class="muted">共 ${list.length} 笔订单</small></div>${list.map(o=>o.type==='vip'?membership.orderRow(o):`<div class="order-row"><div><strong>${fmt(o.coins)} 金币</strong><p>订单号 ${o.id}</p><p>${o.time} · ${o.method}</p></div><div><strong>¥ ${o.price.toFixed(2)}</strong><br><small style="color:${o.status==='closed'?'var(--muted)':'var(--brand)'}">${o.status==='closed'?'已关闭':'充值成功'}</small></div></div>`).join('')}`;}
+if(tab==='orders'){let list=[...state.orders,...(isDemo()?[{id:'51D202612070001',price:29.9,coins:3450,time:'2026-12-07 10:30',method:'支付宝',status:'success'},{id:'51D202611260002',price:9.9,coins:1100,time:'2026-11-26 14:28',method:'微信支付',status:'success'},{id:'51D202611200003',price:59.9,coins:7200,time:'2026-11-20 18:20',method:'支付宝',status:'closed'}]:[])],filter=q.get('status')||'all';if(filter!=='all')list=list.filter(o=>o.status===filter);result+=`<div class="row wrap"><select class="control" data-account-filter="status" aria-label="订单状态"><option value="all">全部订单</option><option value="success" ${filter==='success'?'selected':''}>已完成</option><option value="closed" ${filter==='closed'?'selected':''}>已关闭</option></select><small class="muted">共 ${list.length} 笔订单</small></div>${list.map(o=>o.type==='vip'?membership.orderRow(o):`<div class="order-row"><div><strong>${fmt(o.coins)} 金币</strong><p>订单号 ${o.id}</p><p>${o.time} · ${o.method}</p></div><div><strong>¥ ${o.price.toFixed(2)}</strong><br><small style="color:${o.status==='closed'?'var(--muted)':'var(--brand)'}">${o.status==='closed'?'已关闭':'充值成功'}</small></div></div>`).join('')}`;}
 if(tab==='history'||tab==='favorites')result+=libraryPanel();
 if(tab==='subscriptions')result+=followingList();
 if(Object.hasOwn(personalPanels,tab))result+=personalPanels[tab]();
@@ -1770,7 +1843,26 @@ function scrollYNow(){return state.mode==='h5'?$('#app-scroll').scrollTop:window
 function scrollToY(y,behavior='instant'){if(state.mode==='h5')$('#app-scroll').scrollTo({top:y,behavior});else window.scrollTo({top:y,behavior});}
 function scrollToEl(selector){const el=$(selector);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});}
 function navigate(page,params={}){const dest=href(page,params);if(location.hash===dest){parseRoute();return}location.hash=dest;}
-function parseRoute(){if($('#toast').dataset.origin!==location.hash)$('#toast').hidden=true;closeModal();let raw=location.hash.replace(/^#\/?/,'')||DEFAULT_PAGE;let split=raw.indexOf('?');route=split<0?raw:raw.slice(0,split);q=new URLSearchParams(split<0?'':raw.slice(split+1));if(!['following','home','category','ranking','detail','author','community','acg','account','search','book','reader','products','discussion','download','notice','support'].includes(route))route='home';
+// A hash can occur more than once in history. Each visit gets its own snapshot.
+history.scrollRestoration='manual';
+let visitId=crypto.randomUUID();
+const visits=new Map();
+history.replaceState({...history.state,visitId},'');
+function changeRoute(e){
+  visits.set(visitId,{y:scrollYNow(),mode:state.mode,sort:state.sort,communityType:state.communityType,communitySort:state.communitySort,hotBatch:state.hotBatch,creatorPage,tagBatch});
+  const previous=history.state?.visitId;
+  const snapshot=visits.get(previous);
+  visitId=snapshot?previous:crypto.randomUUID();
+  if(!snapshot)history.replaceState({...history.state,visitId,previous:e.oldURL},'');
+  if(visits.size>160)visits.delete(visits.keys().next().value);
+  if(snapshot){
+    const {sort,communityType,communitySort,hotBatch}=snapshot;
+    Object.assign(state,{sort,communityType,communitySort,hotBatch});
+    creatorPage=snapshot.creatorPage;tagBatch=snapshot.tagBatch;
+  }
+  parseRoute(snapshot);
+}
+function parseRoute(snapshot){if($('#toast').dataset.origin!==location.hash)$('#toast').hidden=true;closeModal();let raw=location.hash.replace(/^#\/?/,'')||DEFAULT_PAGE;let split=raw.indexOf('?');route=split<0?raw:raw.slice(0,split);q=new URLSearchParams(split<0?'':raw.slice(split+1));if(!['following','home','category','ranking','detail','author','community','acg','account','search','book','reader','products','discussion','download','notice','support'].includes(route))route='home';
   if(route==='community'&&q.get('channel')==='官方活动'){
     route='category';q=new URLSearchParams({name:'官方信息',sub:'官方活动'});history.replaceState(history.state,'',href(route,q));
   }
@@ -1787,7 +1879,12 @@ function parseRoute(){if($('#toast').dataset.origin!==location.hash)$('#toast').
   if(!unavailable())rememberVisit();
  if(route==='account'&&!guestAccount()&&q.get('tab')==='messages'&&q.has('message'))markRead(Number(q.get('message')));
  resetComments();
-  if(route==='search'&&q.get('q')){let word=q.get('q').trim();state.searches=[word,...state.searches.filter(w=>w!==word)].slice(0,10);save('searches',state.searches)}render();scrollToY(0);syncNavigation();if(videoDemo.preset())videoDemo.center();if(!unavailable()&&route==='detail'&&q.has('comment'))locateComment(q.get('comment'));if(route==='search'&&!q.has('q')&&!q.has('trends'))$('.header-search input')?.focus({preventScroll:true});if(route==='discussion'&&!unavailable()&&q.has('comments'))requestAnimationFrame(()=>scrollToEl('#comments'));}
+  if(route==='search'&&q.get('q')){let word=q.get('q').trim();state.searches=[word,...state.searches.filter(w=>w!==word)].slice(0,10);save('searches',state.searches)}
+  render();
+  if(snapshot&&snapshot.mode===state.mode){
+    scrollToY(snapshot.y);syncNavigation();return;
+  }
+  scrollToY(0);syncNavigation();if(videoDemo.preset())videoDemo.center();if(!unavailable()&&route==='detail'&&q.has('comment'))locateComment(q.get('comment'));if(route==='search'&&!q.has('q')&&!q.has('trends'))$('.header-search input')?.focus({preventScroll:true});if(route==='discussion'&&!unavailable()&&q.has('comments'))requestAnimationFrame(()=>scrollToEl('#comments'));}
 function toast(text){clearTimeout(toastTimer);$('#toast').dataset.origin=location.hash;$('#toast').textContent=text;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,2600);}
 function closeModal(){if(!$('#overlay')||$('#overlay').hidden)return;$('#overlay').hidden=true;$('#overlay').innerHTML='';$('#overlay').className='';document.body.classList.remove('overlay-lock');modalType='';lastFocus?.focus?.({preventScroll:true});}
 function modal(title,content,cls=''){lastFocus=document.activeElement;$('#overlay').hidden=false;$('#overlay').className='';$('#overlay').innerHTML=`<section class="dialog ${cls}" role="dialog" aria-modal="true" aria-label="${esc(title)}">${action('close','×','dialog-close','aria-label="关闭弹窗"')}<h2>${esc(title)}</h2>${content}</section>`;document.body.classList.add('overlay-lock');requestAnimationFrame(()=>$('#overlay').querySelector('input:not([type=checkbox]):not([type=hidden]),textarea,button')?.focus());}
@@ -1796,11 +1893,14 @@ function toggleList(key,id){let list=state[key];state[key]=list.includes(id)?lis
 function copy(text){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(text).then(()=>toast('已复制到剪贴板'),()=>fallbackCopy(text));fallbackCopy(text);}
 function fallbackCopy(text){const input=document.createElement('textarea');input.value=text;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();const success=document.execCommand('copy');input.remove();toast(success?'已复制到剪贴板':'请选择弹窗内的链接进行复制');}
 function share(){let value=location.href;modal('分享给同好',`<p>把感兴趣的内容分享给朋友，发现更多精彩。</p><div class="share-url" tabindex="0">${esc(value)}</div>${action('copy-share','复制链接','btn full')}<p class="small">离线演示请将完整文件夹或压缩包一起分享。</p>`);}
-function recharge(){const p=PLANS[state.plan],vipGift=membership.topUp(p.coins);modal('确认充值',`<p>充值账号：星河漫游者<br>充值套餐：${fmt(p.coins)} + ${fmt(p.gift)} 金币${walletBonus()?'<br>卡券加赠：+'+walletBonus()+' 金币':''}${vipGift?'<br>VIP 加赠：+'+fmt(vipGift)+' 金币':''}<br>支付方式：${state.pay}</p><div class="pay-footer"><span>应付金额</span><strong>¥ ${p.price.toFixed(2)}</strong></div><p class="small">这是演示充值，不会产生真实扣款。确认后更新演示余额及订单。</p><div class="row">${action('close','取消','btn white grow')}${action('confirm-recharge','确认模拟充值','btn grow')}</div>`);}
+function recharge(){const p=PLANS[state.plan],vipGift=membership.topUp(p.coins);modal('确认充值',`<p>充值账号：${esc(myName())}<br>充值套餐：${fmt(p.coins)} + ${fmt(p.gift)} 金币${walletBonus()?'<br>卡券加赠：+'+walletBonus()+' 金币':''}${vipGift?'<br>VIP 加赠：+'+fmt(vipGift)+' 金币':''}<br>支付方式：${state.pay}</p><div class="pay-footer"><span>应付金额</span><strong>¥ ${p.price.toFixed(2)}</strong></div><p class="small">这是演示充值，不会产生真实扣款。确认后更新演示余额及订单。</p><div class="row">${action('close','取消','btn white grow')}${action('confirm-recharge','确认模拟充值','btn grow')}</div>`);}
 function confirmRecharge(){const p=PLANS[state.plan],extra=walletBonus(),total=p.coins+p.gift+extra+membership.topUp(p.coins);if(extra){save('usedCoupons',[...usedCoupons(),state.coupon]);state.coupon=''}state.balance+=total;const d=new Date(),time=d.toLocaleString('zh-CN',{timeZone:'Asia/Shanghai',hour12:false});state.orders.unshift({id:'51D'+Date.now(),price:p.price,coins:total,time,method:state.pay,status:'success'});save('balance',state.balance);save('orders',state.orders);render(true);modal('充值成功',`<div class="success-mark">✓</div><p style="text-align:center">${fmt(total)} 金币已到账<br>当前余额 <strong class="brand">${fmt(state.balance)}</strong> 金币</p><p class="small" style="text-align:center">模拟充值已完成，未产生真实扣款。</p><div class="row">${action('close','完成','btn soft grow')}${action('orders','查看订单','btn grow')}</div>`);}
 function confirmClear(key,title){modal(title,`<p>确认${title}？此操作会清除当前浏览器中的演示记录。</p><div class="row">${action('close','取消','btn white grow')}${action('confirm-clear','确认清空','btn grow',`data-key="${key}"`)}</div>`);}
 document.addEventListener('click',e=>{
- const modeButton=e.target.closest('[data-mode]');if(modeButton){
+ if(e.target.closest('a[href="#/home"]')&&location.hash==='#/home'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
+    e.preventDefault();closeModal();scrollToY(0);syncNavigation();return;
+  }
+  const modeButton=e.target.closest('[data-mode]');if(modeButton){
    const next=modeButton.dataset.mode;
    if(next===state.mode)return;
    state.mode=next;save('mode',next);closeModal();
@@ -1808,18 +1908,21 @@ document.addEventListener('click',e=>{
      if(!q.has('tab')||(next==='h5'&&['wallet','groups'].includes(q.get('tab'))))history.replaceState(history.state,'',href('account'));
      parseRoute();return;
    }
-   render();scrollToY(0);if(videoDemo.preset())videoDemo.center();return;
+   render();scrollToY(0);if(videoDemo.active())videoDemo.center();return;
  }
  const button=e.target.closest('[data-action]');if(!button){if(e.target===$('#overlay'))closeModal();if(e.target.closest('#overlay a:not([download])'))closeModal();return}const d=button.dataset,key=d.action;
- if(key==='close'){closeModal();return}if(key==='top'){scrollToY(0,'smooth');return}if(key==='back'){if(returnFromPage())return;if(route==='reader')navigate('book',{id:getBook().id});else if(route==='book')navigate('acg',{type:getBook().type});else navigate('home');return}
+ if(key==='close'){closeModal();return}if(key==='top'){scrollToY(0,'smooth');return}if(key==='back'){if(!returnFromPage())navigate('home');return}
  if(key==='drawer'){drawer();return}if(key==='search'){navigate('search');return}if(key==='account'){navigate('account');return}if(key==='orders'){navigate('account',{tab:'orders'});return}
- if(key==='sign-out'){state.login=false;save('login',false);navigate('following');return}
+ if(key==='sign-out'){switchAccount('guest');save('login',false);navigate('following');return}
  if(key==='guest-service'){auth(false,d.service);return}
- if(key==='auth'||key==='login-tab'||key==='register-tab'){auth(key==='register-tab',button.closest('.auth-dialog')?.dataset.service);return}
+ if(key==='auth'||key==='login-tab'||key==='register-tab'){auth(key==='register-tab',button.closest('.auth-dialog')?.dataset.service,button.closest('.auth-dialog')?.intent);return}
  if(key==='demo-login'){finishLogin('已进入体验账号');return}
  if(key==='shift-day'){navigate('ranking',{period:'day',date:d.date});return}
  if(key==='shuffle'){state.hotBatch=(state.hotBatch+1)%3;updateTrends();return}if(key==='page'){const n=Number(d.page);if(n<1)return;const params=Object.fromEntries(q);params.page=n;navigate(route,params);return}
- if(key==='author-sort'){state.sort=d.value;render(true);return}if(key==='subscribe'){const on=toggleList('subscriptions',d.name);if(route==='following')updateFollowing(on);else render(true);toast(on?'已关注 '+d.name:'已取消关注');return}
+ if(!state.login&&(key==='subscribe'||key==='favorite')){
+    auth(false,'',{key,name:d.name,id:d.id});return;
+  }
+  if(key==='author-sort'){state.sort=d.value;render(true);return}if(key==='subscribe'){const on=toggleList('subscriptions',d.name);if(route==='following')updateFollowing(on);else render(true);toast(on?'已关注 '+d.name:'已取消关注');return}
  if(key==='like'||key==='community-like'||key==='comment-like'){const on=toggleList('likes',d.id);if(key==='comment-like')refreshThread();else render(true);toast(on?'点赞成功':'已取消点赞');return}
  if(key==='favorite'||key==='remove-favorite'){changeFavorite(d.id);return}
  if(key==='carousel-next'||key==='carousel-prev'){$('#related-flow')?.scrollBy({left:key==='carousel-next'?280:-280,behavior:'smooth'});return}if(key==='comments'){scrollToEl('#comments');return}if(key==='share'){share();return}if(key==='copy-share'){copy(location.href);return}if(key==='copy-domain'){copy('https://51sptv.com');return}
@@ -1843,7 +1946,7 @@ document.addEventListener('submit',e=>{const form=e.target.closest('[data-form]'
 });
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='page-jump'){const parts=t.value.split('?');navigate(parts[0],Object.fromEntries(new URLSearchParams(parts[1]||'')));return}if(t.id==='rank-date'){if(t.type==='date'){if(t.value&&t.validity.valid)navigate('ranking',{period:'day',date:t.value});else{toast('请选择近 30 天的日期');t.value=t.defaultValue}return}navigate('ranking',{period:q.get('period')==='month'?'month':'week',date:t.value});return}if(t.dataset.accountFilter){const params=Object.fromEntries(q);if(t.value)params[t.dataset.accountFilter]=t.value;else delete params[t.dataset.accountFilter];navigate('account',params)}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();if(e.key==='Tab'&&!$('#overlay').hidden){const nodes=[...$('#overlay').querySelectorAll('a,button,input,select,textarea,[tabindex="0"]')].filter(n=>!n.disabled&&n.type!=='hidden'),first=nodes[0],last=nodes.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus()}}});
-addEventListener('hashchange',parseRoute);
+addEventListener('hashchange',changeRoute);
 
 </script>
   <script>
@@ -1949,18 +2052,12 @@ const related = (p,n,back=false) => {
   const list=p.id<feedPosts.length?feedPosts:worksBy(p.author),i=list.findIndex(v=>v.id===p.id);
   return indices(Math.min(n,list.length-1)).map(k=>list[(i+(back?-1:1)*(k+1)+list.length)%list.length]);
 };
-function contextualPost(p,channel,sub){
-  const d=NAV.find(d=>d.name===channel&&d.page==='category'&&d.items&&channel!=='官方信息');
-  if(!d)return p;
-  const topic=d.items.includes(sub)?sub:d.items[p.id%d.items.length];
-  return {...p,category:d.name+'·'+topic,channel:d.name,sub:topic};
-}
 function videoCard(p,editorial=false){
   return `<article class="feed-post">${link('detail',`<div class="video-surface"><img class="cover" src="${p.cover}" alt=""><span class="shade"></span>
-    <span class="hot-badge ${editorial?'pick-mark':route==='home'?'fresh-mark':''}">${editorial?editorNotes[p.id][0]:route==='home'?(p.published?'新作':'回顾'):'热搜'}</span>${route==='search'&&articleIds.has(p.id)?'<span class="result-article">文章</span>':'<span class="play">'+icon('play')+'</span>'}
+    <span class="hot-badge ${editorial?'pick-mark':route==='home'?'fresh-mark':''}">${editorial?editorNotes[p.id][0]:route==='home'?(p.published?'新作':'回顾'):'热搜'}</span>${articleIds.has(p.id)?'<span class="result-article">文章</span>':'<span class="play">'+icon('play')+'</span>'}
     <div class="video-info"><h3>${esc(p.title)}</h3><div class="video-meta"><span class="category">${esc(p.category)}</span>
     <div class="byline"><span>${p.author}</span><time>${postTime(p)}</time>${icon('commentDark')}<span>${totalComments(p)}</span></div></div></div></div>
-    ${editorial?`<p class="editor-note"><b>推荐理由</b>${esc(editorNotes[p.id][1])}</p>`:''}`,'video-card',{id:p.id,...(p.channel?{channel:p.channel,sub:p.sub}:{})})}</article>`;
+    ${editorial?`<p class="editor-note"><b>推荐理由</b>${esc(editorNotes[p.id][1])}</p>`:''}`,'video-card',{id:p.id})}</article>`;
 }
 // Insert ads only between items on this page, including after filtering.
 function interleavePosts(items,renderItem,adClass='paired'){
@@ -1976,13 +2073,7 @@ function home(){
   if(name==='精品导航')return products();
   let list=route==='home'?freshFeed():feedPosts.slice();
   if(daily)list=editorPicks();
-  else if(name){
-    const section=NAV.find(d=>d.name===name);
-    const offset=Math.max(0,section?.items?.indexOf(sub)||0);
-    list=[...list.slice(offset),...list.slice(0,offset)];
-    list.sort((a,b)=>Number(b.category.startsWith(name))-Number(a.category.startsWith(name)));
-    list=list.map(p=>contextualPost(p,name,sub));
-  }
+  else if(name&&channelLists.has(name))list=channelLists.get(name).get(sub)||channelLists.get(name).get('全部');
   const heading=sub||name||'最新发布';
   return `${categoryNav()}${phone&&!name?mobileBanner():''}
     <main class="main feed-main">${phone?mobileDiscovery(daily):''}
@@ -2050,9 +2141,13 @@ function searchDiscovery(){
 }
 function searchEmpty(word){
   const phone=state.mode==='h5';
+  const key=word.replace(/\s/g,'');
+  const similar=[...new Set(['城市夜行','城市夜景','夜行计划',...tagBatches.flat(),...BOOKS.map(b=>b.title),...COMICS.map(b=>b.title)])]
+    .filter(term=>term.length>=3&&term.length===key.length&&[...term].filter((c,i)=>c!==key[i]).length===1);
+  const hints=key==='城柿夜航'?['城市夜行']:similar.slice(0,3);
   return `<section class="panel search-empty"><span class="empty-symbol">${icon('search')}</span><h2>暂时没有找到相关内容</h2>
     <p>没有找到与“${esc(word)}”相关的内容。<br>${phone?'检查拼写，或换个简短的关键词试试。':'检查一下拼写，或换个更简短的关键词试试。'}</p>
-    <hr><strong>是不是想搜</strong>${searchChips(/城|夜|航/.test(word)?['城市夜行','城市夜景','夜行计划']:['海边','原创混剪','花店'],'corrections')}
+    ${hints.length?'<hr><strong>是不是想搜</strong>'+searchChips(hints,'corrections'):''}
     <small>${phone?'也可以搜索作品名、作者名或内容分类':'还可以试试作品名称、作者名称或相关内容分类'}</small>
     ${wall.guide(word)}</section>
     ${postAd(2,'feed-ad single-ad')}<div class="search-alternatives"><h3>也可以从热门内容开始</h3>${searchChips(['原创混剪','AI短剧','电影推荐'])}</div>`;
@@ -2154,7 +2249,7 @@ function identity(name){
   return isMember(name)?'<span class="identity member">社区用户</span>':'';
 }
 function followButton(name){
-  if(name==='星河漫游者')return '';
+  if(isDemo()&&name==='星河漫游者')return '';
   const on=state.subscriptions.includes(name);
   return action('subscribe',on?glyph('Check')+'已关注':glyph('Plus')+'关注','btn compact follow '+(on?'white':''),`data-name="${esc(name)}" aria-pressed="${on}" title="${on?'取消关注':'关注'}${esc(name)}"`);
 }
@@ -2215,7 +2310,7 @@ const videoDemo=(()=>{
   const names=['线路一','线路二','线路三'],duration=204;
   let current=0,broken=null,seconds=0,playing=false,timer,noticeTimer;
   const failed=()=>current===broken;
-  const preset=()=>route==='detail'&&q.get('fault')==='1';
+  const preset=()=>route==='detail'&&q.get('fault')==='1'&&currentPost()&&!articleIds.has(currentPost().id);
   const clock=n=>[Math.floor(n/60),n%60].map(v=>String(v).padStart(2,'0')).join(':');
   function reset(){
     clearInterval(timer);clearTimeout(noticeTimer);
@@ -2339,12 +2434,12 @@ const videoDemo=(()=>{
     seconds=Number(e.target.value);
     if(seconds===duration)setPlaying(false);else progress();
   });
-  return {markup,reset,sync,center,preset};
+  return {markup,reset,sync,center,preset,active:()=>playing||failed()||seconds>0};
 })();
 
 </script>
   <script>
-function detail(){const p=currentPost(),city=p.id===1,figure=city?A.detailbody.img:p.cover,video=city?A.detailbody.img1:p.cover;return `<main class="main detail-main"><div class="breadcrumb">${link('home','首页')} &gt; ${link('category',p.category.split('·')[0],'',{name:p.category.split('·')[0]})} &gt; ${esc(p.category.split('·')[1])}</div><article class="panel article"><h1>${esc(p.detailTitle||p.title)}</h1><div class="article-meta">${articleIds.has(p.id)?'<span class="chip">文章</span>':''}${link('author',p.author,'brand',{name:p.author})}${identity(p.author)}${followButton(p.author)}<time>${p.time}</time><span>2.8万阅读</span></div><div class="article-copy"><h3>${p.body[0]}</h3><p>${p.body[1]}</p><p>${p.body[2]}</p></div>${postAd(p.id)}<figure class="article-figure">${action('image',`<img src="${figure}" alt="${esc(p.summary)}">`,'',`data-src="${figure}" aria-label="放大正文图片" style="padding:0;width:100%"`)}<figcaption>图 / ${city?'城市夜色与街角光影':'原创内容精选'}，示例图片</figcaption></figure><div class="article-copy"><p>${city?'从远景的城市轮廓，到近处的一束暖光，画面中的每一个转场，都在回应同一个问题：我们熟悉的地方，是否还有从未认真看过的一面？点击下方视频，跟随镜头完整走过这段夜行路线。':'每一个值得记录的瞬间，都有属于它的故事。点击下方视频，继续探索镜头背后的创作过程。'}</p></div>${videoDemo.markup(video)}<div><strong>关键词</strong><p class="muted small" style="margin-top:8px">${p.category} · ${p.author}</p></div><div class="article-tags">${[...p.category.split('·'),p.author].map(t=>link('search','# '+t,'chip',{q:t})).join('')}</div>${state.mode==='h5'?mobileRelated(p):''}<div class="adjacent">${link('detail',`<small>上一篇</small><strong>${related(p,1,true)[0].title}</strong>`,'',{id:related(p,1,true)[0].id})}${link('detail',`<small>下一篇</small><strong>${related(p,1)[0].title}</strong>`,'',{id:related(p,1)[0].id})}</div><div class="copyright"><strong>版权声明</strong>本文内容由作者发布，版权归原作者所有。未经授权请勿转载或用于商业用途。如涉及权利问题，请通过官方渠道联系处理。</div><div class="notice-box"><h3>官方公告 · 记得收藏回家的路</h3>${[['最新地址','https://51sptv.com','访问地址 →'],['永久地址','https://51sptv.com','复制地址 →'],['邮件获取最新地址','官方邮箱待配置','邮件获取 →'],['下载51视频APP','体验更多精彩内容','立即下载 →'],['官方微信','官方微信入口','查看微信 →'],['官方QQ群','官方QQ群入口','加入QQ群 →']].map(([t,d,b],i)=>`<div class="notice-line"><span>${t}</span><span class="muted">${d}</span>${action(i===1?'copy-domain':i===3?'download':'service',b,'btn '+(i===3?'':'soft'),`data-label="${t}"`)}</div>`).join('')}</div>${state.mode==='h5'?authorMini(p):''}</article>${comments(p)}<aside class="detail-actions" aria-label="帖子互动">${actionButtons(p)}</aside><aside class="detail-side">${authorMini(p)}<div class="panel"><h3>他的热门作品</h3>${worksBy(p.author).slice(0,5).map((w,i)=>link('detail',`<span class="brand">${i+1}</span><img src="${w.cover}" alt=""><div><b>${w.title}</b><small>热度 2.8万</small></div>`,'mini-work',{id:w.id})).join('')}${link('author','查看更多作品 →','btn soft compact',{name:p.author})}</div><div class="panel"><h3>看过的人还看了</h3>${related(p,3).map(v=>link('detail',`<img src="${v.cover}" alt=""><div><b>${v.title}</b><small>2.8万阅读</small></div>`,'mini-work',{id:v.id})).join('')}</div></aside></main>`;}
+function detail(){const p=currentPost(),isArticle=articleIds.has(p.id),city=p.id===1,figure=city?A.detailbody.img:p.cover,video=city?A.detailbody.img1:p.cover;return `<main class="main detail-main"><div class="breadcrumb">${link('home','首页')} &gt; ${link('category',p.category.split('·')[0],'',{name:p.category.split('·')[0]})} &gt; ${esc(p.category.split('·')[1])}</div><article class="panel article"><h1>${esc(p.detailTitle||p.title)}</h1><div class="article-meta">${articleIds.has(p.id)?'<span class="chip">文章</span>':''}${link('author',p.author,'brand',{name:p.author})}${identity(p.author)}${followButton(p.author)}<time>${p.time}</time><span>2.8万阅读</span></div><div class="article-copy"><h3>${p.body[0]}</h3><p>${p.body[1]}</p><p>${p.body[2]}</p></div>${postAd(p.id)}<figure class="article-figure">${action('image',`<img src="${figure}" alt="${esc(p.summary)}">`,'',`data-src="${figure}" aria-label="放大正文图片" style="padding:0;width:100%"`)}<figcaption>图 / ${city?'城市夜色与街角光影':'原创内容精选'}，示例图片</figcaption></figure><div class="article-copy"><p>${isArticle?esc(p.afterword):city?'从远景的城市轮廓，到近处的一束暖光，画面中的每一个转场，都在回应同一个问题：我们熟悉的地方，是否还有从未认真看过的一面？点击下方视频，跟随镜头完整走过这段夜行路线。':'每一个值得记录的瞬间，都有属于它的故事。点击下方视频，继续探索镜头背后的创作过程。'}</p></div>${isArticle?'':videoDemo.markup(video)}<div><strong>关键词</strong><p class="muted small" style="margin-top:8px">${p.category} · ${p.author}</p></div><div class="article-tags">${[...p.category.split('·'),p.author].map(t=>link('search','# '+t,'chip',{q:t})).join('')}</div>${state.mode==='h5'?mobileRelated(p):''}<div class="adjacent">${link('detail',`<small>上一篇</small><strong>${related(p,1,true)[0].title}</strong>`,'',{id:related(p,1,true)[0].id})}${link('detail',`<small>下一篇</small><strong>${related(p,1)[0].title}</strong>`,'',{id:related(p,1)[0].id})}</div><div class="copyright"><strong>版权声明</strong>本文内容由作者发布，版权归原作者所有。未经授权请勿转载或用于商业用途。如涉及权利问题，请通过官方渠道联系处理。</div><div class="notice-box"><h3>官方公告 · 记得收藏回家的路</h3>${[['最新地址','https://51sptv.com','访问地址 →'],['永久地址','https://51sptv.com','复制地址 →'],['邮件获取最新地址','官方邮箱待配置','邮件获取 →'],['下载51视频APP','体验更多精彩内容','立即下载 →'],['官方微信','官方微信入口','查看微信 →'],['官方QQ群','官方QQ群入口','加入QQ群 →']].map(([t,d,b],i)=>`<div class="notice-line"><span>${t}</span><span class="muted">${d}</span>${action(i===1?'copy-domain':i===3?'download':'service',b,'btn '+(i===3?'':'soft'),`data-label="${t}"`)}</div>`).join('')}</div>${state.mode==='h5'?authorMini(p):''}</article>${comments(p)}<aside class="detail-actions" aria-label="帖子互动">${actionButtons(p)}</aside><aside class="detail-side">${authorMini(p)}<div class="panel"><h3>他的热门作品</h3>${worksBy(p.author).slice(0,5).map((w,i)=>link('detail',`<span class="brand">${i+1}</span><img src="${w.cover}" alt=""><div><b>${w.title}</b><small>热度 2.8万</small></div>`,'mini-work',{id:w.id})).join('')}${link('author','查看更多作品 →','btn soft compact',{name:p.author})}</div><div class="panel"><h3>看过的人还看了</h3>${related(p,3).map(v=>link('detail',`<img src="${v.cover}" alt=""><div><b>${v.title}</b><small>2.8万阅读</small></div>`,'mini-work',{id:v.id})).join('')}</div></aside></main>`;}
 function authorMini(p){
   return `<div class="panel author-mini">${link('author',avatar(p.author)+'<h3>'+esc(p.author)+'</h3>','',{name:p.author})}${identity(p.author)}<p>记录城市影像，分享原创作品和创作手记。</p>${followButton(p.author)}</div>`;
 }
@@ -2385,7 +2480,7 @@ function author(){
   };
   const candidates=member?names:[...editors,...(Object.hasOwn(relatedCreators,name)?relatedCreators[name]:names)];
   const others=candidates.filter(n=>n!==name).slice(0,5);
-  const item=v=>v.type?communityPost(v):link('detail',`<img src="${v.cover}" alt=""><div class="grow"><h3>${v.title}</h3><p>${v.summary}</p><div class="work-meta"><span class="brand">${v.category}</span><span>${v.time} · ${v.heat.toFixed(1)}万热度 · ${totalComments(v)} 评论</span></div></div>`,'work-row',{id:v.id});
+  const item=v=>v.type?communityPost(v):link('detail',`<img src="${v.cover}" alt=""><div class="grow"><h3>${v.title}</h3><p>${v.summary}</p><div class="work-meta"><span class="brand">${articleIds.has(v.id)?'文章 · ':''}${v.category}</span><span>${v.time} · ${v.heat.toFixed(1)}万热度 · ${totalComments(v)} 评论</span></div></div>`,'work-row',{id:v.id});
   return `<main class="main wide profile-main"><section class="panel profile-hero">${avatar(name,'large')}<div class="grow"><h2>${esc(name)} ${identity(name)}</h2>
     <p>${member?'在社区写下生活片段，和同好一起发现身边的新鲜事。':'分享城市影像、生活观察和原创作品。'}</p>${authorStats(name,list)}</div>${followButton(name)}</section>
     <div class="two-columns"><section><div class="between section-heading"><h2>TA 的${member?'动态':'作品'}</h2><div class="tab-buttons">${['最新','最热'].map(t=>action('author-sort',t,t===state.sort?'active':'',`data-value="${t}"`)).join('')}</div></div>
@@ -2427,6 +2522,7 @@ function initLibrary(){
     if(state.historyDates[id])state.historyDates['p'+id]=state.historyDates[id];
     return 'p'+id;
   });
+  if(!isDemo())return;
   const now=beijingTime(),today=now.slice(0,10);
   const examples={history:['p1','p3','b100','c1','b7','p5','c3','b101','p16','b4','p14','c5'],favorites:['p4','p16','c2','b102','b1','p7','b104','c4','p9','b5','c7','p12']};
   for(const [tab,ids] of Object.entries(examples)){
@@ -2447,9 +2543,9 @@ function rememberVisit(){
   if(route==='detail')key='p'+currentPost().id;
   else if(route==='discussion')key=currentDiscussion().id;
   else if(route==='book'||route==='reader'){
-    const b=getBook();key='b'+b.id;
+    const b=getBook();if(!b||(route==='reader'&&!chapterNumber(b)))return;key='b'+b.id;
     if(route==='reader'){
-      state.chapters[key]=Math.max(1,Math.min(b.chapters,Math.floor(Number(q.get('chapter'))||1)));
+      state.chapters[key]=chapterNumber(b);
       save('chapters',state.chapters);
     }
   }else return;
@@ -2706,7 +2802,7 @@ function timelineItem(p,featured){
   const author=link('author',portrait(p.author)+`<strong>${esc(p.author)}</strong>`,'timeline-author',{name:p.author});
   const channel=p.category.split('·')[0];
   const meta=featured?`<span class="top-channel">${esc(channel)} · 热度第一</span>`:`<span class="timeline-type">${p.type?'社区 · '+esc(p.type):esc(channel)}</span>`;
-  const item=`<img src="${esc(p.cover||art[0])}" alt=""><div class="timeline-copy">${meta}<h3>${esc(p.title||p.text?.slice(0,26))}</h3><p>${esc(p.summary||p.text)}</p><small>${p.type?'浏览 '+esc(p.views):p.heat.toFixed(1)+'万热度'}　${totalComments(p)} 评论</small></div>`;
+  const item=`<img src="${esc(p.cover||art[0])}" alt=""><div class="timeline-copy">${articleIds.has(p.id)?chip('文章'):''}${meta}<h3>${esc(p.title||p.text?.slice(0,26))}</h3><p>${esc(p.summary||p.text)}</p><small>${p.type?'浏览 '+esc(p.views):p.heat.toFixed(1)+'万热度'}　${totalComments(p)} 评论</small></div>`;
   return `<article class="panel timeline-item" data-id="${esc(p.id)}"><div class="timeline-head">${author}<time>${esc(postedAt(p).trim())}</time>${followButton(p.author)}</div>${link(p.type?'discussion':'detail',item,'timeline-link',{id:p.id})}</article>`;
 }
 function following(){
@@ -2739,7 +2835,8 @@ const wall=(()=>{
   const types=['社会热门','明星曝光','网黄新作','成人短剧'];
   const stages=['全部','征集中','已圆梦','已结束'];
   const size=4;
-  const db=read('wall-v1',{mine:[],likes:['w3'],follows:[],pending:[]});
+  const loadWall=()=>read('wall-v1',{mine:[],likes:isDemo()?['w3']:[],follows:[],pending:[]});
+  let db=loadWall();
   const examples=[
     ['想看跨年晚会从第一次彩排到直播的完整时间线','瓜友阿茶',128,1,2,[['瓜友A','希望按时间顺序整理',26],['小夏','幕后准备也想看',19],['追光的人','想听导播讲讲临时换场的故事。',9]]],
     ['想看一座城市从落日到天亮的街头故事','匿名',86,2,20,[['路人甲','原来夜里还有这么多忙碌的人。',14],['瓜妹','圆梦了，来看一眼！',5]],[1,11,19]],
@@ -2771,8 +2868,7 @@ const wall=(()=>{
   };
   function commit(change,message='保存失败，请重试'){
     const next={...db,...change};
-    try{localStorage.setItem('51-demo-wall-v1',JSON.stringify(next))}
-    catch{toast(message);return false}
+    if(!save('wall-v1',next)){toast(message);return false}
     Object.assign(db,next);return true;
   }
   function listing(extra={}){
@@ -2891,7 +2987,7 @@ const wall=(()=>{
       <label for="wish-text">想看什么瓜</label><small id="wish-hint">内容至少 10 个字，最多 120 个字</small>
       <div class="wish-textbox"><textarea id="wish-text" name="title" rows="4" placeholder="请输入至少 10 个字的具体内容" aria-describedby="wish-hint" required>${esc(seed)}</textarea><output for="wish-text"></output></div>
       <label class="wish-anon"><input type="checkbox" name="anonymous">匿名提交</label>
-      <label class="wish-name">昵称<input name="nickname" placeholder="怎么称呼你" maxlength="20" value="${state.login?'星河漫游者':''}"></label>
+      <label class="wish-name">昵称<input name="nickname" placeholder="怎么称呼你" maxlength="20" value="${state.login?esc(myName()):''}"></label>
       <small>只征集选题方向，请勿提交未经证实的爆料、造谣或人身攻击。</small>
       <div class="wish-bottom">${action('close','取消','btn white')}<button type="submit" disabled class="btn">发布</button></div></form>`,'wish-dialog');
     validate($('.wish-publish'));
@@ -2929,7 +3025,7 @@ const wall=(()=>{
     e.preventDefault();
     const data=new FormData(form);
     const field=key=>String(data.get(key)||'').trim();
-    const name=field('nickname')||(state.login?'星河漫游者':'匿名瓜友');
+    const name=field('nickname')||(state.login?myName():'匿名瓜友');
     if(kind==='search')navigate('category',listing({word:field('word'),page:1}));
     if(kind==='jump')navigate('category',listing({page:Number(field('page'))}));
     if(kind==='publish'&&validate(form)){
@@ -2969,7 +3065,7 @@ const wall=(()=>{
       button.outerHTML=likeBtn(id,base,small);
     }
   });
-  return {active,params,page,fab,onEntry,placeFab,guide,startWithDraft};
+  return {reloadUser(){db=loadWall();draft=''},active,params,page,fab,onEntry,placeFab,guide,startWithDraft};
 })();
 
 </script>
@@ -2999,7 +3095,7 @@ const eventHub=(()=>{
   const init=()=>({featured:'city',items:seed.map(([id,title,type,start,end,count,summary,body,steps,reward])=>({id,title,type:types[type],theme:id,start:day(clock(),start),end:day(clock(),end),count,summary,body,steps,reward,visible:true}))});
   let catalog=read(storeKey,null);
   if(!catalog||!Array.isArray(catalog.items)){catalog=init();save(storeKey,catalog)}
-  const joined=read('event-entries',{});
+  let joined=read('event-entries',{});
   // Older demos stored entries from before the opening date alongside registrations.
   for(const e of catalog.items){
     if(joined[e.id]<e.start)delete joined[e.id];
@@ -3174,7 +3270,7 @@ const eventHub=(()=>{
       commit();manage();toast(e.visible?'活动已重新上架':'已下架，可随时重新上架');
     }
   });
-  return {active,title,page};
+  return {active,title,page,reloadUser(){joined=read('event-entries',{})}};
 })();
 
 </script>
@@ -3446,17 +3542,31 @@ const chatPromo=(()=>{
   <script>
 'use strict';
 // Form input is only used inside this open demo. No password is sent or saved.
-const sessionAccounts=new Map([['demo','demo51']]);
-function finishLogin(message){
-  const target=$('.auth-dialog')?.dataset.service;
-  state.login=true;save('login',true);closeModal();
-  if(route==='following')navigate('following');
+const sessionAccounts=new Map([['demo',{password:'demo51',key:'demo'}]]);
+function finishLogin(message,name='demo'){
+  const dialog=$('.auth-dialog'),target=dialog?.dataset.service,intent=dialog?.intent;
+  const guestDraft=intent&&getDraft();
+  const sourceDraftKey=guestDraft&&draftKey();
+  switchAccount(name==='demo'?'demo':sessionAccounts.get(name).key);
+  save('login',isDemo());closeModal();
+  if(intent){
+    if(guestDraft&&!getDraft()){storeDraft(guestDraft);drafts.delete(sourceDraftKey)}
+    if(!unavailable())rememberVisit();
+    if(intent.key==='favorite'){
+      if(!state.favorites.includes(intent.id))return changeFavorite(intent.id);
+      message='已在我的收藏中';
+    }else if(!(isDemo()&&intent.name===myName())){
+      if(!state.subscriptions.includes(intent.name))toggleList('subscriptions',intent.name);
+      message='已关注 '+intent.name;
+    }
+    render(true);
+  }else if(route==='following')navigate('following');
   else if(route==='account'&&target)navigate('account',{tab:target});
   else if(route==='account'&&q.get('tab')!=='guest')parseRoute();
   else navigate('account');
   toast(message);
 }
-function auth(register=false,service=''){
+function auth(register=false,service='',intent=null){
   const passwordLabel=register?'设置密码':'密码';
   modal(register?'注册账号':'欢迎回来',`<div class="auth-tabs">${action('login-tab','登录',!register?'active':'')}${action('register-tab','注册',register?'active':'')}</div>
     <div class="password-note"><b>请妥善保管账号和密码</b>本站不支持找回或重置密码，遗忘后将无法恢复。</div>
@@ -3468,8 +3578,8 @@ function auth(register=false,service=''){
       <button class="btn full" type="submit">${register?'注册并登录':'登录'}</button>
     </form>
     <p class="auth-help">${register?'仅供体验，请勿使用真实密码。注册账号仅在本次页面打开期间可用。':'演示账号 <b>demo</b>　密码 <b>demo51</b>，请勿输入真实密码。'}</p>
-    ${action('demo-login',route==='following'?'使用体验账号登录':'以体验账号进入个人中心','btn soft full')}`,'auth-dialog');
-  $('.auth-dialog').dataset.service=service;
+    ${action('demo-login',intent?'使用体验账号登录并'+(intent.key==='favorite'?'收藏':'关注'):route==='following'?'使用体验账号登录':'以体验账号进入个人中心','btn soft full')}`,'auth-dialog');
+  $('.auth-dialog').dataset.service=service;$('.auth-dialog').intent=intent;
   const form=$('[data-form=auth]');
   form.oninput=()=>{$('#auth-error').hidden=true;form.querySelectorAll('[aria-invalid]').forEach(n=>n.removeAttribute('aria-invalid'))};
 }
@@ -3485,11 +3595,13 @@ function submitAuth(form){
     if(sessionAccounts.has(name))return error(username,'该账号已注册，请直接登录或更换账号。');
     if(password.value!==repeat.value)return error(repeat,'两次输入的密码不一致，请重新确认。');
     if(!agree.checked)return error(agree,'请阅读并同意用户协议和隐私政策。');
-    sessionAccounts.set(name,password.value);
-  }else if(sessionAccounts.get(name)!==password.value){
+    const key='local-'+crypto.randomUUID();
+    sessionAccounts.set(name,{password:password.value,key});
+    sessionProfiles.set(key,{name,id:String(51010000+sessionProfiles.size),values:new Map()});
+  }else if(sessionAccounts.get(name)?.password!==password.value){
     return error(password,'登录失败，账号或密码错误。请核对后重试。');
   }
-  finishLogin(register?'体验账号注册成功':'体验账号登录成功');
+  finishLogin(register?'体验账号注册成功':'体验账号登录成功',name);
 }
 
 const messageTargets=[
@@ -3498,15 +3610,16 @@ const messageTargets=[
   {glyph:'Bell',label:'查看官方公告',page:'category',params:{name:'官方信息',sub:'官方公告'},source:'社区交流公约、站点公告与使用指南'}
 ];
 function markRead(i){
-  if(!MESSAGES[i]||state.readMessages.includes(i))return;
+  if(!isDemo()||!MESSAGES[i]||state.readMessages.includes(i))return;
   state.readMessages.push(i);save('readMessages',state.readMessages);
 }
 function messageCenter(){
+  if(!isDemo())return '<h1>我的消息</h1><div class="empty">暂时没有新消息</div>';
   const unreadOnly=q.get('unread')==='1',tab='messages',params={tab,...(unreadOnly?{unread:1}:{})};
   const index=q.has('message')?Number(q.get('message')):-1;
   if(MESSAGES[index]){
     const [type,title,body,time]=MESSAGES[index],target=messageTargets[index];
-    return `<article class="message-detail">${link('account','‹ 返回消息列表','brand',params)}
+    return `<article class="message-detail">${action('back','‹ 返回消息列表','brand')}
       <div class="notice-meta"><i>${glyph(target.glyph)}</i>${type}<time>${time}</time></div><h1>${title}</h1><p>${body}</p>
       ${index===0?sampleDeleted()?'<blockquote>原评论已删除</blockquote>':'<blockquote>我的评论：这段夜景是在什么时间拍的？想跟着你的路线走一遍。</blockquote>':index===1?'<blockquote>'+esc(COMMUNITY[2].text)+'</blockquote>':'<p>从首页发现新作品，关注作者后可在「关注」里查看最新动态。在帖子下回复他人时，请尊重彼此的想法，友善交流。</p>'}
       <div class="message-source"><small>${index===2?'了解更多':'相关内容'}</small><h3>${target.source}</h3>${link(target.page,target.label+' →','btn',target.params)}</div></article>`;
@@ -3526,16 +3639,23 @@ document.addEventListener('click',event=>{
 });
 
 function unavailable(){
+  if(route==='book'||route==='reader'){
+    const book=getBook();
+    if(!book)return 'book';
+    if(route==='reader'&&!chapterNumber(book))return 'chapter';
+  }
   if(route==='detail'&&!currentPost())return 'post';
   if(route==='discussion'&&!currentDiscussion())return 'discussion';
   if(route==='author'&&q.has('name')&&!authorWorks(q.get('name')).length&&!officialAuthors.has(q.get('name')))return 'author';
   return '';
 }
 function missingPage(reason){
-  const data={post:['Newspaper','内容已失效',q.get('id')==='deleted'?'这篇帖子已被删除。':q.get('id')==='offline'?'这篇帖子已下架。':'这篇帖子可能已被删除或下架。','home','返回首页'],discussion:['MessageCircle','动态不存在','这条社区动态已被删除或无法查看。','community','返回社区'],author:['Users','用户不存在或账号已注销','暂时无法查看该用户的主页和作品。','home','返回首页']}[reason];
+  const data={book:['Newspaper','作品不存在或已下架','这部作品暂时无法阅读，看看其他作品吧。','acg','返回 ACG'],chapter:['Newspaper','章节不存在','该章节暂时无法阅读，请从章节目录重新选择。','acg','返回 ACG'],post:['Newspaper','内容已失效',q.get('id')==='deleted'?'这篇帖子已被删除。':q.get('id')==='offline'?'这篇帖子已下架。':'这篇帖子可能已被删除或下架。','home','返回首页'],discussion:['MessageCircle','动态不存在','这条社区动态已被删除或无法查看。','community','返回社区'],author:['Users','用户不存在或账号已注销','暂时无法查看该用户的主页和作品。','home','返回首页']}[reason];
   const [symbol,title,hint,page,cta]=data;
-  const recommended=reason==='post'?`<section class="recovery-list"><h2>${glyph('Sparkles')} 相关推荐</h2><div>${[1,6,12,15].map(i=>{const p=POSTS[i];return link('detail',`<img src="${p.cover}" alt=""><span><strong>${esc(p.title)}</strong><small>${esc(p.author)} · ${p.heat.toFixed(1)} 万热度</small></span>`,'panel recovery-item',{id:i})}).join('')}</div></section>`:'';
-  return `<main class="main unavailable"><section class="panel invalid-card"><i>${glyph(symbol)}</i><h1>${title}</h1><p>${hint}</p><div>${action('back','返回上一页','btn white')}${link(page,cta,'btn')}</div></section>${recommended}</main>`;
+  const reading=reason==='book'||reason==='chapter';
+  const type=getBook()?.type||(Number(q.get('id'))>=100?'漫画':'小说');
+  const recommended=reading?`<section class="recovery-list"><h2>相关推荐</h2><div>${(type==='漫画'?COMICS:BOOKS).filter(b=>b.id!==getBook()?.id).slice(0,4).map(bookRow).join('')}</div></section>`:reason==='post'?`<section class="recovery-list"><h2>${glyph('Sparkles')} 相关推荐</h2><div>${[1,6,12,15].map(i=>{const p=POSTS[i];return link('detail',`<img src="${p.cover}" alt=""><span><strong>${esc(p.title)}</strong><small>${esc(p.author)} · ${p.heat.toFixed(1)} 万热度</small></span>`,'panel recovery-item',{id:i})}).join('')}</div></section>`:'';
+  return `<main class="main unavailable"><section class="panel invalid-card"><i>${glyph(symbol)}</i><h1>${title}</h1><p>${hint}</p><div>${action('back','返回上一页','btn white')}${reason==='chapter'?link('book','查看章节目录','btn soft',{id:getBook().id}):''}${link(page,cta,'btn',reading?{type}:{})}</div></section>${recommended}</main>`;
 }
 const helpTopics=[
   ['CirclePlay','播放问题','请先刷新页面或切换网络。如果仍无法播放，请发来作品标题、设备和出现问题的时间。'],
@@ -3573,7 +3693,9 @@ function sendFeedback(topic){
   const push=(mine,text,ticket='')=>supportLog.push({mine,text,ticket,time:beijingTime().slice(11)});
   if(!topic){supportDraft='';input.value='';$('[data-form=support] [type=submit]').disabled=true}
   push(true,text);pendingReplies++;
+  const conversation=supportLog;
   setTimeout(()=>{
+    if(conversation!==supportLog)return;
     pendingReplies--;
     const previous=supportLog.find(x=>x.ticket)?.ticket;
     const id=previous||'FK'+String(Date.now()).slice(-8);
@@ -3599,6 +3721,25 @@ document.addEventListener('keydown',e=>{
 </script>
   <script>
 'use strict';
+// Keep unfinished text in memory only, independent of page rerenders.
+const drafts=new Map();
+const draftKey=()=>['detail','discussion'].includes(route)&&commentPost()?identityKey+':'+route+':'+commentPost().id:null;
+const getDraft=()=>drafts.get(draftKey());
+function storeDraft(draft){const id=draftKey();if(!id)return;if(draft?.content||draft?.nickname)drafts.set(id,draft);else drafts.delete(id)}
+document.addEventListener('input',e=>{
+  const form=e.target.closest('.comment-form');
+  if(form)storeDraft({nickname:form.elements.nickname.value,content:form.elements.content.value});
+});
+function restoreDraft(){
+  const form=$('.comment-form'),draft=getDraft();
+  if(form&&draft){form.elements.nickname.value=draft.nickname;form.elements.content.value=draft.content}
+}
+const ownsComment=c=>state.login&&!!c&&!c.removed&&(c.owner??'demo')===identityKey;
+function canRemove(id){
+  const post=commentPost()?.id;
+  if(id==='base1'&&post===1)return isDemo()&&state.login&&!sampleDeleted();
+  return ownsComment(state.comments.find(c=>c.id===id&&c.post===post));
+}
 const threads={limit:4,expanded:new Set(),highlight:''};
 const commentPost=()=>route==='discussion'?currentDiscussion():currentPost();
 const localComments=p=>state.comments.filter(c=>c.post===p.id);
@@ -3617,7 +3758,7 @@ const discussionSamples=[
 const readerNames=['海盐汽水','小林的日记','走走停停','远山','慢半拍','南风','橘子与海','旧梦','暮光','云上的猫','拾光','向晚','小雨','微光','夜航','阿禾','青橙'];
 function makeThread(p){
   const featured=p.id===1;
-  const first=featured?[{id:'base1',name:'星河漫游者',text:'这段夜景是在什么时间拍的？想跟着你的路线走一遍。',time:'今天 09:42',likes:36,pinned:true,mine:true,removed:sampleDeleted()},
+  const first=featured?[{id:'base1',name:'星河漫游者',text:'这段夜景是在什么时间拍的？想跟着你的路线走一遍。',time:'今天 09:42',likes:36,pinned:true,mine:isDemo()&&state.login,removed:sampleDeleted()},
     {id:'base2',name:'夜色收藏家',text:'色调很舒服，街灯和远处的轮廓衔接得很好。',time:'3小时前',likes:24},
     {id:'base3',name:'路过的镜头',text:'看完以后，也想拿起相机去熟悉的街区转一转。',time:'5小时前',likes:12}]:postComments(p);
   const replies=[
@@ -3626,7 +3767,7 @@ function makeThread(p){
     {id:p.id+'-re3',name:'云外来信',text:featured?'期待下一期的路线，已经收藏啦。':'等下一次更新！',time:'32分钟前',likes:3}
   ].map(c=>({...c,parent:first[0].id}));
   const seeded=Array.from({length:Math.max(0,p.comments-first.length-replies.length)},(_,i)=>({id:p.id+'-extra-'+i,name:readerNames[i%readerNames.length],text:discussionSamples[(i+String(p.id).charCodeAt(0))%discussionSamples.length],likes:Math.max(0,11-i),time:i<9?i+6+'小时前':Math.floor(i/9)+'天前'}));
-  const mine=localComments(p).map(c=>({...c,mine:true}));
+  const mine=localComments(p).map(c=>({...c,mine:ownsComment(c)}));
   const rows=[...first,...seeded,...replies,...mine];
   const children=new Map();
   for(const row of rows){
@@ -3673,14 +3814,15 @@ function refreshThread(){
 function submitComment(form,data){
   const text=String(data.get('content')||'').trim(),isReply=form.dataset.form==='reply';
   if(!text){toast('请输入评论内容');form.elements.content.focus();return}
-  const c={id:'comment'+Date.now(),post:commentPost().id,text,time:'刚刚',likes:0,name:String(data.get('nickname')||'').trim()||(state.login?'星河漫游者':'匿名瓜友')};
+  const c={id:'comment'+Date.now(),post:commentPost().id,text,time:'刚刚',likes:0,owner:identityKey,name:String(data.get('nickname')||'').trim()||(state.login?myName():'匿名瓜友')};
   if(isReply){
     c.parent=form.dataset.root;c.target=form.dataset.target;threads.expanded.add(c.parent);closeModal();
-  }else {state.commentSort='最新';form.reset()}
+  }else {state.commentSort='最新';form.reset();storeDraft(null)}
   state.comments.push(c);save('comments',state.comments);
   threads.highlight=c.id;refreshThread();locateComment(c.id);if(isReply||!growth.complete('comment'))toast(isReply?'回复已发布':'评论已发布');
 }
 function removeOwn(id){
+  if(!canRemove(id))return;
   const post=commentPost().id,local=state.comments.find(c=>c.post===post&&c.id===id);
   if(id==='base1'&&post===1)save('sampleCommentDeleted',true);
   else if(local){
@@ -3701,7 +3843,7 @@ document.addEventListener('click',e=>{
     refreshThread();
   }else if(key==='more-comments'){threads.limit+=6;refreshThread()}
   else if(key==='comment-sort'){state.commentSort=value;resetComments(false);refreshThread()}
-  else if(key==='remove-comment'){
+  else if(key==='remove-comment'&&canRemove(id)){
     modal('删除评论',`<p>确定删除这条内容吗？删除后无法恢复，其他人的回复会保留。</p><div class="row">${action('close','取消','btn white grow')}${action('confirm-remove-comment','确认删除','btn danger grow',`data-id="${esc(id)}"`)}</div>`);
   }else if(key==='confirm-remove-comment')removeOwn(id);
 });
@@ -3732,7 +3874,7 @@ const editorNotes={
   0:['幕后纪实','跟着道具师从空台走到满场。你会看到一场演出里，观众通常错过的那半天。'],
   1:['夜游路线','从落日走到最后一班车，三个转场都用同一束光串起来，适合想试试夜拍的人。'],
   2:['科幻短片','留意第二次出现的信封，收件人与寄件人的位置对调了。这是理解故事的关键。'],
-  3:['街坊故事','早餐摊比第一班车还早醒来，点心出笼前的这段对话是全片最松弛的地方。'],
+  3:['街坊故事','早餐摊比第一班车还早醒来，点心出笼前的那段对话，写出了忙碌清晨里难得的从容。'],
   8:['剪辑技巧','天桥上的车灯为什么能自然接上玻璃里的反光？暂停在转场前后两帧试试。'],
   10:['幕后人物','谢幕之后的十分钟，后台一张手写节目单带出了剧场里平日不露面的人。'],
   11:['深夜食堂','听一听门口铃铛和锅铲的声音。老板与熟客之间的默契，一个字也不用说。'],
@@ -3824,7 +3966,7 @@ const growth=(()=>{
   ];
   const today=()=>beijingTime().slice(0,10);
   const monday=date=>dayOffset(date,-((new Date(date+'T00:00:00Z').getUTCDay()+6)%7));
-  const load=()=>read('growth',{xp:196,done:{},invites:[]});
+  const load=()=>read('growth',{xp:isDemo()?196:0,done:{},invites:[]});
   function progress(data=load()){
     const {xp}=data,level=tiers.findLast(t=>xp>=t.min),next=tiers[tiers.indexOf(level)+1];
     const pct=next?100*(xp-level.min)/(next.min-level.min):100;
@@ -3939,10 +4081,14 @@ const membership=(()=>{
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDate()});
   window.addEventListener('storage',e=>{
     if(!['51-demo-balance','51-demo-orders','51-demo-checkins','51-demo-growth','51-demo-login'].includes(e.key))return;
-    state.login=read('login',state.login);
+    if(sessionProfiles.has(identityKey))return;
+    if(e.key==='51-demo-login'){
+      closeModal();switchAccount(read('login',false)?'demo':'guest');render(true);return;
+    }
+    if(!isDemo())return;
     state.balance=read('balance',state.balance);state.orders=read('orders',state.orders);
-    if(route==='account'&&(e.key==='51-demo-login'||[null,'wallet','vip','checkin','orders','invite'].includes(q.get('tab')))){
-      if(e.key==='51-demo-login'||$('.level-dialog'))closeModal();
+    if(route==='account'&&[null,'wallet','vip','checkin','orders','invite'].includes(q.get('tab'))){
+      if($('.level-dialog'))closeModal();
       if($('[data-action=vip-confirm],[data-action=confirm-recharge]')){closeModal();toast('余额或权益已更新，请重新确认')}
       render(true);
     }
@@ -4013,7 +4159,7 @@ const membership=(()=>{
     const benefits=[['checkin','签到翻倍','每日领双倍金币'],['TrendingUp','充值加赠',`额外赠送 ${rechargeRate*100}%`],['vip','会员标识','专属皇冠徽标']];
     const perks=benefits.map(([key,title,sub])=>`<div>${iconPaths[key]?mark(key):glyph(key)}<strong>${title}</strong><small>${sub}</small></div>`).join('');
     return `<div class="reward-page">
-      <section class="perk-hero vip-hero"><div class="perk-kicker">星河漫游者</div><h2>51 VIP <span>${active?'已开通':until?'已到期':'未开通'}</span></h2>
+      <section class="perk-hero vip-hero"><div class="perk-kicker">${esc(myName())}</div><h2>51 VIP <span>${active?'已开通':until?'已到期':'未开通'}</span></h2>
         <p>${permanent?'永久会员 · 长期享受全部权益':active?until+' 到期':until?'已于 '+until+' 到期':'开通会员，享受专属权益'}</p></section>
       <div class="perk-benefits">${perks}</div>
       <section class="vip-offers"><div class="between"><h3>${permanent?'我的永久卡':'选择会员套餐'}</h3>${toSection('orders','我的订单'+glyph('ChevronRight'),'perk-text')}</div>
@@ -4113,7 +4259,7 @@ function account(){
   const tab=q.get('tab'),phone=state.mode==='h5';
   const signOut=state.login?action('sign-out','退出登录','btn white sign-out'):'';
   const supportLink=link('support',glyph('Headphones')+'<span>在线客服</span>'+glyph('ChevronRight'),'support-link center-support'+(phone?' mobile-support':''));
-  const owner=`<div class="member-profile"><div class="center-owner${membership.status().active?' vip-owner':''}"><span class="owner-portrait">${phone?avatar('星'):selfAvatar()}${membership.status().active?'<span class="owner-crown" aria-label="VIP 会员">'+membership.mark('vip')+'</span>':''}</span><div><strong>星河漫游者</strong><small>ID 51008628</small></div>${phone?supportLink:''}</div>${growth.profile(phone)}</div>`;
+  const owner=`<div class="member-profile"><div class="center-owner${membership.status().active?' vip-owner':''}"><span class="owner-portrait">${phone?avatar(myName()):selfAvatar()}${membership.status().active?'<span class="owner-crown" aria-label="VIP 会员">'+membership.mark('vip')+'</span>':''}</span><div><strong>${esc(myName())}</strong><small>ID ${memberId()}</small></div>${phone?supportLink:''}</div>${growth.profile(phone)}</div>`;
   const content=tab?`<section class="panel account-content" data-area="${tab}">${accountContent(tab)}${!phone&&tab==='wallet'?signOut:''}</section>`:'';
   if(phone){
     if(tab)return `<main class="main wide account-main">${content}</main>`;
@@ -4141,15 +4287,16 @@ function workItem(key,meta,cta='查看作品'){
   return `<a class="owned-row" href="${item.resume||item.url}"><img src="${item.cover}" alt=""><div><h3>${esc(item.title)}</h3><p>${esc(meta)}</p><small>${cta} ${glyph('ChevronRight')}</small></div></a>`;
 }
 function purchases(){
+  if(!isDemo())return emptyCenter('还没有购买记录',link('home','去逛逛','btn soft'));
   const items=[['p1',120,'12-09'],['b104',40,'12-08'],['p12',90,'12-06'],['b0',60,'12-02']];
   const tabs=[['all','全部'],['video','视频'],['comic','漫画'],['novel','小说']];
   const kind=q.get('filter')||'all';
   return innerTabs(tabs)+items.filter(([key])=>kind==='all'||libraryEntry(key).kind===kind).map(([key,cost,date])=>workItem(key,`${date} 解锁 · ${cost} 金币`,key.startsWith('b')?'继续阅读':'立即观看')).join('');
 }
 function myCommunity(){
-  const mine=[...state.posts,...mySamples].filter(post=>post.author==='星河漫游者');
+  const mine=[...state.posts,...(isDemo()?mySamples:[])].filter(post=>post.author===myName());
   return `<div class="personal-actions my-posts"><strong>我的发帖 <span>${mine.length}</span></strong>${link('download',glyph('PenLine')+' 我要发帖','btn compact',{app:'51视频',from:'community'})}</div>`+
-    mine.map(c=>workItem(c.id,`${c.time||'12-09'} · ${totalComments(c)} 条评论 · ${c.views} 浏览`,'查看动态')).join('');
+    (mine.length?'':emptyCenter('还没有发布过动态',link('community','看看社区','brand')))+mine.map(c=>workItem(c.id,`${c.time||'12-09'} · ${totalComments(c)} 条评论 · ${c.views} 浏览`,'查看动态')).join('');
 }
 function aiGuide(){
   return `<section class="ai-guide"><div class="ai-scene" aria-hidden="true"></div>
@@ -4183,7 +4330,7 @@ const usedCoupons=()=>read('usedCoupons',[]);
 const coinsHistory=()=>read('coinsHistory',[]);
 const availableCoupons=()=>couponCatalog.filter(c=>(c.id!=='code'||coinsHistory().some(r=>r.code==='51GIFT'))&&!usedCoupons().includes(c.id));
 function coupons(){
-  const filter=q.get('filter'),list=filter==='used'?[...couponCatalog.filter(c=>usedCoupons().includes(c.id)),{amount:50,title:'签到加赠券',min:9.9}]:filter==='ended'?[{amount:150,title:'首充加赠券',min:29.9}]:availableCoupons();
+  const filter=q.get('filter'),list=filter==='used'?[...couponCatalog.filter(c=>usedCoupons().includes(c.id)),...(isDemo()?[{amount:50,title:'签到加赠券',min:9.9}]:[])]:filter==='ended'?(isDemo()?[{amount:150,title:'首充加赠券',min:29.9}]:[]):availableCoupons();
   return innerTabs([['valid','可使用'],['used','已使用'],['ended','已过期']])+`<div class="coupon-list">${list.map(c=>`<div class="coupon ${['used','ended'].includes(filter)?'inactive':''}"><div><b>+${c.amount}</b><small>金币</small></div><div><strong>${c.title}</strong><small>单笔充值满 ¥${c.min.toFixed(2)}</small></div>${filter==='ended'?'<small>已过期</small>':filter==='used'?'<small>已使用</small>':action('use-coupon','去使用','btn compact',`data-coupon="${c.id}"`)}</div>`).join('')||emptyCenter('暂无可用卡券',toSection('redeem','使用兑换码'))}</div><p class="center-note">每笔充值可使用一张加赠券，充值成功后发放额外金币。</p>`;
 }
 const walletBonus=()=>availableCoupons().find(c=>c.id===state.coupon&&PLANS[state.plan].price>=c.min)?.amount||0;
@@ -4200,12 +4347,12 @@ function codePanel(redeem){
     <div class="demo-samples"><small>点击填入演示码</small>${samples.map(([id,tip])=>action('fill-code',`<b>${id}</b> ${tip}`,'',`data-code="${id}"`)).join('')}</div>
     ${redeem?`<h3 class="inner-heading">兑换记录</h3>${list.length?list.map(x=>`<div class="code-row"><b>${esc(x.reward)}</b><small>${esc(x.time)}</small></div>`).join(''):'<p class="center-note">暂无兑换记录</p>'}`:'<p class="center-note">每个账号只能绑定一次，不能填写自己的邀请码。</p>'}`;
 }
-const personalCode='XH8628';
+const personalCode=()=>isDemo()?'XH8628':'U'+memberId();
 function invitations(){
-  const records=[...growth.inviteRows(),['夏***风','26**17',1,'18:32'],['木***鱼','78**63',3,'10:15'],['落***星','91**08',6,'20:41'],['柠***茶','58**31',12,'16:08'],['云***朵','35**62',21,'08:20'],['山***月','43**77',39,'11:45']];
+  const records=[...growth.inviteRows(),...(isDemo()?[['夏***风','26**17',1,'18:32'],['木***鱼','78**63',3,'10:15'],['落***星','91**08',6,'20:41'],['柠***茶','58**31',12,'16:08'],['云***朵','35**62',21,'08:20'],['山***月','43**77',39,'11:45']]:[])];
   const today=beijingTime().slice(0,10),recent=q.get('filter')==='week';
   const shown=records.filter(([, ,days])=>!recent||days<7);
-  return `<div class="invite-poster"><small>我的邀请码</small><b>${personalCode}</b>${action('copy-invite','复制邀请码','btn white')}</div>
+  return `<div class="invite-poster"><small>我的邀请码</small><b>${personalCode()}</b>${action('copy-invite','复制邀请码','btn white')}</div>
     <p class="center-note invite-tip">将邀请码分享给好友。好友登录后，在「个人中心 → 邀请与推广 → 邀请码」完成绑定，就能在下方看到记录。</p>
     ${growth.inviteDemo()}
     <div class="invite-links">${toSection('invite-code',glyph('PenLine')+(read('friendCode','')?'查看邀请码':'绑定邀请码')+glyph('ChevronRight'))}${toSection('redeem',glyph('LayoutGrid')+'使用兑换码'+glyph('ChevronRight'))}</div>
@@ -4230,7 +4377,7 @@ document.addEventListener('click',e=>{
     case 'all-services':modal('全部功能',`<nav aria-label="所有个人功能">${groupedEntries()}${link('support',glyph('Headphones')+' 在线客服','center-entry')}</nav>`,'center-sheet');break;
 
     case 'use-coupon':{const voucher=availableCoupons().find(c=>c.id===d.coupon);if(!voucher)return;state.coupon=voucher.id;if(PLANS[state.plan].price<voucher.min)state.plan=PLANS.findIndex(p=>p.price>=voucher.min);navigate('account',{tab:'wallet'});break}
-    case 'copy-invite':copy(personalCode);break;
+    case 'copy-invite':copy(personalCode());break;
     case 'fill-code':{const input=$('.center-form input[name=code]');input.value=d.code;input.focus();$('.code-error').hidden=true;break}
   }
 });
@@ -4245,7 +4392,7 @@ document.addEventListener('submit',e=>{
   const code=data.code.trim().toUpperCase();
   const error=t=>{const el=form.querySelector('.code-error');el.hidden=false;el.textContent=t;form.elements.code.focus()};
   if(kind==='binding'){
-    if(code===personalCode)return error('不能绑定自己的邀请码。');
+    if(code===personalCode())return error('不能绑定自己的邀请码。');
     if(code!=='XY2026')return error('邀请码无效，请核对后重试。');
     save('friendCode',code);render(true);toast('邀请关系已绑定');return;
   }
@@ -4255,6 +4402,107 @@ document.addEventListener('submit',e=>{
   save('coinsHistory',[{time,reward,code},...coinsHistory()]);render(true);
   modal('兑换成功',`<div class="success-mark">✓</div><p>${reward} 已到账</p>${toSection(cash?'wallet':'coupons',cash?'查看钱包':'查看卡券','btn full')}`);
 });
+
+</script>
+  <script>
+'use strict';
+// Append after the original catalog so previously shared numeric IDs keep working.
+const channelLists=new Map(),channelHighlights=[];
+const collections=[
+  ['吃瓜爆料','街坊快报','居民们拿出自家的旧照片，把时间和地点逐一标在街区地图上。','夜市恢复营业|广场多了一架钢琴|街角出现共享花圃|河畔旧厂房开放|老字号迁回原址|公交线路改道|菜场开了深夜场|图书馆延时开放|码头重启周末渡船|露天影院重新亮灯'],
+  ['明星黑料','幕后探班','从场记的工作笔记和主创的访谈里，我们还原了这段没有出现在正片里的经历。','首演前临时换角的那一夜|歌手亲手缝好的演出服|台词本上的三种笔迹|导演为什么临时取消特写|巡演大巴上的即兴合唱|谢幕时留空的座位|配音演员带来的老收音机|一场雨改写的结局|替身演员的最后一天|新专辑里藏着谁的声音'],
+  ['网红黑料','创作者手记','这次我们跟了整整一天，从选题、布置场地到收工，记下成片里看不到的准备工作。','旅行博主的行李清单|美食直播间里的试菜员|手作达人的翻车笔记|赶海日记的潮汐表|街拍搭档第一次分工|探店视频的账单|宠物博主的等待时间|露营频道的雨天预案|健身搭档的休息日|剪辑台上没用完的素材'],
+  ['网黄合集','镜头人物','请创作者挑出自己最舍不得删去的一张照片，顺着照片里的光线，听他们讲那天发生的事。','逆光人像的秘密|胶片里的周末|复古造型师的一天|天桥上的街头舞者|窗边肖像计划|模特与服装设计师|自然光下的妆容|雨伞下的摄影师|舞台妆背后的色卡|定格在风里的裙摆'],
+  ['每日大赛','今日挑战','参赛者只能带一支镜头，不能再回到同一处取景。最后一小时，有人决定把第一组素材全部推翻。','十秒讲完一个故事|用同一首歌剪出两种情绪|只拍红色的街道|从倒影找到主角|静物也能讲故事|一扇门的九种拍法|追着影子去散步|城市声音接龙|不露面的人物肖像|定格一场日落'],
+  ['撸片精品','午夜片单','小放映厅里只剩十来位观众。散场后，大家在节目单背面写下自己记住的那一句对白。','末班地铁上的来客|星期三不开门|灯塔往南|雨落山城|转弯处有座旧影院|深蓝色的信封|陪你等天亮|山间留声机|路过第七站|短暂的漫长夏天'],
+  ['精品AV','视听赏析','我们把环境声和配乐分别听了一遍，原来在主旋律出现之前，节奏已经悄悄从环境里长了出来。','空旷大厅的回声|胶片机的齿轮声|走廊尽头的脚步|窗外传来的乐声|钟楼的低频震动|海潮与钢琴|微弱的电流声|最后三秒的静默|冷色灯下的独白|黑白画面的层次'],
+  ['伦理精选','家庭故事','围坐在饭桌两边的人，对同一件事却有完全不同的记忆。直到有人从抽屉里找出那本旧相册。','搬家前的最后一餐|奶奶的记账本|两个故乡的春节|父亲学会发语音|迟到十年的全家福|姐姐留下的自行车|外公修好的台灯|厨房里的小纸条|家里来了新房客|三代人种下的树'],
+  ['体育男大','赛场内外','训练结束后，队员们围在一块小白板前，重新画了一遍最后十秒的路线。','接力赛的最后一棒|划艇队的晨雾|球场边的候补队长|长跑选手的配速表|游泳馆关灯之前|体能教练的秒表|第一次客场出发|攀岩队试走新路线|校友重返田径场|雨中加时赛'],
+  ['学生校园','大学生活','毕业展筹备组把每一段投稿按时间贴在墙上，拼出了这个学期最普通也最难忘的一天。','毕业展的第一件作品|大学社团的招新日|图书馆里的留言卡|天文社观星之夜|音乐系的期末演出|校报排版室的灯|建筑系的纸模型|大学食堂新菜单|露台上的电影课|木工课的毕业礼物'],
+  ['奇趣百科','好奇实验室','我们带着问题请教了现场的老师傅，再做一次简单的对照，把容易忽略的差别放在了一起。','地铁站为何有风|彩虹为什么是弧形|候鸟如何辨别方向|教堂里的声音为何悠长|霓虹字如何弯出弧线|旧照片为何泛黄|海水的颜色从何而来|剧场的座椅为何是红色|风铃怎样调音|树木如何留下年轮'],
+  ['看片娱乐','银幕闲谈','把故事的开头和结尾放在一起看，会发现同一个道具出现了两次，只是这次换了一个人拿着。','追车戏里的慢动作|喜剧演员如何接梗|推理片的第一条线索|海报里消失的角色|片尾字幕后的彩蛋|同一场戏的两个版本|原著与改编的距离|导演客串的三秒钟|没有对白的开场|一镜到底的魔术'],
+  ['超前点播','新剧抢先看','本集把视角交给上一集的配角。随着藏在门后的包裹被打开，事情开始向另一个方向发展。','《一号站台》乘客名单|《雾港》船长归来|《晚风里》意外来客|《纸上剧场》最后一幕|《回声谷》山间电话|《风的地址》无人签收|《第六街》神秘房东|《南城档案》遗失的地图|《慢车》下一站|《彼岸书店》换书日'],
+  ['51原创','城市观察','为了保留现场的节奏，我们把拍摄时间提早了一小时。镜头架好后，意外的主角从画面边缘走了进来。','清晨四点的面包车|台风过后的码头|老巷子里的手艺人|在天桥上等一朵云|旧城墙旁的慢跑者|把夜色装进旅行箱|一路向西的绿皮车|桥洞下的爵士乐|山顶的天气观测员|菜场里的最后一单'],
+  ['PMV混剪','踩点混剪','前半段用脚步声替代鼓点，副歌响起时再切到宽画幅。注意第二次转场时掠过的那一束光。','霓虹闪烁与电子鼓点|跟着贝斯穿过隧道|一段舞步连接五座城|四季花开卡点合集|当车灯遇上合成器|用吉他扫弦切换天色|用雨点拼成前奏|滑板公园的节拍|落日余晖里的慢摇|航拍山海的交响曲'],
+  ['成人短剧','AI 剧场','主人公把今天发生的事写进日志，第二天醒来，纸上却多出了一行来自未来的批注。','交换昨天的人|第十三个月|时间修理铺|来自星环的旅客|会移动的城市|永不关灯的房间|雨天失物处|镜子另一侧的我|零点的第二封邮件|倒放的春天'],
+  ['成人漫剧','AI 绘卷','原画里不起眼的线条在夜色里连成一张地图，年轻的制图师顺着标记，走到一座从未见过的城门前。','浮岛邮差|云鲸的旅程|森林里的钟表匠|纸灯引路人|月光列车长|水下藏书楼|守星人的手稿|机械花园|画中长安|山神的渡口']
+];
+const observations=[
+  '从最早的一份记录开始，按时间还原这段经历。','换个位置再看一次，最先吸引人的细节也变了。','一起认识故事里那个很少被提起的人。','从准备到结束，这次记录跨越了整整一天。','在大家熟悉的场景里，找到了意料之外的变化。',
+  '这次从一个小细节开始，看看它如何改变整个故事。','把两份截然不同的记录放在一起，答案慢慢清晰起来。','一次临时的决定，让故事出现转折。','从第一版草稿到最后的呈现，保留了最初的想法。','回到故事的起点，听听后来发生了什么。'
+];
+collections.forEach(([sub,series,intro,subjects],section)=>{
+  const {name}=NAV.find(d=>d.page==='category'&&d.items?.includes(sub));
+  if(!channelLists.has(name))channelLists.set(name,new Map([['全部',[]]]));
+  const topics=channelLists.get(name),category=name+'·'+sub;
+  const list=subjects.split('|').map((subject,i)=>{
+    const id=POSTS.length,title=subject+'｜'+series,summary=subject+'。'+observations[i];
+    const p={id,title,category,summary,author:editors[(section+i)%editors.length],cover:art[(section*3+i)%art.length],
+      time:'12-0'+(8-Math.floor(i/3))+' '+(20-i)+':15',heat:89-(section*13+i*7)%55,comments:18+(section*9+i*13)%92,
+      body:[subject,intro,observations[i]],afterword:'关于「'+subject+'」，你还记得哪些片段？欢迎在评论里补上你的见闻。'};
+    if(i%4===1)articleIds.add(id);
+    POSTS.push(p);return p;
+  });
+  topics.set(sub,list);channelHighlights.push(list[0]);
+});
+for(const sections of channelLists.values()){
+  const lists=[...sections.values()].slice(1);
+  sections.set('全部',indices(PAGE_SIZE).flatMap(i=>lists.map(list=>list[i])));
+}
+const reports={
+  3:['五点二十分，头一屉包子出了锅。旁边卖花的人也到了，扎好的花束就靠在刚卸下的菜筐边。','六点整，公交车拐进市场。司机拉开窗户，摊主递过去一杯没放糖的豆浆。'],
+  6:['二月窗前裹着一层雾，五月藤蔓已经攀上窗框。到了八月，老人开始挪动藤椅躲太阳。','十二月再去，老人邀请我们进屋喝茶。从里面望出去，才发现对面就是我们站了一年的地方。'],
+  7:['午休时，木匠的女儿特地赶来，指着那一点掉漆的地方说，这是父亲最后一次替店里补色。','花店给新招牌装上了转轴。每逢周年，店主便把老名字翻到街上这一面。'],
+  10:['观众席的灯由后向前熄灭。等最后一个人走出侧门，值班员才开始清点失物。','那一晚他们捡到一只手套和两本节目册。第二天，三件东西都有了主人。'],
+  13:['第二站的油条铺只收零钱。老板娘说，铁盒盖响一声，她就知道该往锅里多放两根了。','骑到第三站已过九点。最先招呼我们的人，正是清晨在第一站遇见的送菜师傅。'],
+  16:['两幅地图对齐，少掉的那条巷子其实还在。它已经并入相邻的街道，只是没有单独的路牌。','我们把旧名写在地图边上，标注了街坊提供的读音。这大概是这条街最小的一次修订。'],
+  18:['先关掉闪光灯，把对焦点放到玻璃上的水珠。把亮度往下调一点，路灯会化成柔和的圆斑。','第二张再对焦到远处的街灯。保持取景不变，两张照片放在一起，清晰与模糊刚好互换。']
+};
+for(const [id,[extra,afterword]] of Object.entries(reports)){
+  const p=POSTS[id];p.body[2]=extra;p.afterword=afterword;
+}
+// The second page contains new works, never a reversed copy of page one.
+for(const [shelf,titles] of [
+  [BOOKS,'风雪邮差|雨巷拾光|北城有约|重返月台|书店不打烊|春山剑影|凡星录|穿云手记|拾梦旅社|明日画室'],
+  [COMICS,'薄荷汽水|屋顶观星台|云海便利店|灯塔来客|白鲸旅团|街角猫咖|小岛乐队|双城漫游|蓝色风筝|雨季之后']
+]){
+  titles.split('|').forEach((title,i)=>{
+    const source=shelf[i],comic=shelf===COMICS;
+    shelf.push({id:source.id+10,title,letter:title[0],type:source.type,genre:shelf[(i+3)%10].genre,color:colors[(i+6)%10],
+      views:(5.6-i*.34).toFixed(1),saved:(1.3-i*.08).toFixed(1),chapters:12+i*2,complete:i%2===0,
+      tags:comic?comicTopics[(i+3)%10]:[]});
+  });
+}
+const serials={
+  0:[
+    ['旧街来信','信封上只写了「林晚收」，邮戳来自海港旧街。林晚循着地址找过去，发现书店门口那块褪色的木牌还在。','风铃轻响，柜台后的许川抬起头。他没问她这些年去了哪里，只把一本旧日记推到她面前。','日记里夹着一张明信片。背面是一行熟悉的字：等海风再起时，回来看看。','明信片下面还压着一张船票，目的地是早已停航的白沙岛。'],
+    ['海边的约定','林晚把船票举到灯下。十二年前，母亲答应带她去岛上看灯塔，出发那天却突然改了主意。','许川说，书店在替一位老人保管一只铁盒。她要是来了，就带她去旧码头。','沿着防波堤走了半小时，他们在售票窗前停下。窗玻璃后面，摆着一张母亲年轻时的合影。','照片里还有一个人。林晚在书店的墙上见过他。'],
+    ['重逢的午后','下午三点，合影里的老人骑着单车来了。车篮里放着的铁盒被毛巾包了两层。','「你妈妈总担心海水把磁带泡坏。」老人打开盒盖。里面的磁带一盘挨着一盘，每盘都有日期。','第一盘是风声，第二盘是海鸟。到了第三盘，母亲笑着喊了一声她的小名。','背景里传来两声风铃。录音的地点，正是他们刚刚离开的旧书店。'],
+    ['风铃与旧书','回去时书店已经打烊。许川从阁楼上搬下一台录音机，把第三盘磁带翻到了背面。','母亲念出一串书名。林晚沿着书架一本本找过去，发现每本书的扉页都有半枚印章。','把书并排摆在柜台上，印章拼出一幅细长的航线图。','航线从旧码头出发，终点却不是白沙岛，而是岛背面一座没有名字的礁石。'],
+    ['未寄出的信','最后一本书里夹着一封没有贴邮票的信。信上说，岛背面的小屋曾经是渔民们共用的图书室。','原来母亲不是忘了那次约定。那天的船被临时用来运书，她答应等图书室落成，再亲手带林晚上岛。','林晚折起航线图，请许川帮她把这些年积下的旧书捆好。','第二天清晨，两人在码头搭上送补给的船。船舱里有整整三箱书。']
+  ],
+  100:[
+    ['空白明信片','夏至，阿遥在海边的旧屋收到一张空白明信片。','窗边透过来的光，照出了纸上的蓝色波纹。','「把它放在海水里。」门外有人提醒她。','她回过头，只看见一辆白色自行车。'],
+    ['钟楼的暗号','阿遥把明信片浸进退潮留下的水洼。','蓝色波纹变成了四个字：三点，钟楼。','她想起儿时和小满约好，每年夏至都要回来听钟。','钟楼外，那辆白色自行车靠在树下。'],
+    ['重逢的午后','三点整。钟楼没有响，楼上传来一阵口哨。','「小满！」阿遥认出了童年的暗号。','小满一手转着生锈的齿轮，一手递来一枚铜铃。','「赶在日落前，我们让它再响一次吧。」'],
+    ['藏在风铃里的齿轮','齿轮缺了半个齿，小满翻开守钟人的维修手册。','夹页里画着旧屋的风铃，旁边标了一个小小的圆。','阿遥跑回去，拧开铃盖，里面正好藏着备用零件。','夕阳还剩一半，两个影子飞快地冲上楼梯。'],
+    ['钟声再次响起','咔哒。钟摆重新晃了起来。','第一声钟响，惊起屋顶上一群白鸽。','小满从钟箱里取出厚厚一叠明信片，全都写着阿遥的名字。','「以后不用寄了。」阿遥笑着指了指隔壁刚亮灯的窗。']
+  ]
+};
+const chapterPlaces=['旧街','天台','码头','雨巷','山谷','车站','灯塔','花店','河岸','小岛'];
+const chapterObjects=['来信','约定','合影','风铃','钥匙','手稿','足迹','回声','地图','访客'];
+function chapterData(b,ch){
+  const known=serials[b.id]?.[ch-1];
+  if(known)return {title:known[0],lines:known.slice(1)};
+  const location=chapterPlaces[(ch-1+b.id*3)%10],item=chapterObjects[(Math.floor((ch-1)/10)+ch+b.id)%10];
+  const who=b.id===0?'林晚':b.id===100?'阿遥':['木棉','小安','宁远','星野','程一'][b.id%5];
+  const clue=['背后的一行小字','日历上标红的日期','录音里重复的数字','一张没有寄出的照片','被划掉的名字'][(ch+b.id)%5];
+  const title=location+'的'+item;
+  return {title,lines:[location+'刚下过雨。'+who+'照着笔记里的地址，终于找到了第 '+ch+' 个标记。',
+    '那本写着《'+b.title+'》的册子翻到这一页，旁边用铅笔圈出了「'+item+'」两个字。',
+    '还记得'+clue+'吗？'+who+'把两条线索放到一起，那些看似无关的记号连成了一条路。',
+    ch<b.chapters?'顺着路走下去，下一个记号出现在'+chapterPlaces[(ch+b.id*3)%10]+'。':b.complete?'最后一页合上，故事回到了最初的地方。':'笔记里还留着一页空白，等着新的故事。']};
+}
 
 </script>
   <script>
@@ -4415,6 +4663,14 @@ function pairAds(){
     if(prev){spot.style.height=prev.offsetHeight+'px';pairedSize.observe(prev,{box:'border-box'})}
   }
 }
+for(const [name,sections] of channelLists){
+  const group=document.createElement('optgroup');group.label=name;
+  for(const sub of sections.keys()){
+    const all=sub==='全部';
+    group.append(new Option(all?name:name+' · '+sub,'category?name='+name+(all?'':'&sub='+sub)));
+  }
+  $('#page-jump').append(group);
+}
 const routeViews={support,following,home,category:home,ranking,detail,author,community,discussion,acg,account,search,book,reader,products,download,notice:official};
 const jumps={account:'account',detail:'detail?id=1',discussion:'discussion?id=c2',notice:'category?name=官方信息&sub=官方公告',reader:'acg',book:'acg'};
 function render(preserve=false){
@@ -4430,13 +4686,18 @@ function render(preserve=false){
   $('#phone-bar').innerHTML=article&&phone?`<nav class="phone-actions" aria-label="帖子互动">${actionButtons(currentPost())}</nav>`:'';
   $('#phone-tools').innerHTML=phone&&!help&&route!=='account'?tools(true):'';
   if(!help&&!mobileAccount)chatPromo.mount(phone);
+  if(!missing&&['detail','discussion'].includes(route))restoreDraft();
   if(route==='account')syncAccountNav();
   if(help)scrollChat();
   $('#page-jump').value=route==='search'?(q.has('trends')?'search?trends=1':q.get('q')==='城柿夜航'?'search?q=城柿夜航':'search'):route==='account'&&q.get('tab')==='history'?'account?tab=history':route==='category'?(wall.active()||infoHub.active()?'category?name=官方信息&sub='+q.get('sub'):isOfficial()?jumps.notice:q.get('name')==='每日推荐'?'category?name=每日推荐':q.get('name')==='精品导航'?'products':'home'):jumps[route]||route;
   const quick=$('#page-jump');
+  if(route==='category'&&channelLists.has(q.get('name'))){
+    const name=q.get('name'),sub=q.get('sub');
+    quick.value='category?name='+name+(channelLists.get(name).has(sub)?'&sub='+sub:'');
+  }
   const groupOption=quick.querySelector('option[value="account?tab=groups"]');
   groupOption.hidden=groupOption.disabled=phone;
-  if(missing)quick.value={post:q.get('id')==='offline'?'detail?id=offline':'detail?id=deleted',discussion:'discussion?id=missing',author:'author?name=已注销用户'}[missing];
+  if(missing)quick.value={book:'book?id=missing',chapter:'reader?id=0&chapter=999',post:q.get('id')==='offline'?'detail?id=offline':'detail?id=deleted',discussion:'discussion?id=missing',author:'author?name=已注销用户'}[missing];
   if(route==='account'&&q.get('tab')==='messages')quick.value='account?tab=messages';
   if(route==='detail'&&q.has('comment')&&!missing)quick.value='detail?id=1&comment=team-reply';
   if(route==='ranking'&&q.get('period')==='day')quick.value='ranking?period=day';
@@ -4449,6 +4710,19 @@ function render(preserve=false){
   startBanner();pairAds();if(wall.active()&&!preserve)wall.onEntry();if(preserve)scrollToY(y);syncNavigation();
 }
 function returnFromPage(){
+  const from=history.state?.previous?new URL(history.state.previous).hash:'';
+  if(route==='book'||route==='reader'){
+    if(history.state?.previous)history.back();
+    else if(route==='reader'&&getBook())navigate('book',{id:getBook().id});
+    else navigate('acg',{type:getBook()?.type||(Number(q.get('id'))>=100?'漫画':'小说')});
+    return true;
+  }
+  if(route==='account'&&q.get('tab')==='messages'&&q.has('message')&&!guestAccount()){
+    const params=new URLSearchParams(q);params.delete('message');
+    if(from===href('account',params))history.back();
+    else{history.replaceState(history.state,'',href('account',params));parseRoute()}
+    return true;
+  }
   if(route==='account'){
     const prev=history.state?.previous;
     if(state.mode==='h5'){
@@ -4468,10 +4742,6 @@ function returnFromPage(){
   else navigate(['community','category','home','products'].includes(defaults[route])?defaults[route]:'home',route==='notice'?noticeParams:{});
   return true;
 }
-addEventListener('hashchange',e=>{
-  if(history.state===null&&e.oldURL!==e.newURL)history.replaceState({previous:e.oldURL},'');
-});
-history.replaceState(history.state||{},'');
 document.addEventListener('click',event=>{
   const d=event.target.closest('[data-action]')?.dataset;
   if(d?.action==='hide-spot'){phoneSpotHidden=true;event.target.closest('.phone-spot')?.remove();$('#phone-tools .download-tool')?.focus({preventScroll:true})}
