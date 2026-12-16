@@ -267,11 +267,43 @@ body.h5 .sponsor-name{width:2.2em;text-wrap:balance;overflow-wrap:anywhere}
 .search-discovery .history-item{background:var(--page);border:0;max-width:100%;font-size:13px}
 .search-discovery .history-item button{background:none;padding:7px 4px 7px 12px;overflow-wrap:anywhere}
 .search-discovery .history-item .delete-history{margin:0;padding:4px 10px 4px 4px}
-.no-searches{width:100%;color:var(--muted);padding:12px;text-align:center}.no-searches small{display:block;margin-top:6px}
+.no-searches{color:var(--muted);font-size:13px;line-height:20px}
+.search-discovery .search-history:has(.no-searches){margin:8px 0 14px;padding-bottom:16px}
+body.h5 .no-searches{font-size:12px}
 .search-chips,.search-recovery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:10px}
 .search-chips button{border-radius:8px;min-height:40px;color:#008570;background:var(--soft);font-weight:500;padding-inline:4px}
 .search-chips button:hover{background:#d1efe6}.popular-tags,.search-alternatives .search-chips{margin-top:12px}
-.popular-tags button{min-height:34px}.search-alternatives button{background:white;border:1px solid var(--line);color:var(--ink)}
+
+/* Search tag cloud: compact counts share the topic colour. */
+.hero-top .search-popover{left:50%;right:auto;transform:translateX(-50%);width:max(100%,min(650px,78vw))}
+.search-popover{overscroll-behavior:contain}
+.search-discovery .cloud-tools{display:flex;gap:12px;align-items:center}
+.search-discovery .cloud-tools .text-btn+.text-btn:not([aria-expanded=true])::before{content:"";width:1px;height:12px;margin-right:8px;background:var(--line)}
+.search-discovery .cloud-tools .text-btn{padding:5px 0;gap:4px;min-height:32px}
+.search-discovery .cloud-tools [data-action=toggle-tags]{color:#586675}
+.cloud-tools [data-action=toggle-tags][aria-expanded=true] .glyph{transform:rotate(-90deg)}
+.search-discovery .cloud-tools button:hover{color:#00685a}
+.popular-tags{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.popular-tags [data-tone="0"]{--tag-ink:#3064c9;--tag-bg:#eff5ff;--tag-edge:#d4e2ff}
+.popular-tags [data-tone="1"]{--tag-ink:#7850bf;--tag-bg:#f5f0ff;--tag-edge:#e6d9ff}
+.popular-tags [data-tone="2"]{--tag-ink:#c53964;--tag-bg:#fff0f4;--tag-edge:#ffd7e1}
+.popular-tags [data-tone="3"]{--tag-ink:#087d70;--tag-bg:#e9faf5;--tag-edge:#bfeedd}
+.popular-tags [data-tone="4"]{--tag-ink:#538021;--tag-bg:#f4fbe8;--tag-edge:#ddedbe}
+.popular-tags [data-tone="5"]{--tag-ink:#ad5a13;--tag-bg:#fff6e8;--tag-edge:#ffdfb9}
+.popular-tags .cloud-tag{display:inline-flex;align-items:baseline;justify-content:center;gap:8px;padding:8px 15px;min-height:38px;white-space:nowrap;border:1px solid var(--tag-edge);border-radius:14px;background:linear-gradient(160deg,var(--tag-bg),#ffffffa6),var(--tag-bg);color:var(--tag-ink);font-size:14px;font-weight:600;line-height:20px;transition:border-color .15s,box-shadow .15s}
+.cloud-tag small{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;opacity:.88}
+.search-discovery .cloud-tag:is(:hover,:focus-visible){color:var(--tag-ink);border-color:currentColor;box-shadow:0 2px 6px var(--tag-bg);filter:none}
+.search-discovery .cloud-tag:active{background:var(--tag-edge)}
+.search-popover .popular-tags{gap:9px}
+.search-popover .cloud-tag{padding:7px 12px;font-size:13px;border-radius:12px;min-height:36px}
+body.h5 .popular-tags{gap:9px 8px}
+body.h5 .popular-tags .cloud-tag{font-size:13px;gap:6px;min-height:36px;padding:7px 13px;border-radius:12px}
+body.h5 .cloud-tag small{font-size:11px}
+body.h5 .search-discovery .cloud-tools{gap:10px}
+body.h5 .search-discovery .cloud-tools .text-btn{font-size:12px}
+@media(max-width:360px){body.h5 .popular-tags .cloud-tag{font-size:12px;gap:5px;padding-inline:8px}body.h5 .popular-tags{gap:7px 6px}}
+@media(prefers-reduced-motion:reduce){.popular-tags{animation:none}.popular-tags .cloud-tag{transition:none}}
+.search-alternatives button{background:white;border:1px solid var(--line);color:var(--ink)}
 
 .result-heading{margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.result-heading h2{flex:none}
 .result-heading p{color:var(--muted);overflow-wrap:anywhere;text-align:right;font-size:13px}
@@ -1867,9 +1899,10 @@ let visitId=crypto.randomUUID();
 const visits=new Map();
 history.replaceState({...history.state,visitId},'');
 function changeRoute(e){
-  visits.set(visitId,{y:scrollYNow(),mode:state.mode,sort:state.sort,communityType:state.communityType,communitySort:state.communitySort,hotBatch:state.hotBatch,creatorPage,tagBatch});
+  visits.set(visitId,{y:scrollYNow(),mode:state.mode,sort:state.sort,communityType:state.communityType,communitySort:state.communitySort,hotBatch:state.hotBatch,creatorPage,tagBatch,showAllTags});
   const previous=history.state?.visitId;
   const snapshot=visits.get(previous);
+  showAllTags=snapshot?.showAllTags??false;
   visitId=snapshot?previous:crypto.randomUUID();
   if(!snapshot)history.replaceState({...history.state,visitId,previous:e.oldURL},'');
   if(visits.size>160)visits.delete(visits.keys().next().value);
@@ -2141,21 +2174,47 @@ addEventListener('scroll',hideHotTip,{capture:true,passive:true});
 addEventListener('resize',hideHotTip);
 
 const tagBatches=[
-  ['今日热点','原创混剪','AI短剧','电影推荐','演唱会','新剧热议'],
-  ['城市夜行','海边','花店','吉他','街头早餐','云端邮局'],
-  ['乐队排练','奇幻','旧地图','蓝调时刻','平行来信','幕后']
+  ['今日热点','原创混剪','AI短剧','街头摄影','电影推荐','奇幻','城市夜景','演唱会','市井烟火','悬疑','海边','音乐现场','旅行','青春','新剧热议','夜拍','治愈','舞台幕后'],
+  ['城市夜行','科幻短片','花店','吉他','街头早餐','云端邮局','露天电影','生活记录','漫画','校园','剪辑技巧','美食','星空','时间旅行','老街记忆','黑胶唱片','夜市','人像摄影'],
+  ['乐队排练','夏日','旧地图','蓝调时刻','平行来信','幕后','小说','街头表演','长镜头','深夜食堂','城市骑行','灯塔','平行时空','随手拍','早市见闻','AI影像','一镜到底','风光摄影']
 ];
-let tagBatch=0;
+let tagBatch=0,showAllTags=false;
 const taggedPosts={'今日热点':[],'电影推荐':[2,9,12,17],'演唱会':[0,5,10,14,15],'新剧热议':[2,12,17]};
 function searchChips(words,cls=''){
   return `<div class="search-chips ${cls}">${words.map(word=>action('search-word',esc(word),'',`data-word="${esc(word)}"`)).join('')}</div>`;
 }
+// The cloud and the result tabs count the same items, before pagination or ads.
+const normalizeSearch=s=>String(s??'').replace(/\s/g,'').toLowerCase();
+function searchMatches(word){
+  const key=normalizeSearch(word);
+  const matches=(...fields)=>fields.some(s=>normalizeSearch(s).includes(key));
+  const tags=word==='今日热点'?liveTopics().map(({p})=>p.id):Object.hasOwn(taggedPosts,word)?taggedPosts[word]:[];
+  const found=POSTS.filter(p=>tags.includes(p.id)||matches(p.title,p.detailTitle,p.category,p.author,p.summary,...(p.topics||[])));
+  const posts=discussions().filter(p=>matches(p.title,p.text,p.body,p.author,p.category,...p.tags));
+  const books=[...BOOKS,...COMICS].filter(b=>matches(b.title,b.genre,b.type,b.type==='漫画'?'夏日企划组':'海岸线',...(b.tags||[])));
+  return {found,posts,books,key,count:found.length+posts.length+books.length};
+}
+function tagCloud(){
+  const words=showAllTags?tagBatches.flatMap((_,i)=>tagBatches[(tagBatch+i)%tagBatches.length]):tagBatches[tagBatch];
+  const buttons=words.map((word,i)=>{
+    const {count}=searchMatches(word);
+    const label=esc(word);
+    return action('search-word',`<span>${label}</span><small>${count}</small>`,'cloud-tag',
+      `data-word="${label}" data-tone="${i%6}" aria-label="${label}，${count} 部作品" title="${count} 部作品"`);
+  });
+  return `<div id="popular-cloud" class="popular-tags" role="group" aria-label="热门标签及作品数量">${buttons.join('')}</div>`;
+}
 function searchDiscovery(){
   const history=state.searches.map(t=>`<span class="history-item">${action('search-word',esc(t),'',`data-word="${esc(t)}"`)}${action('delete-search','×','delete-history',`data-word="${esc(t)}" aria-label="删除搜索历史 ${esc(t)}"`)}</span>`).join('');
   return `<section class="search-discovery panel"><div class="between"><h3>搜索历史</h3>${history?action('clear-searches','清空全部','text-btn'):''}</div>
-    <div class="search-history">${history||'<div class="no-searches">暂无搜索历史<small>搜索历史仅保存在当前设备</small></div>'}</div>
-    <div class="between tag-heading"><h3><span aria-hidden="true">🔥</span>热门标签</h3>${action('shuffle-tags',glyph('RefreshCw')+'换一换','text-btn','aria-label="换一换热门标签"')}</div>
-    ${searchChips(tagBatches[tagBatch],'popular-tags')}</section>`;
+    <div class="search-history">${history||'<div class="no-searches">暂无搜索记录，搜索历史仅保存在本机</div>'}</div>
+    <div class="between tag-heading"><h3><span aria-hidden="true">🔥</span>热门标签</h3>
+      <div class="cloud-tools">
+        ${action('shuffle-tags',glyph('RefreshCw')+'换一换','text-btn','aria-label="换一换热门标签"'+(showAllTags?' hidden':''))}
+        ${action('toggle-tags',(showAllTags?'收起':'更多')+glyph('ChevronRight'),'text-btn',`aria-expanded="${showAllTags}" aria-controls="popular-cloud"`)}
+      </div>
+    </div>
+    ${tagCloud()}</section>`;
 }
 function searchEmpty(word){
   const phone=state.mode==='h5';
@@ -2174,15 +2233,10 @@ function search(){
   const word=(q.get('q')||'').trim(),phone=state.mode==='h5';
   if(!word)return `<main class="main search-main">${q.has('trends')?'':searchDiscovery()}${hotPanel(true)}</main>`;
 
-  const normalize=s=>String(s??'').replace(/\s/g,'').toLowerCase(),key=normalize(word);
-  const matches=(...fields)=>fields.some(s=>normalize(s).includes(key));
-  const tags=word==='今日热点'?liveTopics().map(({p})=>p.id):Object.hasOwn(taggedPosts,word)?taggedPosts[word]:[];
-  const found=POSTS.filter(p=>tags.includes(p.id)||matches(p.title,p.detailTitle,p.category,p.author,p.summary,...(p.topics||[])));
-  const posts=discussions().filter(p=>matches(p.title,p.text,p.body,p.author,p.category,...p.tags));
-  const books=[...BOOKS,...COMICS].filter(b=>matches(b.title,b.genre,b.type,b.type==='漫画'?'夏日企划组':'海岸线',...(b.tags||[])));
+  const {found,posts,books,key}=searchMatches(word);
   const groups={article:found.filter(p=>articleIds.has(p.id)),video:found.filter(p=>!articleIds.has(p.id)),post:posts,comic:books.filter(b=>b.type==='漫画'),novel:books.filter(b=>b.type==='小说')};
   const kind=Object.hasOwn(libraryKinds,q.get('kind'))?q.get('kind'):'all';
-  const all=[...found,...posts,...books].sort((a,b)=>Number(normalize(b.title).includes(key))-Number(normalize(a.title).includes(key)));
+  const all=[...found,...posts,...books].sort((a,b)=>Number(normalizeSearch(b.title).includes(key))-Number(normalizeSearch(a.title).includes(key)));
   const results=kind==='all'?all:groups[kind];
   const tabs=Object.entries(libraryKinds).map(([id,label])=>`<a href="${href('search',{q:word,kind:id})}" ${id===kind?'aria-current="page"':''}>${label}<small>${id==='all'?all.length:groups[id].length}</small></a>`).join('');
   const row=p=>p.type==='小说'||p.type==='漫画'?bookRow(p):p.type?communityPost(p):videoCard(p);
@@ -2194,7 +2248,7 @@ function search(){
 function mobileBanner(){return `<div class="mobile-banner">${bannerArt(true)}</div>`;}
 function closeSearchMenu(){const menu=$('.search-popover');if(menu)menu.hidden=true;}
 function openSearchMenu(){
-  const menu=$('.search-popover');if(!menu)return;
+  const menu=$('.search-popover');if(!menu||!menu.hidden)return;
   menu.innerHTML=searchDiscovery();menu.hidden=false;
 }
 function refreshSearchHistory(){
@@ -2208,10 +2262,17 @@ document.addEventListener('focusin',e=>{
 document.addEventListener('click',e=>{
   if(e.target.closest('.header-search input'))openSearchMenu();
   else if(!e.composedPath().some(n=>n.matches?.('.header-search')))closeSearchMenu();
-  const shuffle=e.target.closest('[data-action=shuffle-tags]');
-  if(shuffle){
-    tagBatch=(tagBatch+1)%tagBatches.length;
-    shuffle.closest('.search-discovery').querySelector('.popular-tags').outerHTML=searchChips(tagBatches[tagBatch],'popular-tags');
+  const control=e.target.closest('.cloud-tools button');
+  if(control){
+    const panel=control.closest('.search-discovery');
+    if(control.dataset.action==='shuffle-tags')tagBatch=(tagBatch+1)%tagBatches.length;
+    else{
+      showAllTags=!showAllTags;
+      control.setAttribute('aria-expanded',String(showAllTags));
+      control.innerHTML=(showAllTags?'收起':'更多')+glyph('ChevronRight');
+      panel.querySelector('[data-action=shuffle-tags]').hidden=showAllTags;
+    }
+    panel.querySelector('.popular-tags').outerHTML=tagCloud();
   }
   if(e.target.closest('[data-action=retry-search]')){navigate('search');}
 });
