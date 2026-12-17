@@ -2652,17 +2652,19 @@ function home(){
 // Use the post itself as the source for the title, preview and destination.
 
 let trendTick=0;
-function trendStatus(p,rank,change,now){
-  if(p.firstRankedAt<=now&&now-p.firstRankedAt<10*60000)return '<span class="hot-state new" title="近 10 分钟首次上榜" aria-label="近 10 分钟首次上榜">新</span>';
+function trendStatus(p,rank,change){
+  // Freeze new entries at the demo snapshot while heat and rankings change.
+  const age=trendSnapshot-p.firstRankedAt;
+  if(age>=0&&age<10*60000)return '<span class="hot-state new" title="近 10 分钟首次上榜" aria-label="近 10 分钟首次上榜">新</span>';
   if(rank<=3)return '<span class="hot-state" title="近 1 小时热度前三" aria-label="近 1 小时热度前三">热</span>';
   return change>0?'<span class="trend-steady trend-up" title="热度上升" aria-label="热度上升">↗</span>':'<span class="trend-steady" title="热度回落" aria-label="热度回落">↘</span>';
 }
 function hotPanel(table=false){
-  const start=state.hotBatch*10,now=Date.now();
+  const start=state.hotBatch*10;
   return `<aside class="panel hot-panel${table?' trend-table':''}" aria-label="实时热点"><div class="between"><h3><i class="live-dot"></i>实时热点</h3>${action('shuffle',glyph('RefreshCw')+'换一换','text-btn')}</div>
     ${table?'<div class="trend-key"><span><b>热</b>近 1 小时热度前三</span><span><b>新</b>近 10 分钟首次上榜</span></div><div class="trend-fields"><span>序</span><span>封面</span><span>标题</span><span>热度</span><span>趋势</span></div>':''}
     ${liveTopics().map(({p,heat,change},i)=>{
-      const rank=start+i+1,status=trendStatus(p,rank,change,now);
+      const rank=start+i+1,status=trendStatus(p,rank,change);
       return link('detail',`<span class="hot-rank ${rank<=3?'top':''}">${rank}</span>${table?`<img src="${p.cover}" alt="">`:''}<span class="hot-title">${esc(p.title)}</span>
         ${table?'':status}<span class="hot-heat">${heat.toFixed(1)}万</span>${table?status:''}`,'hot-row',{id:p.id});
     }).join('')}
