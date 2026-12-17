@@ -269,11 +269,10 @@ body.h5 .no-searches{font-size:12px}
 /* Standalone tag cloud */
 .search-popover{overscroll-behavior:contain}
 .cloud-panel .cloud-tools{display:flex;gap:12px;align-items:center}
-.cloud-panel .cloud-tools .text-btn+.text-btn:not([aria-expanded=true])::before{content:"";width:1px;height:12px;margin-right:8px;background:var(--line)}
+.cloud-panel .cloud-tools .text-btn+.text-btn::before{content:"";width:1px;height:12px;margin-right:8px;background:var(--line)}
 .cloud-panel .cloud-tools .text-btn{padding:5px 0;gap:4px;min-height:32px}
-.cloud-panel .cloud-tools [data-action=toggle-tags]{color:#586675}
-.cloud-tools [data-action=toggle-tags][aria-expanded=true] .glyph{transform:rotate(-90deg)}
-.cloud-panel .cloud-tools button:hover{color:#00685a}
+.cloud-panel .cloud-tools .all-tags{color:#586675}
+.cloud-panel .cloud-tools .text-btn:hover{color:#00685a}
 .popular-tags{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .popular-tags [data-tone="0"]{--tag-ink:#3064c9;--tag-bg:#eff5ff;--tag-edge:#d4e2ff}
 .popular-tags [data-tone="1"]{--tag-ink:#7850bf;--tag-bg:#f5f0ff;--tag-edge:#e6d9ff}
@@ -311,7 +310,7 @@ body.h5 .cloud-panel .cloud-tools .text-btn{font-size:12px}
 .smart-suggestions h3,.cloud-highlights h2{display:flex;align-items:center;gap:7px;font-size:18px;line-height:30px}
 .smart-suggestions h3 .glyph{width:21px;height:21px;color:#008e78}
 .smart-suggestions .text-btn,.tag-heading .text-btn{font-size:13px;color:#546873;min-height:36px;white-space:nowrap}
-.smart-suggestions .text-btn:hover,.cloud-panel .cloud-tools button:hover{color:#007561}
+.smart-suggestions .text-btn:hover,.cloud-panel .cloud-tools .text-btn:hover{color:#007561}
 .smart-suggestions+.single-ad{margin-top:18px}
 .suggestion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
 .suggestion-card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
@@ -1046,6 +1045,29 @@ body.h5 .ih-box .ih-shortcut{border-radius:0}
 body.h5 .ih-entry h3,body.h5 .ih-job summary b,body.h5 .ih-steps b{font-size:15px}
 @media(max-width:360px){body.h5 .main.ih-main{--pad:12px}body.h5 .ih-main .ih-hero{padding:16px 12px}body.h5 .ih-art{top:10px}body.h5 .ih-main .ih-hero .ih-buttons>*{padding-inline:8px}body.h5 .ih-filters a{padding-inline:6px}body.h5 .ih-entry .ih-mailrow{display:grid;justify-items:start}}
 
+/* Both submission paths are directly selectable. */
+.pitch-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:20px}
+.pitch-card{--tone:#057962;--wash:#e0f7f0;--edge:#b4e6d7;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto;align-items:center;gap:12px;text-align:left;padding:var(--pad);border:1px solid var(--edge);border-radius:16px;background:linear-gradient(125deg,white 35%,var(--wash));color:var(--tone);transition:box-shadow .2s,border-color .2s}
+.pitch-card.paid{--tone:#a65510;--wash:#fff1d6;--edge:#f5d4a7}
+.pitch-card i{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--wash)}
+.pitch-card i .glyph{width:26px;height:26px}
+.pitch-card strong{font-size:22px;line-height:1.4}
+.pitch-card span,.pitch-card b{grid-column:1/-1}
+.pitch-card span{align-self:start;color:#475963;line-height:1.75;font-size:15px;text-wrap:pretty}
+.pitch-card b{display:inline-flex;justify-self:start;align-items:center;gap:8px;margin-top:6px;padding:10px 15px;background:var(--tone);color:white;border-radius:9px;font-size:14px;line-height:1.5;font-weight:600}
+.pitch-card b .glyph{width:16px;height:16px}
+.pitch-card:is(:hover,:focus-visible){border-color:var(--tone);box-shadow:0 5px 18px #283c3510}
+.ih-dialog .ih-form .pitch-note{font-size:13px;background:#ebf9f5;color:var(--accent);padding:10px 12px;border-radius:8px;line-height:1.6}
+.ih-dialog [data-pitch=paid] .pitch-note{color:#91470c;background:#fff4df}
+.ih-dialog [data-pitch=paid] .ih-btn{background:#a65510}
+body.h5 .pitch-choices{grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+body.h5 .pitch-card{grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:7px 8px;border-radius:13px;padding:13px 14px}
+body.h5 .pitch-card strong{font-size:18px}
+body.h5 .pitch-card i{height:32px;width:32px;border-radius:10px}
+body.h5 .pitch-card i .glyph{width:21px;height:21px}
+body.h5 .pitch-card b{grid-area:1/3;font-size:12px;margin:0;padding:7px 9px;gap:1px}
+body.h5 .pitch-card span{font-size:13px;line-height:1.6}
+
 </style>
   <style>
 /* Official events */
@@ -1647,7 +1669,7 @@ body.h5 #phone-tools.over-player>*{visibility:hidden}
 /* The daily channel is a player-first experiment, distinct from normal articles. */
 body:not(.h5) .daily-video{padding-top:17px}
 .daily-video .article{padding:0 20px 24px;gap:18px}
-.daily-video .article>.video-player{width:auto;align-self:stretch;margin:0 -20px;border-radius:14px 14px 0 0;border:0;border-bottom:1px solid var(--line)}
+.daily-video .article>.video-player{width:auto;align-self:stretch;margin:0 -20px;border-radius:0;border:0;border-bottom:1px solid var(--line)}
 .daily-video .article h1{font-size:22px;line-height:1.45;text-wrap:pretty}
 .daily-title .article-meta{margin-top:12px;gap:10px;font-size:12px}
 .daily-author{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:14px}
@@ -1899,6 +1921,19 @@ body.h5 .mobile-header.search-header .visitor-name{display:none}
   body.h5 .mobile-header .mobile-compact:has(.icon-back) .visitor-name{display:none}
 }
 
+/* A separate slim placement above daily players; feed ad sizing stays independent. */
+.daily-video .article>.post-ad.daily-banner{width:auto;align-self:stretch;margin:0 -20px -18px;border-radius:14px 14px 0 0;display:grid;grid-template-columns:auto auto 1fr auto;gap:2px 12px;align-items:center;justify-items:start;text-align:left;min-height:72px;padding:12px 20px;background:linear-gradient(105deg,var(--pale),#fff9),var(--pale)}
+.daily-banner .product-mark{grid-area:1/1/3;width:44px;height:44px;border-radius:12px}
+.article .daily-banner>b{grid-area:1/2;align-self:center;font-size:16px;line-height:1.3}
+.article .daily-banner>small{grid-area:1/3;position:static;font-size:10px;border:1px solid currentColor;border-radius:4px;padding:0 4px;opacity:.8}
+.daily-banner>span:nth-last-child(2){grid-area:2/2/3/4;font-size:13px;line-height:1.5}
+.daily-banner .promo-cta{grid-area:1/4/3;background:var(--accent);color:white;white-space:nowrap;margin:0;gap:4px;border-radius:20px}
+body.h5 .daily-video .article>.post-ad.daily-banner{margin:0 -14px -14px;gap:1px 8px;padding:9px 12px;min-height:58px;border-radius:0}
+body.h5 .daily-banner .product-mark{width:36px;height:36px;border-radius:10px}
+body.h5 .article .daily-banner>b{font-size:14px}
+body.h5 .daily-banner>span:nth-last-child(2){font-size:11px}
+body.h5 .daily-banner .promo-cta{padding:6px 10px;gap:1px}
+
 </style>
   <style>
 /* Community picks use the same page margins, app controls and sponsorships as the feed. */
@@ -2044,6 +2079,77 @@ body.h5 .edition-detail .reader .between small{font-size:11px}
 body.h5 .detail-main .article:has(.pick-prompt)>.article-copy{padding-right:42px}
 body.h5 .edition-detail .reader .between .btn{padding-inline:8px;font-size:13px}
 @media(max-width:354px){body.h5 .edition-detail .reader .between small{flex-basis:100%;text-align:center;order:-1}}
+
+</style>
+  <style>
+/* All tags: keep the directory controls separate from the site search. */
+.tag-directory{container-type:inline-size;padding:24px;--dir-ink:#067965;--dir-soft:#eaf9f5}
+.dir-header,.dir-find,.dir-hot,.dir-types,.dir-filters,.dir-meta,.directory-tag,.dir-pager,.dir-jump{display:flex;align-items:center}
+.dir-header{gap:18px;flex-wrap:wrap}
+.dir-header h1{font-size:22px;line-height:1.4}
+.dir-hot{font-size:14px;color:var(--dir-ink);gap:3px;min-height:32px}
+.dir-hot .glyph{width:15px}
+.dir-find{margin-left:auto;gap:8px;padding:0 12px;width:min(310px,45%);border-radius:10px;border:1px solid #dfe8e7;background:#f8fbfa;color:#748782}
+.dir-find:focus-within{border-color:var(--dir-ink);background:white;box-shadow:0 0 0 3px var(--dir-soft)}
+.dir-find .glyph{width:18px;height:18px;flex:none}
+.dir-find input{flex:1;width:0;min-width:0;line-height:1.5;height:40px;border:0;background:none;padding:0;outline:none;font-size:14px;color:var(--ink)}
+.dir-types{gap:6px;margin-top:22px;flex-wrap:wrap}
+.dir-types button,.dir-filters select,.dir-pager>button,.dir-empty button{border-radius:8px;min-height:36px;font-size:14px}
+.dir-types button{padding:6px 19px;color:#4b5c66;font-weight:500}
+.dir-types button[aria-pressed=true]{background:var(--dir-ink);color:white;font-weight:600}
+.dir-filters{gap:10px;margin-top:14px;flex-wrap:wrap}
+.dir-filters select{color:#425760;padding:5px 9px;border:1px solid #dde6e4;background:white;cursor:pointer;min-width:102px}
+.dir-reset{font-size:13px;color:var(--dir-ink);padding:6px 3px;min-height:32px}
+.dir-meta{border-top:1px solid var(--line);padding-top:18px;margin:18px 0 14px;justify-content:space-between;color:#6b7983;font-size:13px}
+.dir-meta b{color:var(--dir-ink);font-size:16px;font-variant-numeric:tabular-nums}
+.dir-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 12px}
+.directory-tag{font-size:14px;font-weight:500;line-height:1.45;gap:5px;justify-content:space-between;background:#f6f9fa;border:1px solid transparent;border-radius:9px;min-height:44px;padding:9px 12px;overflow-wrap:anywhere}
+.directory-tag span{min-width:0;line-break:strict}
+.directory-tag em{display:inline-block;max-width:100%;font-style:normal;vertical-align:top;text-wrap:balance}
+.directory-tag span::before{content:'#';margin-right:4px;color:#299b86;font-weight:650}
+.directory-tag small{font-size:12px;line-height:1.4;flex:none;color:#65737e;font-variant-numeric:tabular-nums}
+.dir-pager,.dir-jump{gap:10px;justify-content:center;font-size:13px;color:#64747d}
+.dir-pager{margin-top:24px;gap:18px;flex-wrap:wrap}
+.dir-pager>button,.dir-jump input{border:1px solid #dae5e4;background:white;color:#3e555e;padding:6px 14px}
+.dir-jump input{min-height:36px;appearance:textfield;width:54px;border-radius:8px;padding:4px;text-align:center;color:var(--ink);font:inherit}
+.dir-jump input::-webkit-inner-spin-button,.dir-jump input::-webkit-outer-spin-button{appearance:none}
+.dir-jump button{color:var(--dir-ink);min-height:36px}
+.dir-pager>button:disabled{color:#95a1a6;cursor:default;background:#f7f9fa}
+.dir-empty{padding:55px 0;text-align:center;color:#6a7a82;font-size:14px}
+.dir-empty>.glyph{color:var(--dir-ink);width:38px;height:38px}
+.dir-empty h2{font-size:18px;margin:12px 0 6px;color:var(--ink)}
+.dir-empty button{margin-top:16px;padding:6px 14px;background:var(--dir-soft)}
+@media(hover:hover){.directory-tag:hover,.dir-types button[aria-pressed=false]:hover,.dir-pager>button:not(:disabled):hover{background:var(--dir-soft);color:var(--dir-ink);border-color:#b8e4d8}}
+@container(max-width:760px){.dir-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container(max-width:480px){.dir-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body.h5 .tag-directory{padding:14px 12px 18px}
+body.h5 .dir-header{gap:10px;justify-content:space-between}
+body.h5 .dir-header h1{font-size:18px}
+body.h5 .dir-hot{font-size:13px}
+body.h5 .dir-find{width:100%;margin:0}
+body.h5 .dir-find input{height:36px}
+body.h5 .dir-types{margin-top:12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+body.h5 .dir-types button{min-height:34px;padding:4px 0;font-size:13px}
+body.h5 .dir-filters{margin-top:9px;gap:7px}
+body.h5 .dir-filters select{font-size:12px;min-height:32px;min-width:80px;padding:4px 5px}
+body.h5 .dir-reset{font-size:12px}
+body.h5 .dir-meta{padding-top:12px;margin:12px 0 9px;font-size:12px}
+body.h5 .dir-meta b{font-size:15px}
+body.h5 .dir-results{padding-right:34px}
+body.h5 .dir-grid{gap:7px}
+body.h5 .directory-tag{font-size:13px;min-height:42px;padding:8px;gap:3px}
+body.h5 .directory-tag small{font-size:11px}
+body.h5 .dir-pager{gap:7px;margin-top:16px;justify-content:space-between}
+body.h5 .dir-pager>button{padding:6px 8px;font-size:12px}
+body.h5 .dir-jump{font-size:12px;gap:5px}
+body.h5 .dir-jump input{width:40px}
+@container(max-width:290px){body.h5 .dir-types button,body.h5 .directory-tag{font-size:12px}body.h5 .dir-pager{gap:4px}body.h5 .dir-pager>button{padding-inline:5px}body.h5 .dir-filters{gap:4px}body.h5 .dir-filters select{min-width:74px}body.h5 .directory-tag{padding:7px 5px}}
+
+@container(min-width:740px){
+  .dir-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
+  .dir-toolbar .dir-types,.dir-toolbar .dir-filters{margin:0}
+  .dir-toolbar .dir-types button{padding-inline:16px}
+}
 
 </style>
 </head>
@@ -2277,10 +2383,9 @@ let visitId=crypto.randomUUID();
 const visits=new Map();
 history.replaceState({...history.state,visitId},'');
 function changeRoute(e){
-  visits.set(visitId,{y:scrollYNow(),mode:state.mode,sort:state.sort,hotBatch:state.hotBatch,tagBatch,showAllTags});
+  visits.set(visitId,{y:scrollYNow(),mode:state.mode,sort:state.sort,hotBatch:state.hotBatch,tagBatch});
   const previous=history.state?.visitId;
   const snapshot=visits.get(previous);
-  showAllTags=snapshot?.showAllTags??false;
   visitId=snapshot?previous:crypto.randomUUID();
   if(!snapshot)history.replaceState({...history.state,visitId,previous:e.oldURL},'');
   if(visits.size>160)visits.delete(visits.keys().next().value);
@@ -2578,26 +2683,35 @@ const tagBatches=[
   ['城市夜行','科幻短片','花店','吉他','街头早餐','云端邮局','露天电影','生活记录','漫画','校园','剪辑技巧','美食','星空','时间旅行','老街记忆','黑胶唱片','夜市','人像摄影'],
   ['乐队排练','夏日','旧地图','蓝调时刻','平行来信','幕后','小说','街头表演','长镜头','深夜食堂','城市骑行','灯塔','平行时空','随手拍','早市见闻','AI影像','一镜到底','风光摄影']
 ];
-let tagBatch=0,showAllTags=false;
+let tagBatch=0;
 const taggedPosts={'今日热点':[],'电影推荐':[2,9,12,17],'演唱会':[0,5,10,14,15],'新剧热议':[2,12,17]};
 function searchChips(words,cls=''){
   return `<div class="search-chips ${cls}">${words.map(word=>action('search-word',esc(word),'',`data-word="${esc(word)}"`)).join('')}</div>`;
 }
 // The cloud and the result tabs count the same items, before pagination or ads.
 const normalizeSearch=s=>String(s??'').replace(/\s/g,'').toLowerCase();
-function searchMatches(word){
+function searchEntries(){
+  const row=(item,...fields)=>({item,text:fields.map(normalizeSearch).join('\0')});
+  return {
+    found:POSTS.map(p=>row(p,p.title,p.detailTitle,p.category,p.author,p.summary,...(p.topics||[]))),
+    posts:discussions().map(p=>row(p,p.title,p.text,p.body,p.author,p.category,...(p.tags||[]))),
+    books:[...BOOKS,...COMICS].map(b=>row(b,b.title,b.genre,b.type,b.type==='漫画'?'夏日企划组':'海岸线',...(b.tags||[])))
+  };
+}
+function searchMatches(word,entries=searchEntries()){
   const key=normalizeSearch(word);
-  const matches=(...fields)=>fields.some(s=>normalizeSearch(s).includes(key));
+  // Directory intersections use a spaced middle dot. Keep ordinary category searches literal.
+  const terms=word.split(' · ').map(normalizeSearch).filter(Boolean);
   const tags=word==='今日热点'?liveTopics().map(({p})=>p.id):Object.hasOwn(taggedPosts,word)?taggedPosts[word]:[];
-  const found=POSTS.filter(p=>tags.includes(p.id)||matches(p.title,p.detailTitle,p.category,p.author,p.summary,...(p.topics||[])));
-  const posts=discussions().filter(p=>matches(p.title,p.text,p.body,p.author,p.category,...p.tags));
-  const books=[...BOOKS,...COMICS].filter(b=>matches(b.title,b.genre,b.type,b.type==='漫画'?'夏日企划组':'海岸线',...(b.tags||[])));
+  const select=(rows,ids=[])=>rows.filter(({item,text})=>ids.includes(item.id)||text.includes(key)||
+    (terms.length>1&&terms.every(term=>text.includes(term)))).map(({item})=>item);
+  const found=select(entries.found,tags),posts=select(entries.posts),books=select(entries.books);
   return {found,posts,books,key,count:found.length+posts.length+books.length};
 }
 function tagCloud(){
-  const words=showAllTags?tagBatches.flatMap((_,i)=>tagBatches[(tagBatch+i)%tagBatches.length]):tagBatches[tagBatch];
+  const words=tagBatches[tagBatch],entries=searchEntries();
   const buttons=words.map((word,i)=>{
-    const {count}=searchMatches(word);
+    const {count}=searchMatches(word,entries);
     const label=esc(word);
     return action('search-word',`<span>${label}</span><small>${count}</small>`,'cloud-tag',
       `data-word="${label}" data-tone="${i%6}" data-size="${count>=10?2:count>=4?1:0}" aria-label="${label}，${count} 部作品" title="${count} 部作品"`);
@@ -2611,11 +2725,12 @@ function searchDiscovery(){
   </section>`;
 }
 function tagsPage(){
+  if(q.get('view')==='all')return tagDirectory.page();
   return `<main class="main tags-main"><section class="panel cloud-panel">
     <div class="between tag-heading"><h1><span aria-hidden="true">🔥</span>热门标签</h1>
       <div class="cloud-tools">
-        ${action('shuffle-tags',glyph('RefreshCw')+'换一换','text-btn','aria-label="换一换热门标签"'+(showAllTags?' hidden':''))}
-        ${action('toggle-tags',(showAllTags?'收起':'全部')+glyph('ChevronRight'),'text-btn',`aria-expanded="${showAllTags}" aria-controls="popular-cloud"`)}
+        ${action('shuffle-tags',glyph('RefreshCw')+'换一换','text-btn','aria-label="换一换热门标签"')}
+        ${link('tags','全部'+glyph('ChevronRight'),'text-btn all-tags',{view:'all'})}
       </div>
     </div>
     <p class="cloud-hint">选择感兴趣的标签，数字代表作品数</p>
@@ -2755,15 +2870,9 @@ document.addEventListener('click',e=>{
   const control=e.target.closest('.cloud-tools button');
   if(control){
     const panel=control.closest('.cloud-panel');
-    if(control.dataset.action==='shuffle-tags')tagBatch=(tagBatch+1)%tagBatches.length;
-    else{
-      showAllTags=!showAllTags;
-      control.setAttribute('aria-expanded',String(showAllTags));
-      control.innerHTML=(showAllTags?'收起':'全部')+glyph('ChevronRight');
-      panel.querySelector('[data-action=shuffle-tags]').hidden=showAllTags;
-    }
+    tagBatch=(tagBatch+1)%tagBatches.length;
     panel.querySelector('.popular-tags').outerHTML=tagCloud();
-    if(!showAllTags)document.querySelector('.cloud-highlights').outerHTML=tagHighlights();
+    document.querySelector('.cloud-highlights').outerHTML=tagHighlights();
   }
   if(e.target.closest('[data-action=shuffle-suggestions]')){
     const panel=e.target.closest('.smart-suggestions'),word=q.get('q')||'';
@@ -3958,13 +4067,29 @@ const infoHub=(()=>{
     const intro=hero('求瓜投稿','有线索，发给编辑。想找内容，去心愿墙告诉大家。','PenLine',tabs);
     if(request)return intro+split(box('说说你想找什么',`<p>写下你记得的关键词、时间或事件线索。已有相同心愿？可以点赞或在评论区补充信息。</p>
       <form class="ih-form" data-form="ih-wish"><label for="ih-query">心愿描述</label><textarea id="ih-query" name="wish" maxlength="120" required placeholder="例如：想找上周城市音乐节的幕后花絮，特别是最后一场演出。"></textarea><div class="ih-meter"><span>10–120 字，可在下一步选择匿名</span><output>0 / 120</output></div>${buttons('<button class="ih-btn" type="submit">去发布心愿'+glyph('ChevronRight')+'</button>'+go('求瓜心愿墙','先逛心愿墙','ih-quiet'))}</form>`),box('求瓜须知','<p>请勿发布政治、血腥暴力或涉及未成年人的不当内容。避免留下个人联系方式及他人隐私。</p>')+shortcut('求瓜心愿墙','Heart','看看大家正在找什么'));
-    return intro+split(box('投稿流程',`<ol class="ih-steps"><li><b>准备标题和素材</b><p>写清时间、背景与经过，附上公开来源、图片说明和相关视频。</p>${buttons(action('ih-template',glyph('PenLine')+'整理投稿文案','ih-quiet')+clip(pitchTemplate,'复制模板','ih-text'))}</li>
-      <li><b>在 Telegram 找到投稿联系人</b><p>搜索用户名 <strong>@ningzhi001</strong>，核对后再发送材料。</p>${buttons(out('https://t.me/ningzhi001','联系编辑','ih-btn')+clip('@ningzhi001','复制账号'))}</li>
-      <li><b>发送文案与附件</b><p>把整理好的文字和有权使用的图片、视频一起发给联系人。请先遮挡个人隐私信息。</p></li></ol>`),
-      box('投稿联系人',`<div class="ih-person">${glyph('Send')}<div><strong>@ningzhi001</strong><small>Telegram</small></div></div>${out('https://telegram.org/','下载 Telegram')}`)+shortcut('求瓜心愿墙','Heart','查看征集中的心愿'));
+    return intro+pitchContent();
   }
-  function template(){
-    modal('整理投稿文案',`<form data-form="ih-pitch" class="ih-form"><label>选题标题<input name="title" maxlength="100" required placeholder="用一句话概括事件"></label><label>内容说明<textarea name="story" required maxlength="1800" placeholder="事情的时间、背景和主要经过"></textarea></label><label>来源和素材说明<textarea name="source" maxlength="900" placeholder="粘贴公开来源链接，说明图片、视频内容"></textarea></label><p>复制后请在 Telegram 自行发送并添加附件。</p><button type="submit" class="ih-btn">${duplicate}复制投稿文案</button></form>`,'ih-dialog');
+  function pitchCard(paid){
+    const title=paid?'有偿投稿':'免费投稿';
+    const icon=paid?'<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="m8.5 7 3.5 4 3.5-4M9 11h6m-6 3h6m-3-3v6"/></svg>':glyph('PenLine');
+    return action('ih-template',`<i>${icon}</i><strong>${title}</strong>
+      <span>${paid?'提供原创素材及来源，稿酬由编辑审核确认。':'分享公开线索或身边见闻。稿件采用后无稿酬。'}</span>
+      <b>${paid?'申请有偿投稿':'填写免费投稿'}${glyph('ChevronRight')}</b>`,'pitch-card '+(paid?'paid':'free'),`data-pitch="${paid?'paid':'free'}"`);
+  }
+  function pitchContent(){
+    return `<section aria-label="选择投稿方式" class="pitch-choices">${pitchCard(false)}${pitchCard(true)}</section>`+
+      split(box('如何发送稿件',`<ol class="ih-steps"><li><b>选择投稿方式，复制文案</b><p>填写上方对应的投稿表单，或${clip(pitchTemplate,'复制空白模板','ih-text')}自行整理。</p></li>
+        <li><b>在 Telegram 发给编辑</b><p>核对用户名后，粘贴文案并附上有权使用的图片或视频。请先遮挡个人隐私信息。</p></li></ol>`),
+      box('投稿联系人',`<div class="ih-person">${glyph('Send')}<div><strong>@ningzhi001</strong><small>Telegram</small></div></div>${buttons(out('https://t.me/ningzhi001','联系编辑','ih-btn')+clip('@ningzhi001','复制账号'))}${buttons(out('https://telegram.org/','下载 Telegram'))}`)+shortcut('求瓜心愿墙','Heart','查看征集中的心愿'));
+  }
+  function template(paid){
+    const title=paid?'有偿投稿':'免费投稿';
+    modal(title,`<form data-form="ih-pitch" data-pitch="${paid?'paid':'free'}" class="ih-form">
+      <p class="pitch-note">${paid?'请提供可核验的原创素材。是否采用及稿酬金额由编辑确认。':'适合分享线索和见闻，稿件被采用后不支付稿酬。'}</p>
+      <label>选题标题<input name="title" maxlength="100" required placeholder="用一句话概括事件"></label>
+      <label>内容说明<textarea name="story" required maxlength="1800" placeholder="事情的时间、背景和主要经过"></textarea></label>
+      <label>来源和素材说明${paid?'':'（选填）'}<textarea name="source" maxlength="900" ${paid?'required':''} placeholder="${paid?'说明拍摄时间、地点及原创素材情况':'粘贴公开来源链接，说明图片、视频内容'}"></textarea></label>
+      <p>复制后，在 Telegram 将文案和附件发给 @ningzhi001。</p><button type="submit" class="ih-btn">${duplicate}复制投稿文案</button></form>`,'ih-dialog');
   }
   function service(name){
     if(name==='投稿方式')name='求瓜投稿';
@@ -3990,7 +4115,7 @@ const infoHub=(()=>{
     const d=e.target.closest('[data-action]')?.dataset;
     if(d?.action==='ih-copy')copy(d.value);
     if(d?.action==='ih-save')saveCard();
-    if(d?.action==='ih-template')template();
+    if(d?.action==='ih-template')template(d.pitch==='paid');
   });
   document.addEventListener('input',e=>{
     if(e.target.id==='ih-query')e.target.form.querySelector('output').textContent=Array.from(e.target.value.trim()).length+' / 120';
@@ -4012,7 +4137,9 @@ const infoHub=(()=>{
     }else if(kind==='ih-pitch'){
       e.preventDefault();const data=new FormData(form),get=k=>data.get(k).trim();
       if(!get('title')||!get('story'))return toast('请填写标题和内容说明');
-      copy(`选题标题：${get('title')}\n内容说明：${get('story')}`+(get('source')?`\n来源和素材说明：${get('source')}`:''));
+      const paid=form.dataset.pitch==='paid';
+      if(paid&&!get('source')){form.elements.source.focus();return toast('请填写来源和素材说明')}
+      copy(`【${paid?'有偿投稿':'免费投稿'}】\n选题标题：${get('title')}\n内容说明：${get('story')}`+(get('source')?`\n来源和素材说明：${get('source')}`:''));
     }
   });
   return {active,page,go,service,placeTools};
@@ -4359,7 +4486,7 @@ function comments(p){
   return `<section class="panel comments" id="comments"><div class="between"><button type="button" class="close-comments" aria-label="关闭评论">×</button><h2>评论 ${totalComments(p)}</h2><div class="tab-buttons">${['最热','最新'].map(t=>action('comment-sort',t,t===state.commentSort?'active':'',`data-value="${t}"`)).join('')}</div></div>
     <div id="comment-list">${entries.slice(0,threads.limit).map(c=>commentRow(c,p)).join('')}</div>
     ${more>0?action('more-comments','查看更多评论 · 还有 '+more+' 条','more-comments'):'<div class="all-comments">已显示全部评论</div>'}
-    <form class="comment-form" data-form="comment"><strong>发表评论</strong><input name="nickname" maxlength="20" placeholder="昵称（选填）" aria-label="评论昵称"><textarea name="content" required maxlength="1000" placeholder="说说你的看法，友善交流，从你开始…" aria-label="评论内容"></textarea><div class="between"><small class="muted">请勿发布无关内容</small><button class="btn" type="submit">发布评论</button></div></form></section>`;
+    <form class="comment-form" data-form="comment"><strong>发表评论</strong><input name="nickname" maxlength="20" placeholder="昵称（选填）" aria-label="评论昵称"><textarea name="content" required maxlength="1000" placeholder="${state.mode==='h5'&&dailyDetail()?'说说你的看法…':'说说你的看法，友善交流，从你开始…'}" aria-label="评论内容"></textarea><div class="between"><small class="muted">请勿发布无关内容</small><button class="btn" type="submit">发布评论</button></div></form></section>`;
 }
 function locateComment(id){
   requestAnimationFrame(()=>{
@@ -5277,7 +5404,7 @@ function similarWorks(p){
 }
 function dailyBody(p,video,story){
   const [theme,note]=editorNotes[p.id];
-  return `${videoDemo.markup(video)}<div class="daily-title"><h1>${esc(p.detailTitle||p.title)}</h1>
+  return `${postAd(p.id+1,'daily-banner')}${videoDemo.markup(video)}<div class="daily-title"><h1>${esc(p.detailTitle||p.title)}</h1>
     <div class="article-meta">${link('author',avatar(p.author)+'<strong>'+esc(p.author)+'</strong>','daily-author',{name:p.author})}
     <span>${postTime(p)} · ${p.heat.toFixed(1)}万热度</span></div></div>
     ${postAd(p.id)}<details class="daily-summary"><summary><b>视频简介</b><span></span><span class="daily-preview">${esc(p.summary||p.body[1])}</span></summary>
@@ -5292,8 +5419,11 @@ function adjacentLinks(p,daily){
 }
 function showVideoComments(){
   const main=$('.daily-video');if(!main)return;
-  scrollToY(0);syncNavigation();
-  const frame=$('#viewport').getBoundingClientRect(),stage=$('.video-stage').getBoundingClientRect();
+  const frame=$('#viewport').getBoundingClientRect();
+  const banner=main.querySelector('.daily-banner');
+  const shortScreen=frame.height-$('.mobile-header').offsetHeight-$('.video-stage').offsetHeight-banner.offsetHeight<280;
+  scrollToY(shortScreen?banner.offsetHeight:0);syncNavigation();
+  const stage=$('.video-stage').getBoundingClientRect();
   const room=frame.bottom-stage.bottom;
   main.style.setProperty('--sheet-space',room+'px');
   main.classList.add('comments-open');
@@ -5599,6 +5729,121 @@ function selectionList(){
 </script>
   <script>
 'use strict';
+// Build the offline directory lazily. The catalog is independent of the tiles on the current page.
+const tagDirectory=(()=>{
+  const collator=new Intl.Collator('zh-CN-u-co-pinyin',{numeric:true});
+  const boundaries=Array.from('阿八嚓咑妸发旮哈讥咔垃妈拿噢妑七呥仨他屲夕丫帀');
+  const initials='ABCDEFGHJKLMNOPQRSTWXYZ';
+  function initial(word){
+    const first=word[0].toUpperCase();
+    if(/[A-Z]/.test(first))return first;
+    if(!/\p{Script=Han}/u.test(first))return '#';
+    for(let i=boundaries.length-1;i>=0;i--)if(collator.compare(first,boundaries[i])>=0)return initials[i];
+    return 'A';
+  }
+  let cache;
+  function catalog(){
+    const stamp=JSON.stringify([state.posts,liveTopics().map(({p})=>p.id).sort()]);
+    if(cache?.stamp===stamp)return cache.rows;
+    const entries=searchEntries(),words=new Set(tagBatches.flat());
+    // Simulate a large catalog using actual topics and intersections from the same work.
+    for(const {item} of Object.values(entries).flat()){
+      const tags=[...new Set(item.topics||item.tags||[])];
+      const category=item.genre||item.category?.split('·')[0];
+      if(item.genre){words.add(item.genre);words.add(item.title)}
+      for(const [i,word] of tags.entries()){
+        words.add(word);
+        if(category&&category!==word)words.add(category+' · '+word);
+        for(const other of tags.slice(i+1))if(!words.has(other+' · '+word))words.add(word+' · '+other);
+      }
+    }
+    const rows=[];
+    for(const word of words){
+      const {found,posts,books,key,count}=searchMatches(word,entries);
+      if(!count)continue;
+      const totals={all:count};
+      for(const work of [...found,...posts,...books]){
+        const kind=suggestionKind(work);
+        totals[kind]=(totals[kind]||0)+1;
+      }
+      rows.push({word,key,totals,letter:initial(word),combined:word.includes(' · ')});
+    }
+    rows.sort((a,b)=>collator.compare(a.word,b.word));
+    cache={stamp,rows};
+    return rows;
+  }
+  function read(params){
+    const kind=Object.hasOwn(libraryKinds,params.get('kind'))?params.get('kind'):'all';
+    const letter=params.get('letter')||'';
+    return {kind,letter:/^[A-Z#]$/.test(letter)?letter:'',term:(params.get('term')||'').slice(0,60),sort:params.get('sort')==='az'?'az':'count',page:Math.max(1,parseInt(params.get('page'),10)||1)};
+  }
+  function list(filters){
+    const {kind,term,letter,sort}=filters,query=normalizeSearch(term),limit=state.mode==='h5'?18:36;
+    const matches=catalog().filter(row=>row.totals[kind]&&row.key.includes(query));
+    const letters=new Set(matches.map(row=>row.letter));
+    const rows=letter?matches.filter(row=>row.letter===letter):matches;
+    if(sort==='count')rows.sort((a,b)=>b.totals[kind]-a.totals[kind]||a.combined-b.combined);
+    const pages=Math.max(1,Math.ceil(rows.length/limit)),page=Math.min(filters.page,pages),start=(page-1)*limit;
+    const kinds=Object.entries(libraryKinds).map(([key,label])=>`<button type="button" data-kind="${key}" aria-pressed="${kind===key}">${label}</button>`).join('');
+    const alphabet=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'].filter(c=>letters.has(c)||c===letter);
+    const initialOptions=alphabet.map(c=>`<option value="${c}" ${letter===c?'selected':''}>首字母 ${c}</option>`).join('');
+    const label=word=>word.split(' · ').map((part,i,parts)=>`<em>${esc(part)}${i<parts.length-1?' ·':''}</em>`).join(' ');
+    const tiles=rows.slice(start,start+limit).map(({word,totals})=>link('search',`<span>${label(word)}</span><small>${totals[kind]}</small>`,'directory-tag',kind==='all'?{q:word}:{q:word,kind})).join('');
+    const reset='<button type="button" class="dir-reset">清空筛选</button>';
+    const paging=pages<=1?'':`<nav class="dir-pager" aria-label="标签翻页">
+      <button type="button" data-page="${page-1}" ${page===1?'disabled':''}>上一页</button>
+      <form class="dir-jump"><input name="page" type="number" inputmode="numeric" min="1" max="${pages}" value="${page}" aria-label="跳至页码" required><span>/ ${pages}</span><button type="submit">跳转</button></form>
+      <button type="button" data-page="${page+1}" ${page===pages?'disabled':''}>下一页</button></nav>`;
+    return `<div class="dir-toolbar"><div class="dir-types" role="group" aria-label="作品类型">${kinds}</div>
+      <div class="dir-filters"><select aria-label="按拼音首字母筛选" name="letter"><option value="">首字母</option>${initialOptions}</select>
+      <select aria-label="标签排序" name="sort"><option value="count">作品最多</option><option value="az" ${sort==='az'?'selected':''}>拼音排序</option></select>
+      ${rows.length&&(letter||term||kind!=='all')?reset:''}</div></div>
+      <div class="dir-meta" role="status"><span>共 <b>${rows.length.toLocaleString('zh-CN')}</b> 个标签</span>${rows.length?'<span>数字为作品数</span>':''}</div>
+      ${tiles?`<div class="dir-grid">${tiles}</div>${paging}`:`<div class="dir-empty">${glyph('Search')}<h2>没有匹配的标签</h2><p>试试更短的词，或清空筛选条件。</p>${reset}</div>`}`;
+  }
+  function page(){
+    const filters=read(q);
+    return `<main class="main tags-main"><section class="panel tag-directory">
+      <header class="dir-header"><h1>全部标签</h1>${link('tags','热门标签'+glyph('ChevronRight'),'dir-hot')}
+        <form class="dir-find" role="search" aria-label="在标签中查找">${glyph('Search')}<input type="search" maxlength="60" placeholder="搜索标签名称" value="${esc(filters.term)}" aria-label="搜索标签名称" autocomplete="off"></form>
+      </header><div class="dir-results">${list(filters)}</div></section></main>`;
+  }
+  // Replace only filter state on this visit so Back from a work restores the same directory.
+  function update(change,fromPager=false){
+    const next={...read(q),page:1,...change};
+    const params=new URLSearchParams({view:'all'}),defaults=read(new URLSearchParams());
+    for(const [key,value] of Object.entries(next))if(value!==defaults[key])params.set(key,value);
+    q=params;history.replaceState(history.state,'',href('tags',q));
+    $('.dir-results').innerHTML=list(next);
+    if(fromPager)scrollToY(0);
+    syncNavigation();
+  }
+  document.addEventListener('click',e=>{
+    const btn=e.target.closest('.tag-directory button[type=button]');if(!btn)return;
+    if(btn.dataset.kind)update({kind:btn.dataset.kind,letter:''});
+    if(btn.dataset.page)update({page:Number(btn.dataset.page)},true);
+    if(btn.matches('.dir-reset')){
+      $('.dir-find input').value='';update(read(new URLSearchParams()),true);
+    }
+  });
+  document.addEventListener('change',e=>{
+    if(e.target.matches('.dir-filters select'))update({[e.target.name]:e.target.value});
+  });
+  function find(e){
+    if(e.target.matches('.dir-find input')&&!e.isComposing&&e.target.value!==(q.get('term')||''))update({term:e.target.value,letter:''});
+  }
+  document.addEventListener('input',find);
+  document.addEventListener('compositionend',find);
+  document.addEventListener('submit',e=>{
+    if(e.target.matches('.dir-find')){e.preventDefault();e.target.querySelector('input').blur()}
+    if(e.target.matches('.dir-jump')){e.preventDefault();update({page:Number(e.target.elements.page.value)},true)}
+  });
+  return {page};
+})();
+
+</script>
+  <script>
+'use strict';
 
 function glyph(key){
   const nodes=localIcons[key].map(([tag,attrs])=>`<${tag} ${Object.entries(attrs).map(([k,v])=>`${k}="${v}"`).join(' ')}/>`).join('');
@@ -5831,6 +6076,7 @@ function render(preserve=false){
   pairAds();if(wall.active()&&!preserve)wall.onEntry();if(preserve)scrollToY(y);syncNavigation();
 }
 function returnFromPage(){
+  if(route==='tags'&&q.get('view')==='all'&&!history.state?.previous){navigate('tags');return true}
   const from=history.state?.previous?new URL(history.state.previous).hash:'';
   if(dailyDetail()&&!history.state?.previous){navigate('category',{name:'每日推荐'});return true}
   if(route==='book'||route==='reader'){
