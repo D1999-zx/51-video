@@ -114,9 +114,7 @@ body.h5 .phone-tool{box-shadow:0 2px 9px #1e393813;color:#08755f;width:35px;heig
 .hot-row{min-height:44px;padding:10px 0;gap:6px}.hot-title{font-size:13px}.hot-heat{font-size:11px;color:#6b767f}.hot-state{font-size:10px}
 .hot-rank,.hot-heat{font-variant-numeric:tabular-nums}.hot-range{padding-top:6px}.hot-panel>.between:first-child{padding-bottom:6px}
 .trend-period button{width:26px;height:28px;display:grid;place-items:center}
-.tag-heading h3{display:flex;align-items:center;gap:6px}
 .tag-heading .glyph{width:14px;height:14px}
-.search-discovery .tag-heading button{color:#078470;padding-right:0}
 .popular-tags{animation:tagAppear .2s ease-out}
 @keyframes tagAppear{from{opacity:.5}}
 .search-main .trend-table{position:static;max-height:none}.search-main .section-heading{overflow-wrap:anywhere}
@@ -256,26 +254,26 @@ body.h5 .sponsor-name{width:2.2em;text-wrap:balance;overflow-wrap:anywhere}
 .compact-inner .search-popover{left:auto;right:0;width:min(520px,80vw)}
 .search-discovery{padding:20px;color:var(--ink)}.search-main>.search-discovery{margin-bottom:18px}
 .search-discovery .text-btn{font-size:13px;color:var(--muted);padding:5px}.search-discovery button:hover{color:var(--brand)}
-.search-discovery h3,.search-alternatives h3{font-size:16px;line-height:24px}
-.search-discovery .search-history{gap:8px;margin:12px 0 18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.search-discovery h3{font-size:16px;line-height:24px}
+.search-discovery .search-history{gap:8px;margin:12px 0 0;padding:0;border:none}
 .search-discovery .history-item{background:var(--page);border:0;max-width:100%;font-size:13px}
 .search-discovery .history-item button{background:none;padding:7px 4px 7px 12px;overflow-wrap:anywhere}
 .search-discovery .history-item .delete-history{margin:0;padding:4px 10px 4px 4px}
 .no-searches{color:var(--muted);font-size:13px;line-height:20px}
-.search-discovery .search-history:has(.no-searches){margin:8px 0 14px;padding-bottom:16px}
+.search-discovery .search-history:has(.no-searches){margin:8px 0 0}
 body.h5 .no-searches{font-size:12px}
 .search-chips,.search-recovery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:10px}
 .search-chips button{border-radius:8px;min-height:40px;color:#008570;background:var(--soft);font-weight:500;padding-inline:4px}
-.search-chips button:hover{background:#d1efe6}.popular-tags,.search-alternatives .search-chips{margin-top:12px}
+.search-chips button:hover{background:#d1efe6}
 
-/* Search tag cloud: compact counts share the topic colour. */
+/* Standalone tag cloud */
 .search-popover{overscroll-behavior:contain}
-.search-discovery .cloud-tools{display:flex;gap:12px;align-items:center}
-.search-discovery .cloud-tools .text-btn+.text-btn:not([aria-expanded=true])::before{content:"";width:1px;height:12px;margin-right:8px;background:var(--line)}
-.search-discovery .cloud-tools .text-btn{padding:5px 0;gap:4px;min-height:32px}
-.search-discovery .cloud-tools [data-action=toggle-tags]{color:#586675}
+.cloud-panel .cloud-tools{display:flex;gap:12px;align-items:center}
+.cloud-panel .cloud-tools .text-btn+.text-btn:not([aria-expanded=true])::before{content:"";width:1px;height:12px;margin-right:8px;background:var(--line)}
+.cloud-panel .cloud-tools .text-btn{padding:5px 0;gap:4px;min-height:32px}
+.cloud-panel .cloud-tools [data-action=toggle-tags]{color:#586675}
 .cloud-tools [data-action=toggle-tags][aria-expanded=true] .glyph{transform:rotate(-90deg)}
-.search-discovery .cloud-tools button:hover{color:#00685a}
+.cloud-panel .cloud-tools button:hover{color:#00685a}
 .popular-tags{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .popular-tags [data-tone="0"]{--tag-ink:#3064c9;--tag-bg:#eff5ff;--tag-edge:#d4e2ff}
 .popular-tags [data-tone="1"]{--tag-ink:#7850bf;--tag-bg:#f5f0ff;--tag-edge:#e6d9ff}
@@ -285,28 +283,81 @@ body.h5 .no-searches{font-size:12px}
 .popular-tags [data-tone="5"]{--tag-ink:#ad5a13;--tag-bg:#fff6e8;--tag-edge:#ffdfb9}
 .popular-tags .cloud-tag{display:inline-flex;align-items:baseline;justify-content:center;gap:8px;padding:8px 15px;min-height:38px;white-space:nowrap;border:1px solid var(--tag-edge);border-radius:14px;background:linear-gradient(160deg,var(--tag-bg),#ffffffa6),var(--tag-bg);color:var(--tag-ink);font-size:14px;font-weight:600;line-height:20px;transition:border-color .15s,box-shadow .15s}
 .cloud-tag small{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;opacity:.88}
-.search-discovery .cloud-tag:is(:hover,:focus-visible){color:var(--tag-ink);border-color:currentColor;box-shadow:0 2px 6px var(--tag-bg);filter:none}
-.search-discovery .cloud-tag:active{background:var(--tag-edge)}
-.search-popover .popular-tags{gap:9px}
-.search-popover .cloud-tag{padding:7px 12px;font-size:13px;border-radius:12px;min-height:36px}
+.cloud-panel .cloud-tag:is(:hover,:focus-visible){color:var(--tag-ink);border-color:currentColor;box-shadow:0 2px 6px var(--tag-bg);filter:none}
+.cloud-panel .cloud-tag:active{background:var(--tag-edge)}
 body.h5 .popular-tags{gap:9px 8px}
 body.h5 .popular-tags .cloud-tag{font-size:13px;gap:6px;min-height:36px;padding:7px 13px;border-radius:12px}
 body.h5 .cloud-tag small{font-size:11px}
-body.h5 .search-discovery .cloud-tools{gap:10px}
-body.h5 .search-discovery .cloud-tools .text-btn{font-size:12px}
+body.h5 .cloud-panel .cloud-tools{gap:10px}
+body.h5 .cloud-panel .cloud-tools .text-btn{font-size:12px}
 @media(max-width:360px){body.h5 .popular-tags .cloud-tag{font-size:12px;gap:5px;padding-inline:8px}body.h5 .popular-tags{gap:7px 6px}}
 @media(prefers-reduced-motion:reduce){.popular-tags{animation:none}.popular-tags .cloud-tag{transition:none}}
-.search-alternatives button{background:white;border:1px solid var(--line);color:var(--ink)}
 
 .result-heading{margin-bottom:20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.result-heading h2{flex:none}
 .result-heading p{color:var(--muted);overflow-wrap:anywhere;text-align:right;font-size:13px}
-.search-empty{padding:32px;border-radius:14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;overflow-wrap:anywhere}
-.empty-symbol{display:grid;place-items:center;width:80px;height:80px;border-radius:50%;background:var(--soft)}
-.empty-symbol .ico{height:35px;width:35px}.search-empty h2{line-height:34px}
-.search-empty p,.search-empty small{line-height:24px;color:var(--muted);max-width:100%}.search-empty small{line-height:20px}
-.search-empty hr{border:none;margin:0;width:100%;height:1px;background:var(--page)}
-.corrections{max-width:380px}.search-recovery{max-width:296px;grid-template-columns:1fr 1fr;gap:12px}
-.search-recovery .btn{min-height:44px}.search-recovery .white{color:var(--ink)}.search-empty+.single-ad{margin:18px 0}
+/* Search recovery and suggested works */
+.search-empty{display:flex;gap:10px;padding:24px;align-items:center;flex-direction:column;text-align:center;border-radius:14px}
+.search-empty h2{font-size:21px;line-height:1.5}
+.empty-symbol{display:grid;place-items:center;width:58px;height:58px;background:var(--soft);border-radius:50%;color:#6c8587}
+.empty-symbol .glyph{width:27px;height:27px}
+.search-empty p,.search-empty small,.cloud-hint{line-height:1.6;color:var(--muted);font-size:13px}
+.search-empty small{font-size:12px}
+.hint-group{width:100%;border-top:1px solid var(--line);margin-top:5px;padding-top:14px;font-size:14px}
+.hint-group .corrections{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:11px auto 3px;max-width:420px}
+.corrections button{min-height:36px;padding:7px 12px;min-width:min(26%,105px);overflow-wrap:anywhere;max-width:100%}
+.search-empty .search-recovery{max-width:292px;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.search-recovery .btn{min-height:40px}.search-recovery .white{color:var(--ink)}
+.smart-suggestions,.cloud-highlights{margin-top:22px;container-type:inline-size}
+.smart-suggestions h3,.cloud-highlights h2{display:flex;align-items:center;gap:7px;font-size:18px;line-height:30px}
+.smart-suggestions h3 .glyph{width:21px;height:21px;color:#008e78}
+.smart-suggestions .text-btn,.tag-heading .text-btn{font-size:13px;color:#546873;min-height:36px;white-space:nowrap}
+.smart-suggestions .text-btn:hover,.cloud-panel .cloud-tools button:hover{color:#007561}
+.smart-suggestions+.single-ad{margin-top:18px}
+.suggestion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:12px}
+.suggestion-card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.suggestion-art{position:relative;display:block;background:#d2e7e5;aspect-ratio:1.9;overflow:hidden}
+.suggestion-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s}
+.suggestion-art small,.suggestion-art .hot-badge{position:absolute;font-size:11px;line-height:16px;border-radius:5px;padding:2px 7px}
+.suggestion-art small{color:white;bottom:8px;right:8px;background:#0d2836ad}
+body .suggestion-art .hot-badge{top:8px;left:8px;padding:2px 7px}
+.suggestion-card strong{font-size:15px;line-height:1.55;margin:10px 12px 5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-weight:600}
+.suggestion-card:hover strong{color:#007e6b}.suggestion-card:hover img{transform:scale(1.04)}
+.suggestion-caption{font-size:12px;line-height:18px;margin:auto 12px 12px;color:#6a7a85}
+.cloud-panel{padding:26px 30px;border-radius:16px;background:radial-gradient(ellipse at 100% 0%,#e5f9f3,transparent 55%),#fff}
+.cloud-panel h1{display:flex;gap:8px;align-items:center;font-size:24px;line-height:1.45}
+.cloud-hint{margin-top:6px}.cloud-panel .popular-tags{justify-content:center;padding:28px 0 10px;gap:14px 12px}
+.cloud-highlights .suggestion-caption{color:#007d6c}
+body:not(.h5) .cloud-panel .cloud-tag{border-radius:24px;min-height:42px;font-size:14px;padding-inline:18px}
+body:not(.h5) .cloud-panel .cloud-tag[data-size="1"]{font-size:16px;min-height:46px}
+body:not(.h5) .cloud-panel .cloud-tag[data-size="2"]{font-size:19px;min-height:52px;padding-inline:22px}
+@container (min-width:540px){.cloud-highlights .suggestion-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cloud-highlights .suggestion-art{aspect-ratio:1.5}}
+@container (min-width:720px){.smart-suggestions .suggestion-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.smart-suggestions .suggestion-art{aspect-ratio:1.55}}
+body.h5 .cloud-panel{padding:14px 12px}body.h5 .cloud-panel h1{font-size:18px;gap:5px}
+body.h5 .cloud-hint{margin-top:2px;font-size:12px}
+body.h5 .cloud-panel .popular-tags{gap:9px 7px;padding:18px 0 4px}body.h5 .cloud-panel .cloud-tag{border-radius:22px;padding-inline:11px}
+body.h5 .cloud-panel .cloud-tag[data-size="2"]{font-size:15px;min-height:40px}
+body.h5 .search-empty{padding:18px 14px;gap:8px}body.h5 .search-empty h2{font-size:18px}
+body.h5 .empty-symbol{width:48px;height:48px}body.h5 .empty-symbol .glyph{width:23px;height:23px}
+body.h5 .search-empty p{font-size:12px}body.h5 .hint-group{padding-top:11px;font-size:13px}
+body.h5 .corrections button{font-size:12px;min-height:36px;padding-inline:7px;flex:1 1 auto;max-width:48%}
+body.h5 .search-recovery .btn{padding-inline:8px;min-height:38px;font-size:13px}
+body.h5 .smart-suggestions,body.h5 .cloud-highlights{margin-top:16px}
+body.h5 .smart-suggestions h3,body.h5 .cloud-highlights h2{font-size:16px}
+@container (max-width:410px){.suggestion-grid{gap:10px;margin-top:8px}.suggestion-art{aspect-ratio:1.58}.suggestion-card strong{font-size:13px;margin:8px 9px 5px}.suggestion-caption{font-size:11px;margin:auto 9px 8px}}
+@media(max-width:350px){body.h5 .cloud-panel h1{font-size:16px;gap:3px}body.h5 .cloud-panel .cloud-tools{gap:6px}body.h5 .cloud-panel .cloud-tag{padding-inline:8px}}
+/* A slim rail keeps floating controls off the tappable cards and suggestion text. */
+body.h5 #app-scroll:has(.tags-main,.smart-suggestions,.trend-table)~#phone-tools :is(.phone-spot,.download-tool){width:46px;height:46px}
+body.h5 #app-scroll:has(.tags-main,.smart-suggestions,.trend-table)~#phone-tools .download-tool img{height:20px;width:32px}
+body.h5 #app-scroll:has(.tags-main,.smart-suggestions,.trend-table)~#phone-tools .chat-promo{--portrait:43px}
+body.h5 #app-scroll:has(.tags-main,.smart-suggestions,.trend-table)~#phone-tools .download-tool span{font-size:10px;line-height:13px}
+body.h5 :is(.smart-suggestions,.cloud-highlights){margin-right:46px}
+body.h5 .cloud-panel .popular-tags{padding-right:36px;justify-content:flex-start}
+body.h5 .cloud-panel{padding-right:10px}
+body.h5 .cloud-panel .cloud-tag{padding-inline:9px}
+body.h5 .search-empty .corrections{max-width:280px}
+body.h5 .search-empty .search-recovery{max-width:256px}
+@media(max-height:760px){body.h5 :is(.search-empty,.kind-empty){margin-right:46px}body.h5 .search-empty{padding-inline:9px}body.h5 .hint-group .corrections{gap:5px}body.h5 .corrections button{padding-inline:4px}body.h5 .search-empty p{max-width:17em;text-wrap:balance}}
+@media(max-width:355px){body.h5 .cloud-panel .cloud-tag{padding-inline:7px}body.h5 .cloud-panel .cloud-tag[data-size="2"]{font-size:14px}body.h5 .suggestion-grid{grid-template-columns:minmax(0,1fr)}body.h5 .suggestion-card{display:grid;grid-template-columns:38% 1fr;grid-template-rows:1fr auto}body.h5 .suggestion-art{grid-row:span 2;aspect-ratio:auto}body.h5 .suggestion-art img{position:absolute;inset:0}body.h5 .suggestion-card strong{margin:7px 8px 5px}body.h5 .suggestion-caption{margin:0 8px 7px}}
 body.h5 .search-header .back-btn{font-size:28px;line-height:1;width:32px;color:var(--ink)}
 body.h5 .search-header .header-search{flex:1;max-width:none;width:auto;min-width:0;background:var(--page);gap:7px;padding:4px 5px 4px 11px;height:38px}
 body.h5 .header-search .ico{width:15px;height:15px}body.h5 .header-search input{font-size:13px}
@@ -315,10 +366,7 @@ body.h5 .search-header:has(.account-circle) .btn{background:transparent;color:va
 body.h5 .search-discovery{padding:15px}body.h5 .search-discovery .history-item button{padding-left:8px;font-size:12px}
 body.h5 .search-discovery .history-item .delete-history{padding:4px 8px 4px 0;font-size:16px}
 body.h5 .result-heading{display:block;margin-bottom:20px}body.h5 .result-heading h2{font-size:22px}
-body.h5 .result-heading p{margin-top:4px;font-size:12px;text-align:left}body.h5 .search-empty{padding:24px 20px;gap:14px}
-body.h5 .empty-symbol{width:72px;height:72px}body.h5 .empty-symbol .ico{width:27px;height:27px}
-body.h5 .search-empty p{font-size:13px;line-height:22px}body.h5 .search-chips{font-size:13px;gap:8px}
-body.h5 .search-recovery{max-width:none}body.h5 .search-recovery .btn{padding-inline:8px}
+body.h5 .result-heading p{margin-top:4px;font-size:12px;text-align:left}
 
 /* A compact sidebar and a cover list on the discovery screen. */
 .hot-panel{min-width:0}.hot-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hot-state{flex:none}
@@ -327,7 +375,9 @@ body.h5 .search-recovery{max-width:none}body.h5 .search-recovery .btn{padding-in
 .trend-table .hot-row img{width:100%;aspect-ratio:1.65;object-fit:cover;border-radius:5px}
 .trend-fields{color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);padding:8px 0}
 .trend-table .hot-state{justify-self:center}.trend-table .hot-heat,.trend-fields span:nth-last-child(-n+2){text-align:center}
-body.h5 .trend-table :is(.hot-row,.trend-fields){grid-template-columns:16px 50px minmax(0,1fr) 45px 26px;gap:6px}
+body.h5 .trend-table{padding-left:11px;padding-right:48px}
+body.h5 .trend-table :is(.hot-row,.trend-fields){grid-template-columns:16px 44px minmax(0,1fr) 43px 24px;gap:5px}
+@media(max-width:350px){body.h5 .trend-table :is(.hot-row,.trend-fields){grid-template-columns:16px minmax(0,1fr) 42px 24px;gap:4px}body.h5 .trend-table .hot-row img,body.h5 .trend-fields span:nth-child(2){display:none}}
 body.h5 .trend-table .hot-title{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 body.h5 .trend-table .hot-rank{font-size:12px}body.h5 .trend-fields{font-size:11px}
 
@@ -944,7 +994,7 @@ body:not(.h5) .ih-main{padding-top:23px}
 .ih-preview img{margin:14px auto 10px;border-radius:12px;max-height:min(52vh,480px);width:auto;max-width:100%}
 .ih-dialog .ih-form .ih-btn,.ih-preview .ih-btn{width:100%}
 .ih-dialog .ih-form textarea{min-height:88px}
-.site-footer .service-links button:nth-last-child(-n+3){grid-column:span 3}
+body.h5 .site-footer .service-links button:last-child{grid-column:1/-1}
 @container (max-width:475px){
   .ih-line{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding-block:12px}
   .ih-line>div:first-child{display:contents}.ih-line>div:first-child h3{margin:0}.ih-line>div:first-child span{grid-column:1/-1}
@@ -1321,7 +1371,7 @@ body.h5 #app-scroll:has([data-route=account] .message-row,[data-route=account] .
 </style>
   <style>
 /* Feed signals */
-.hot-badge.fresh-mark{background:#007d6e;color:#fff}.hot-badge.pick-mark{background:#ffe6b9;color:#713e09}.trend-steady{color:#808d97;font-size:14px;flex:none}.feed-main .section-heading .muted{font-size:13px}
+.hot-badge.fresh-mark{background:#007d6e;color:#fff}.hot-badge{color:white}.trend-steady{color:#74858e;flex:none;font:600 17px/1 "Segoe UI Symbol",sans-serif;justify-self:center;text-align:center;width:18px}.trend-up{color:var(--hot)}.feed-main .section-heading .muted{font-size:13px}
 .feed-main .editor-note{background:#fffcf6;color:#5f574a}.feed-main .editor-note b{color:#986118}.hot-row .hot-state{white-space:nowrap}
 /* Member navigation */
 .account-layout{align-items:start}.account-content,.account-nav{min-width:0}.account-content{overflow-wrap:anywhere}
@@ -1682,7 +1732,7 @@ body.h5 #app.has-bottom{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 body.h5 #app-scroll:has(.has-bottom)~#phone-tools{bottom:calc(78px + env(safe-area-inset-bottom))}
 /* On short phones place the floating controls below the topic rows and date picker. */
 @media(max-height:770px){
-  body.h5 #app-scroll:has(.quick-discovery + .main :is(.rank-toggle,.trend-table),.topic-rail)~#phone-tools{
+  body.h5 #app-scroll:has(.quick-discovery + .main .rank-toggle,.topic-rail)~#phone-tools{
     & .chat-promo{position:absolute;right:var(--tool-inset,62px);bottom:0;margin:0;z-index:1}
     & [data-action=top]{position:absolute;right:calc(var(--tool-inset,62px) + 9px);bottom:calc(var(--tool-inset,62px) + 8px)}
     & #chat-invite{font-size:13px;padding-left:10px}
@@ -1690,10 +1740,10 @@ body.h5 #app-scroll:has(.has-bottom)~#phone-tools{bottom:calc(78px + env(safe-ar
   }
 }
 @media(max-height:640px){
-  body.h5 #app-scroll:has(.quick-discovery,.topic-rail)~#phone-tools{--tool-inset:54px}
-  body.h5 #app-scroll:has(.quick-discovery,.topic-rail)~#phone-tools :is(.phone-spot,.download-tool){width:48px;height:48px}
-  body.h5 #app-scroll:has(.quick-discovery,.topic-rail)~#phone-tools .download-tool img{height:21px;width:34px}
-  body.h5 #app-scroll:has(.quick-discovery,.topic-rail)~#phone-tools .chat-promo{--portrait:46px}
+  body.h5 #app-scroll:has(.quick-discovery,.topic-rail):not(:has(.trend-table))~#phone-tools{--tool-inset:54px}
+  body.h5 #app-scroll:has(.quick-discovery,.topic-rail):not(:has(.trend-table))~#phone-tools :is(.phone-spot,.download-tool){width:48px;height:48px}
+  body.h5 #app-scroll:has(.quick-discovery,.topic-rail):not(:has(.trend-table))~#phone-tools .download-tool img{height:21px;width:34px}
+  body.h5 #app-scroll:has(.quick-discovery,.topic-rail):not(:has(.trend-table))~#phone-tools .chat-promo{--portrait:46px}
 }
 .explore{display:grid;gap:16px;align-items:start}
 .explore h1{font-size:22px;margin-bottom:12px}
@@ -1802,8 +1852,7 @@ body.h5 .rank-mobile-heat{display:flex;align-items:center;flex-wrap:wrap;gap:4px
 .matched-result{background:white;min-width:0;border-radius:12px;overflow:hidden;border:1px solid #e2e9e8}
 .matched-result :is(.community-post,.book-row,.video-card){margin:0;border:0;border-radius:0}
 .result-reason{padding:10px 14px;gap:6px 12px;font-size:12px;color:#6c777e;border-top:1px solid #eef2f2;overflow-wrap:anywhere}
-.result-reason a{color:#00816d}
-.result-reason a:hover{text-decoration:underline}
+
 .matched-result mark{border-radius:4px;background:#d7f6ed;color:#006c58;padding:1px 3px;font-weight:600;box-decoration-break:clone}
 .video-info mark{background:#ffdf8e;color:#322514}
 body.h5 .result-reason{padding:9px 10px;font-size:11px;gap:5px 8px}
@@ -1873,7 +1922,7 @@ body.h5 .mobile-header.search-header .visitor-name{display:none}
 .pick-media{position:relative;overflow:hidden;border-radius:9px;background:#284748;color:white}
 .pick-media>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .25s}
 .pick-post .open-discussion:hover img{transform:scale(1.035)}
-.pick-kind{position:absolute;top:9px;left:9px;gap:4px;font-size:11px;line-height:1;padding:5px 7px;border-radius:6px;background:#0c212ba1;color:white;backdrop-filter:blur(6px)}
+.pick-kind{position:absolute;bottom:9px;right:9px;gap:4px;font-size:11px;line-height:1;padding:5px 7px;border-radius:6px;background:#0c212ba1;color:white;backdrop-filter:blur(6px)}
 .pick-kind .glyph{width:14px;height:14px}
 .pick-copy{padding:2px 0 36px;min-width:0}
 .pick-copy h2{font-size:18px;line-height:1.45;font-weight:600;text-wrap:pretty}
@@ -1888,7 +1937,7 @@ body.h5 .mobile-header.search-header .visitor-name{display:none}
 .pick-lead .pick-media{position:absolute;inset:0;border-radius:0;z-index:-1}.pick-lead .pick-media img{object-position:50% 28%}
 .pick-lead .pick-media:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 18%,#07212a1f 39%,#041b28ed 100%)}
 .pick-lead h2:has(wbr){text-wrap:wrap;word-break:keep-all}
-.pick-lead .pick-kind{top:16px;left:18px;font-size:12px;padding:6px 10px;z-index:1}
+.pick-lead .pick-kind{top:16px;right:18px;bottom:auto;font-size:12px;padding:6px 10px;z-index:1}
 .pick-lead .pick-copy{padding:0}.pick-lead h2{font-size:clamp(20px,4.2cqw,30px);line-height:1.45;text-wrap:balance;color:#fff;text-shadow:0 1px 6px #0a11294d}
 .pick-lead .pick-byline{left:22px;right:auto;bottom:18px;color:#fff;gap:18px}.pick-lead .pick-owner{margin-right:3px}.pick-lead .pick-byline a:hover,.pick-lead .pick-count:hover{color:#acf5e1}
 .pick-play{position:absolute;right:23px;bottom:24px;background:#fffc;color:#007966;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;z-index:1}
@@ -1914,7 +1963,7 @@ body.h5 .mobile-header.search-header .visitor-name{display:none}
   .pick-post:not(.pick-lead) h2{font-size:16px}.pick-post:not(.pick-lead) .pick-copy{padding-bottom:32px}
   .pick-copy p{font-size:12px;margin-top:5px}.pick-post:not(.pick-lead) .pick-byline{left:calc(32% + 14px);right:10px;font-size:11px;gap:9px;bottom:8px}
   .pick-post:not(.pick-lead) .avatar{display:none}.pick-count .glyph{width:14px;height:14px}
-  .pick-lead .open-discussion{padding:70px 40px 52px 16px}.pick-lead .pick-kind{left:15px;top:14px}.pick-lead .pick-byline{left:16px;bottom:12px;gap:14px}
+  .pick-lead .open-discussion{padding:70px 40px 52px 16px}.pick-lead .pick-kind{right:15px;top:14px}.pick-lead .pick-byline{left:16px;bottom:12px;gap:14px}
   .pick-play{right:15px;bottom:14px;width:36px;height:36px}.pick-play svg{width:19px;height:19px}
 }
 @media(max-width:1160px){
@@ -1936,8 +1985,10 @@ body.h5 .pick-post:not(.pick-lead) .open-discussion{grid-template-columns:minmax
 body.h5 .pick-post:not(.pick-lead) .pick-media{grid-column:2;grid-row:1}
 body.h5 .pick-post:not(.pick-lead) .pick-copy{grid-column:1;grid-row:1}
 body.h5 .pick-post:not(.pick-lead) .pick-byline{left:11px;right:calc(var(--pick-art) + 15px)}
-body.h5 .pick-post:not(.pick-lead) .pick-kind{left:6px;top:7px;padding:4px 6px}
+body.h5 .pick-post:not(.pick-lead) .pick-kind{right:6px;bottom:7px;padding:4px 6px}
 body.h5 .pick-lead .open-discussion{padding-right:59px}body.h5 .pick-lead h2{font-size:clamp(18px,5.2cqw,20px)}
+body.h5 .pick-lead .pick-media:has(.pick-play) .pick-kind{right:58px;top:18px}
+.pick-media .hot-badge{z-index:1}.pick-post:not(.pick-lead) .pick-media .hot-badge{top:7px;left:6px;padding:1px 6px;font-size:11px}
 body.h5 .pick-lead .pick-play{top:16px;right:16px;width:32px;height:32px}
 body.h5 .pick-layout .post-ad{padding-right:54px}body.h5 .pick-layout .post-ad.feed-ad .promo-cta{font-size:12px;padding-inline:7px}
 body.h5 .discussion-main .community-meta{padding-right:41px}
@@ -1961,8 +2012,8 @@ body.h5 .discussion-main .community-meta{padding-right:41px}
 .edition-detail .book-details .row>.grow{min-width:0}.edition-detail .book-details .book-cover{width:clamp(110px,11vw,168px);height:auto;aspect-ratio:3/4}
 .edition-detail .book-details .row.wrap{row-gap:8px}.edition-detail .book-details .row.wrap .btn{padding-inline:15px}
 .detail-main .article:has(.pick-prompt) h1{margin-top:18px}.detail-main .article .pick-prompt p{margin:0;font-size:13px;line-height:1.55}
-@container (max-width:480px){.edition-post:not(.pick-lead) .pick-kind{font-size:10px;padding:4px;left:5px;top:6px}.edition-post:not(.pick-lead) .pick-kind .glyph{display:none}.edition-post.pick-lead .pick-copy p{font-size:12px}.edition-post .pick-byline{font-size:11px;gap:7px}.edition-post .pick-byline .edition-go{gap:1px}.edition-post.pick-lead .pick-byline{gap:12px}.edition-post.pick-lead .open-discussion{padding-top:63px}}
-@container (max-width:333px){.edition-post:not(.pick-lead) .pick-byline{gap:5px}.edition-post:not(.pick-lead) .edition-go .glyph{display:none}.edition-post:not(.pick-lead) .pick-kind{padding:4px;left:3px}}
+@container (max-width:480px){.edition-post:not(.pick-lead) .pick-kind{font-size:10px;padding:4px;right:5px;bottom:6px}.edition-post:not(.pick-lead) .pick-kind .glyph{display:none}.edition-post.pick-lead .pick-copy p{font-size:12px}.edition-post .pick-byline{font-size:11px;gap:7px}.edition-post .pick-byline .edition-go{gap:1px}.edition-post.pick-lead .pick-byline{gap:12px}.edition-post.pick-lead .open-discussion{padding-top:63px}}
+@container (max-width:333px){.edition-post:not(.pick-lead) .pick-byline{gap:5px}.edition-post:not(.pick-lead) .edition-go .glyph{display:none}.edition-post:not(.pick-lead) .pick-kind{padding:4px;right:3px}}
 body.h5 .edition-title{gap:5px}body.h5 .edition-title>.glyph{width:19px;height:19px}body.h5 .edition-tabs,body.h5 .edition-tabs>:last-child{gap:9px}
 body.h5 .edition-tabs h1{font-size:19px}body.h5 .edition-tabs a{font-size:15px}body.h5 .edition-tabs>:last-child:before{height:14px}
 body.h5 .edition-post.pick-lead .open-discussion{padding-top:68px;padding-right:45px}
@@ -2004,7 +2055,7 @@ body.h5 .edition-detail .reader .between .btn{padding-inline:8px;font-size:13px}
     </div>
     <label class="demo-pages"><span>页面</span><select id="page-jump" aria-label="快速切换演示页面">
       <option value="home" selected>首页 B 版</option><option value="category?name=每日推荐">每日推荐</option>
-      <option value="discover">发现</option><option value="search">搜索</option><option value="search?q=城柿夜航">搜索无结果</option>
+      <option value="discover">发现</option><option value="tags">标签云</option><option value="search">搜索</option><option value="search?q=城柿夜航">搜索无结果</option>
       <option value="search?trends=1">实时热点</option><option value="ranking">榜单</option><option value="detail?from=daily">每日推荐 · 视频详情</option><option value="detail?id=1">帖子详情</option><option value="author">发帖人主页</option>
       <option value="community">社区精选</option><option value="discussion?id=c2">社区精选 · 详情</option><option value="category?name=AI短剧">AI短剧精选</option><option value="acg?type=小说">小说精选</option><option value="acg?type=漫画">漫画精选</option>
       <option value="category?name=官方信息&sub=官方公告">官方公告</option><option value="category?name=官方信息&sub=官方活动">官方活动</option><option value="category?name=官方信息&sub=回家的路">回家的路</option><option value="category?name=官方信息&sub=最新地址">最新地址</option><option value="category?name=官方信息&sub=关于我们">关于我们</option><option value="category?name=官方信息&sub=加入我们">加入我们</option><option value="category?name=官方信息&sub=求瓜投稿">求瓜投稿</option>
@@ -2103,7 +2154,7 @@ const selfAvatar=(buttonClass='',size='')=>action('account',avatar(myName(),size
 const fmt=n=>Number(n).toLocaleString('en-US');
 const DEFAULT_PAGE='home';
 let route=DEFAULT_PAGE,q=new URLSearchParams(),modalType='',lastFocus=null,toastTimer;
-const NAV=[{name:'首页',page:'home'},{name:'每日推荐',page:'category'},{name:'榜单',page:'ranking'},...Object.entries({'热点资讯':['吃瓜爆料','明星黑料','网红黑料','网黄合集'],'深夜精选':['每日大赛','撸片精品','精品AV','伦理精选','体育男大','学生校园'],'娱乐天地':['奇趣百科','看片娱乐','超前点播'],'原创混剪':['51原创','PMV混剪']}).map(([name,items])=>({name,items,page:'category'})),{name:'AI短剧精选',key:'AI短剧',page:'category'},{name:'ACG',items:['小说','漫画'],page:'acg'},{name:'社区精选',page:'community'},{name:'官方信息',page:'category',items:['官方公告','回家的路','最新地址','关于我们','官方活动','加入我们','求瓜投稿','求瓜心愿墙']},{name:'精品导航',page:'products'}];
+const NAV=[{name:'首页',page:'home'},{name:'每日推荐',page:'category'},{name:'榜单',page:'ranking'},{name:'标签云',page:'tags'},...Object.entries({'热点资讯':['吃瓜爆料','明星黑料','网红黑料','网黄合集'],'深夜精选':['每日大赛','撸片精品','精品AV','伦理精选','体育男大','学生校园'],'娱乐天地':['奇趣百科','看片娱乐','超前点播'],'原创混剪':['51原创','PMV混剪']}).map(([name,items])=>({name,items,page:'category'})),{name:'AI短剧精选',key:'AI短剧',page:'category'},{name:'ACG',items:['小说','漫画'],page:'acg'},{name:'社区精选',page:'community'},{name:'官方信息',page:'category',items:['官方公告','回家的路','最新地址','关于我们','官方活动','加入我们','求瓜投稿','求瓜心愿墙']},{name:'精品导航',page:'products'}];
 const POSTS=[
  {id:0,topics:'舞台幕后 灯光设计 演出彩排 剧场日常'.split(' '),title:'聚光灯之外：一场演出的幕后 24 小时',category:'娱乐天地·奇趣百科',author:'51编辑部',time:'12-07 10:30',comments:128,cover:A.home.img,heat:98.6,summary:'从舞台的第一束光，到散场后的最后一盏灯，跟随镜头走进一场演出的幕后。',body:['演出的精彩，始于聚光灯亮起之前。','当观众还未入场，后台已经开始忙碌。灯光、音响、舞台与每一位工作人员，在不同的位置，为同一场演出做着准备。','从排练时反复确认的一个动作，到开场前彼此鼓励的一次击掌，那些没有出现在舞台中央的瞬间，同样值得被看见。']},
  {id:1,topics:'城市夜景 夜拍 街头摄影 蓝调时刻'.split(' '),title:'城市夜行计划：从落日到凌晨，用 4K 镜头重新发现那些被忽略的街角、人物与光影故事',detailTitle:'城市夜行计划：从落日到凌晨，重新发现街角的故事',category:'原创混剪·51原创',author:'光影记录员',time:'12-07 09:15',comments:86,cover:A.home.img1,heat:94.9,summary:'从城市夜景到深夜街角，记录灯光、行人和生活片刻。',body:['一座城市的另一面，藏在日落之后。','当白天的喧闹逐渐退去，熟悉的街道开始呈现不同的节奏。这一次，我们带着镜头，从落日时分走到夜色深处，记录街角灯光、行人的片刻停留，以及那些容易被忽略的生活细节。','这组影像用光线与色彩串起一段普通的夜行路线。没有刻意安排的情节，只有真实的城市呼吸：一盏刚亮起的路灯、一家尚未打烊的小店，和最后一班车驶过的声音。']},
@@ -2130,7 +2181,7 @@ function currentPost(){
 function unread(){return isDemo()?messageIds.filter(i=>!state.readMessages.includes(i)).length:0}
 function navParams(d,sub){return d.page==='acg'?{type:sub||'小说'}:d.page==='category'?{name:d.key||d.name,...(sub?{sub}: {})}: {}}
 function isNavActive(d){if(route==='detail'&&currentSelection()==='drama')return d.key==='AI短剧';if(dailyDetail())return d.name==='每日推荐';return (route==='discussion'&&d.page==='community')||(route==='notice'&&d.name==='官方信息')||(route===d.page&&(!['category','acg'].includes(route)||route==='acg'||q.get('name')===(d.key||d.name)))||(d.name==='首页'&&['detail','author','account','search'].includes(route))||(d.name==='ACG'&&['book','reader'].includes(route))}
-function footer(){let links=['商务合作','往期内容','常见问题','求瓜投稿','回家的路','最新地址','加入我们','关于我们'];return `<footer class="site-footer"><div class="footer-inner"><div class="quick-links">${link('home',icon('home')+'视频首页')}${action('download',icon('app')+'官方 App')}${link('products',icon('gift')+'精品导航')}${action('service',icon('people')+'吃瓜 QQ 群','','data-label="吃瓜 QQ 群"')}</div><div class="footer-about"><div><h3>51视频 · 看片吃瓜，发现更多精彩</h3><p>51视频一直致力于为广大瓜友提供优质内容，<br>欢迎分享给你的小伙伴们。</p><p class="domain">牢记永久域名 51sptv.com · 访问异常时${infoHub.go('最新地址','查看最新地址','info-domain')}</p></div><div><strong class="small">服务与站点</strong><div class="service-links">${links.map(t=>t==='往期内容'?link('ranking','往期内容'+icon('arrow'),'',{period:'day',date:dayOffset(beijingTime().slice(0,10),-1)}):action('service',esc(t)+icon('arrow'),'','data-label="'+t+'"')).join('')}</div></div></div><div class="socials">${[[A.home.imgTg,'官方TG群'],[A.home.img3,'官方推特'],[A.home.imgGitHub,'GitHub'],[A.home.img4,'邮箱']].map(([src,label])=>action('service',`<img src="${src}" alt=""><span>${label}</span>`,'',`data-label="${label}"`)).join('')}</div><div class="legal"><div class="legal-links">${['用户协议','隐私政策','DMCA','2257 合规声明'].map((t,i)=>(i?' · ':'')+action('service',t,'',`data-label="${t}"`)).join('')}</div>Copyright © 2026 51视频网 | All Rights Reserved.<br>Powered by 51sptv.com</div></div></footer>`;}
+function footer(){let links=['商务合作','常见问题','求瓜投稿','回家的路','最新地址','加入我们','关于我们'];return `<footer class="site-footer"><div class="footer-inner"><div class="quick-links">${link('home',icon('home')+'视频首页')}${action('download',icon('app')+'官方 App')}${link('products',icon('gift')+'精品导航')}${action('service',icon('people')+'吃瓜 QQ 群','','data-label="吃瓜 QQ 群"')}</div><div class="footer-about"><div><h3>51视频 · 看片吃瓜，发现更多精彩</h3><p>51视频一直致力于为广大瓜友提供优质内容，<br>欢迎分享给你的小伙伴们。</p><p class="domain">牢记永久域名 51sptv.com · 访问异常时${infoHub.go('最新地址','查看最新地址','info-domain')}</p></div><div><strong class="small">服务与站点</strong><div class="service-links">${links.map(t=>action('service',esc(t)+icon('arrow'),'','data-label="'+t+'"')).join('')}</div></div></div><div class="socials">${[[A.home.imgTg,'官方TG群'],[A.home.img3,'官方推特'],[A.home.imgGitHub,'GitHub'],[A.home.img4,'邮箱']].map(([src,label])=>action('service',`<img src="${src}" alt=""><span>${label}</span>`,'',`data-label="${label}"`)).join('')}</div><div class="legal"><div class="legal-links">${['用户协议','隐私政策','DMCA','2257 合规声明'].map((t,i)=>(i?' · ':'')+action('service',t,'',`data-label="${t}"`)).join('')}</div>Copyright © 2026 51视频网 | All Rights Reserved.<br>Powered by 51sptv.com</div></div></footer>`;}
 function pagination(total=2,page=Number(q.get('page'))||1){
   if(total<=1)return '';
   const current=Math.min(total,Math.max(1,Math.floor(page)));
@@ -2195,7 +2246,7 @@ COMICS[2].intro='星空杂志社的时装编辑接到了一项特别的委托。
 COMICS[5].intro='城市入夜，电台主持人收到了一段没有署名的录音。她和搭档顺着熟悉的旋律，找回十年前消失的深夜节目。';
 function bookLabels(b){return '<span class="book-labels">'+[b.genre,...(b.tags||[])].map(chip).join('')+'</span>'}
 function bookCover(b){return '<img class="book-cover" alt="" src="'+b.cover+'">'}
-function bookRow(b){return link('book',`${bookCover(b)}<div class="book-info grow"><h3>${markedTitle(b.title)}</h3>${bookLabels(b)}<p>${b.complete?'已完结':'连载中'} · 共${b.chapters}${b.type==='漫画'?'话':'章'}</p><div class="book-stats"><span>${icon('eye')} 浏览 ${b.views}万</span><span>收藏 ${b.saved}万</span></div></div>`,'book-row',{id:b.id});}
+function bookRow(b){return link('book',`${bookCover(b)}<div class="book-info grow"><h3>${markedTitle(b.title)}</h3>${route==='search'?'':bookLabels(b)}<p>${b.complete?'已完结':'连载中'} · 共${b.chapters}${b.type==='漫画'?'话':'章'}</p><div class="book-stats"><span>${icon('eye')} 浏览 ${b.views}万</span><span>收藏 ${b.saved}万</span></div></div>`,'book-row',{id:b.id});}
 function getBook(){
   const id=q.get('id');
   if(!/^(0|[1-9]\d*)$/.test(id))return null;
@@ -2446,9 +2497,15 @@ const related = (p,n,back=false) => {
   const list=p.id<feedPosts.length?feedPosts:worksBy(p.author),i=list.findIndex(v=>v.id===p.id);
   return indices(Math.min(n,list.length-1)).map(k=>list[(i+(back?-1:1)*(k+1)+list.length)%list.length]);
 };
+// Shared by the feed, selections, recommendations and each Web layout.
+function coverBadge(p,cls='hot-badge'){
+  const hot=p.trending||trendPosts.includes(p)||(!p.type&&p.heat>=80);
+  const fresh=p.published>Date.now()-60*60000;
+  return hot||fresh?`<span class="${cls} ${hot?'hot-mark':'fresh-mark'}">${hot?'热搜':'新作'}</span>`:'';
+}
 function videoCard(p,editorial=false){
   return `<article class="feed-post">${link('detail',`<div class="video-surface"><img class="cover" src="${p.cover}" alt=""><span class="shade"></span>
-    <span class="hot-badge ${editorial?'pick-mark':route==='home'?'fresh-mark':''}">${editorial?editorNotes[p.id][0]:route==='home'?(p.published?'新作':'回顾'):route==='search'?(articleIds.has(p.id)?'图文':'视频'):'热搜'}</span>${articleIds.has(p.id)?'<span class="result-article">文章</span>':'<span class="play">'+icon('play')+'</span>'}
+    ${coverBadge(p)}${articleIds.has(p.id)?'<span class="result-article">文章</span>':'<span class="play">'+icon('play')+'</span>'}
     <div class="video-info"><h3>${markedTitle(p.title)}</h3><div class="video-meta"><span class="category">${esc(p.category)}</span>
     <div class="byline"><span>${p.author}</span><time>${postTime(p)}</time>${icon('commentDark')}<span>${totalComments(p)}</span></div></div></div></div>
     ${editorial?`<p class="editor-note"><b>推荐理由</b>${esc(editorNotes[p.id][1])}</p>`:''}`,'video-card',editorial?{id:p.id,from:'daily'}:{id:p.id})}</article>`;
@@ -2483,7 +2540,7 @@ function hotPanel(table=false){
   return `<aside class="panel hot-panel${table?' trend-table':''}" aria-label="实时热点"><div class="between"><h3><i class="live-dot"></i>实时热点</h3>${action('shuffle',glyph('RefreshCw')+'换一换','text-btn')}</div>
     ${table?'<div class="trend-fields"><span>序</span><span>封面</span><span>标题</span><span>热度</span><span>趋势</span></div>':''}
     ${liveTopics().map(({p,heat,change},i)=>{
-      const status=change>1.6?'<span class="hot-state" title="快速升温">升</span>':p.published>Date.now()-12*60000?'<span class="hot-state new">新</span>':change>0?'<span class="hot-state">热</span>':'<span class="trend-steady" title="热度回落">↘</span>';
+      const status=change>1.6?'<span class="trend-steady trend-up" title="热度上升" aria-label="热度上升">↗</span>':p.published>Date.now()-12*60000?'<span class="hot-state new">新</span>':change>0?'<span class="hot-state">热</span>':'<span class="trend-steady" title="热度回落" aria-label="热度回落">↘</span>';
       return link('detail',`<span class="hot-rank ${i<3?'top':''}">${start+i+1}</span>${table?`<img src="${p.cover}" alt="">`:''}<span class="hot-title">${esc(p.title)}</span>
         ${table?'':status}<span class="hot-heat">${heat.toFixed(1)}万</span>${table?status:''}`,'hot-row',{id:p.id});
     }).join('')}
@@ -2543,7 +2600,7 @@ function tagCloud(){
     const {count}=searchMatches(word);
     const label=esc(word);
     return action('search-word',`<span>${label}</span><small>${count}</small>`,'cloud-tag',
-      `data-word="${label}" data-tone="${i%6}" aria-label="${label}，${count} 部作品" title="${count} 部作品"`);
+      `data-word="${label}" data-tone="${i%6}" data-size="${count>=10?2:count>=4?1:0}" aria-label="${label}，${count} 部作品" title="${count} 部作品"`);
   });
   return `<div id="popular-cloud" class="popular-tags" role="group" aria-label="热门标签及作品数量">${buttons.join('')}</div>`;
 }
@@ -2551,26 +2608,116 @@ function searchDiscovery(){
   const history=state.searches.map(t=>`<span class="history-item">${action('search-word',esc(t),'',`data-word="${esc(t)}"`)}${action('delete-search','×','delete-history',`data-word="${esc(t)}" aria-label="删除搜索历史 ${esc(t)}"`)}</span>`).join('');
   return `<section class="search-discovery panel"><div class="between"><h3>搜索历史</h3>${history?action('clear-searches','清空全部','text-btn'):''}</div>
     <div class="search-history">${history||'<div class="no-searches">暂无搜索记录，搜索历史仅保存在本机</div>'}</div>
-    <div class="between tag-heading"><h3><span aria-hidden="true">🔥</span>热门标签</h3>
+  </section>`;
+}
+function tagsPage(){
+  return `<main class="main tags-main"><section class="panel cloud-panel">
+    <div class="between tag-heading"><h1><span aria-hidden="true">🔥</span>热门标签</h1>
       <div class="cloud-tools">
         ${action('shuffle-tags',glyph('RefreshCw')+'换一换','text-btn','aria-label="换一换热门标签"'+(showAllTags?' hidden':''))}
-        ${action('toggle-tags',(showAllTags?'收起':'更多')+glyph('ChevronRight'),'text-btn',`aria-expanded="${showAllTags}" aria-controls="popular-cloud"`)}
+        ${action('toggle-tags',(showAllTags?'收起':'全部')+glyph('ChevronRight'),'text-btn',`aria-expanded="${showAllTags}" aria-controls="popular-cloud"`)}
       </div>
     </div>
-    ${tagCloud()}</section>`;
+    <p class="cloud-hint">选择感兴趣的标签，数字代表作品数</p>
+    ${tagCloud()}</section>${tagHighlights()}</main>`;
 }
-function searchEmpty(word){
-  const phone=state.mode==='h5';
-  const key=word.replace(/\s/g,'');
-  const similar=[...new Set(['城市夜行','城市夜景','夜行计划',...tagBatches.flat(),...BOOKS.map(b=>b.title),...COMICS.map(b=>b.title)])]
-    .filter(term=>term.length>=3&&term.length===key.length&&[...term].filter((c,i)=>c!==key[i]).length===1);
-  const hints=key==='城柿夜航'?['城市夜行']:similar.slice(0,3);
-  return `<section class="panel search-empty"><span class="empty-symbol">${icon('search')}</span><h2>暂时没有找到相关内容</h2>
-    <p>没有找到与“${esc(word)}”相关的内容。<br>${phone?'检查拼写，或换个简短的关键词试试。':'检查一下拼写，或换个更简短的关键词试试。'}</p>
-    ${hints.length?'<hr><strong>是不是想搜</strong>'+searchChips(hints,'corrections'):''}
-    <small>${phone?'也可以搜索作品名、作者名或内容分类':'还可以试试作品名称、作者名称或相关内容分类'}</small>
+// Three legacy SVGs are crops of the same city illustration.
+const coverKey=p=>[art[8],art[9]].includes(p.cover)?art[1]:p.cover;
+function tagHighlights(){
+  const used=new Set(),cards=[];
+  for(const word of tagBatches[tagBatch]){
+    const {found,posts,books}=searchMatches(word);
+    const work=[...books,...posts,...found].find(p=>p.cover&&!used.has(coverKey(p)));
+    if(!work)continue;
+    used.add(coverKey(work));cards.push(suggestionCard(work,'#'+word));
+    if(cards.length===4)break;
+  }
+  return `<section class="cloud-highlights"><h2>标签下的精选作品</h2><div class="suggestion-grid">${cards.join('')}</div></section>`;
+}
+function suggestionKind(p){
+  if(p.type==='漫画'||p.type==='小说')return p.type==='漫画'?'comic':'novel';
+  if(p.type)return 'post';
+  return articleIds.has(p.id)?'article':'video';
+}
+function suggestionCard(p,caption){
+  const kind=suggestionKind(p),page=kind==='post'?'discussion':['comic','novel'].includes(kind)?'book':'detail';
+  const title=esc(p.title||p.text.slice(0,30));
+  return link(page,`<span class="suggestion-art"><img src="${p.cover}" alt="">${coverBadge(p)}<small>${libraryKinds[kind]}</small></span>
+    <strong title="${title}">${title}</strong><span class="suggestion-caption">${esc(caption)}</span>`,'suggestion-card',{id:p.id});
+}
+function closeQuery(a,b){
+  if(a===b||Math.abs(a.length-b.length)>1)return false;
+  if(a.length<b.length)return closeQuery(b,a);
+  let i=0;while(i<b.length&&a[i]===b[i])i++;
+  if(a.length!==b.length)return a.slice(i+1)===b.slice(i);
+  return a.slice(i+1)===b.slice(i+1)||a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2);
+}
+function searchHints(word){
+  const key=normalizeSearch(word);
+  const city=['城市夜行','城市夜景','夜行计划'];
+  if(['城柿夜航','城市夜航'].includes(key))return city.filter(t=>searchMatches(t).count);
+  if(key.length<2||key.length>40)return [];
+  const terms=new Set([...city,...tagBatches.flat(),...BOOKS.map(b=>b.title),...COMICS.map(b=>b.title)]);
+  for(const p of [...POSTS,...communityPicks]){
+    terms.add(p.title.split(/[｜：，]/)[0]);terms.add(p.author);
+    for(const topic of p.topics||p.tags||[])terms.add(topic);
+  }
+  const candidates=[];
+  for(const term of terms){
+    const text=normalizeSearch(term);
+    if(text.length<2||text.length>16)continue;
+    const near=closeQuery(key,text)&&(key.length>2||text.length>2);
+    const contained=text.length>=3&&key.includes(text);
+    if(near||contained)candidates.push({term,rank:near?100-Math.abs(text.length-key.length):text.length});
+  }
+  return candidates.sort((a,b)=>b.rank-a.rank).slice(0,3).map(v=>v.term).filter(t=>searchMatches(t).count);
+}
+function recommendedWorks(word,hints,kind){
+  const query=normalizeSearch(word).slice(0,48);
+  const pairs=[...new Set(indices(Math.max(0,query.length-1)).map(i=>query.slice(i,i+2)))];
+  const corrected=hints.map(normalizeSearch);
+  // Interleave curated sources so even an unrelated query can lead to different media.
+  const sources=[trendPosts,communityPicks,COMICS,latestWorks,BOOKS,editorPicks(),feedPosts,dramaPicks,channelHighlights];
+  const pool=new Set(indices(Math.max(...sources.map(s=>s.length))).flatMap(i=>sources.map(items=>items[i]).filter(Boolean)));
+  for(const channel of channelLists.values())for(const item of channel.get('全部'))pool.add(item);
+  // Shared topics supplement a corrected title when several works use the same cover.
+  const relatedTopics=new Set(hints.flatMap(t=>searchMatches(t).found.slice(0,2).flatMap(p=>p.topics||[])).map(normalizeSearch));
+  const ranked=[];
+  for(const p of pool){
+    if(kind!=='all'&&kind!==suggestionKind(p))continue;
+    const fields=[p.title,...(p.topics||p.tags||[]),p.author,p.genre,p.category].map(normalizeSearch);
+    const score=fields.reduce((best,field,i)=>{
+      const hint=corrected.findIndex(k=>field.includes(k));
+      const shared=pairs.filter(pair=>field.includes(pair)).length;
+      return Math.max(best,(hint<0?0:100-hint*15)+shared*(i?3:5)+(relatedTopics.has(field)?2:0));
+    },0);
+    const caption=score?'与你的搜索相近':trendPosts.includes(p)?'实时热点':latestWorks.includes(p)?'最新发布':p.author;
+    ranked.push({p,score,caption});
+  }
+  const ordered=ranked.sort((a,b)=>b.score-a.score),covers=new Set(),choices=[];
+  for(const item of ordered){
+    if(covers.has(coverKey(item.p)))continue;
+    covers.add(coverKey(item.p));choices.push(item);
+    if(choices.length===12)break;
+  }
+  return choices;
+}
+function smartSuggestions(word,hints,kind){
+  const items=recommendedWorks(word,hints,kind);
+  if(!items.length)return '';
+  const offset=(history.state?.suggestionOffset||0)%items.length;
+  const cards=indices(Math.min(4,items.length)).map(i=>items[(offset+i)%items.length]).map(({p,caption})=>suggestionCard(p,caption)).join('');
+  const shuffle=items.length>4?action('shuffle-suggestions',glyph('RefreshCw')+'换一换','text-btn','aria-label="换一换智能推荐"'):'';
+  return `<section class="smart-suggestions" aria-label="智能推荐" data-total="${items.length}"><div class="between"><h3>${glyph('Sparkles')}智能推荐</h3>${shuffle}</div>
+    <div class="suggestion-grid" aria-live="polite">${cards}</div></section>`;
+}
+function searchEmpty(word,kind){
+  const hints=searchHints(word);
+  return `<section class="panel search-empty"><span class="empty-symbol">${glyph('Search')}</span><h2>暂时没有找到相关内容</h2>
+    <p>检查一下拼写，或换个更简短的关键词试试。</p>
+    ${hints.length?'<div class="hint-group"><strong>是不是想搜</strong>'+searchChips(hints,'corrections')+'</div>':''}
     ${wall.guide(word)}</section>
-    ${postAd(2,'feed-ad single-ad')}<div class="search-alternatives"><h3>也可以从热门内容开始</h3>${searchChips(['原创混剪','AI短剧','电影推荐'])}</div>`;
+    ${smartSuggestions(word,hints,kind)}${postAd(2,'feed-ad single-ad')}`;
 }
 function search(){
   const word=(q.get('q')||'').trim(),phone=state.mode==='h5';
@@ -2584,9 +2731,9 @@ function search(){
   const tabs=Object.entries(libraryKinds).map(([id,label])=>`<a href="${href('search',{q:word,kind:id})}" ${id===kind?'aria-current="page"':''}>${label}<small>${id==='all'?all.length:groups[id].length}</small></a>`).join('');
   const card=p=>p.type==='小说'||p.type==='漫画'?bookRow(p):p.type?communityPost(p):videoCard(p);
   const row=p=>`<div class="matched-result">${card(p)}${matchStrip(p,word,key)}</div>`;
-  const empty=all.length?`<section class="panel empty kind-empty">${glyph('Search')}<h3>暂时没有相关${libraryKinds[kind]}</h3><p>其他分类中有 ${all.length} 条匹配结果</p>${link('search','查看全部结果','btn soft',{q:word})}</section>`:searchEmpty(word);
+  const empty=results.length?'':all.length?`<section class="panel empty kind-empty">${glyph('Search')}<h3>暂时没有相关${libraryKinds[kind]}</h3><p>其他分类中有 ${all.length} 条匹配结果</p>${link('search','查看全部结果','btn soft',{q:word})}</section>${smartSuggestions(word,[],kind)}`:searchEmpty(word,kind);
   return `<main class="main search-main search-results"><div class="home-layout"><section><div class="result-heading"><h2>搜索结果</h2><p>“${esc(word)}” · 找到 ${results.length} 条相关内容</p></div>
-    <nav class="search-kinds" aria-label="搜索结果分类">${tabs}</nav>
+    ${all.length?`<nav class="search-kinds" aria-label="搜索结果分类">${tabs}</nav>`:''}
     ${results.length?`<div class="feed-list">${interleavePosts(pageItems(results),row,'feed-ad')}</div>${pager(results)}`:empty}</section>${phone?'':hotPanel()}</div></main>`;
 }
 function closeSearchMenu(){const menu=$('.search-popover');if(menu)menu.hidden=true;}
@@ -2607,15 +2754,24 @@ document.addEventListener('click',e=>{
   else if(!e.composedPath().some(n=>n.matches?.('.header-search')))closeSearchMenu();
   const control=e.target.closest('.cloud-tools button');
   if(control){
-    const panel=control.closest('.search-discovery');
+    const panel=control.closest('.cloud-panel');
     if(control.dataset.action==='shuffle-tags')tagBatch=(tagBatch+1)%tagBatches.length;
     else{
       showAllTags=!showAllTags;
       control.setAttribute('aria-expanded',String(showAllTags));
-      control.innerHTML=(showAllTags?'收起':'更多')+glyph('ChevronRight');
+      control.innerHTML=(showAllTags?'收起':'全部')+glyph('ChevronRight');
       panel.querySelector('[data-action=shuffle-tags]').hidden=showAllTags;
     }
     panel.querySelector('.popular-tags').outerHTML=tagCloud();
+    if(!showAllTags)document.querySelector('.cloud-highlights').outerHTML=tagHighlights();
+  }
+  if(e.target.closest('[data-action=shuffle-suggestions]')){
+    const panel=e.target.closest('.smart-suggestions'),word=q.get('q')||'';
+    const suggestionOffset=((history.state?.suggestionOffset||0)+4)%Number(panel.dataset.total);
+    history.replaceState({...history.state,suggestionOffset},'');
+    const kind=Object.hasOwn(libraryKinds,q.get('kind'))?q.get('kind'):'all';
+    panel.outerHTML=smartSuggestions(word,$('.kind-empty')?[]:searchHints(word),kind);
+    $('.smart-suggestions button')?.focus({preventScroll:true});
   }
   if(e.target.closest('[data-action=retry-search]')){navigate('search');}
 });
@@ -3337,9 +3493,10 @@ const wall=(()=>{
     </article>`;
   }
   function guide(word=''){
-    const cta=word?link('category','去求瓜心愿墙 →','btn',params({source:word})):action('wish-new','去求瓜心愿墙 →','btn');
+    if(word)return `<div class="search-recovery">${link('category','去求瓜','btn',params({source:word}))}${action('retry-search','返回搜索','btn white')}</div><small>没找到想看的？去求瓜心愿墙告诉我们。</small>`;
+    const cta=action('wish-new','去求瓜心愿墙 →','btn');
     return `<div class="wish-guide"><span>求瓜心愿墙</span><strong>没有找到想看的内容？${state.mode==='h5'?'<br>':''}去墙上喊一声</strong><p>发布想看的方向，和其他瓜友一起点赞评论攒热度。</p>
-      <div class="search-recovery">${cta}${word?action('retry-search',state.mode==='h5'?'重新搜索':'返回搜索','btn white'):''}</div></div>`;
+      <div class="search-recovery">${cta}</div></div>`;
   }
   function list(){
     const word=(q.get('word')||'').trim(),stage=stages[Number(q.get('stage'))]?Number(q.get('stage')):0;
@@ -4262,10 +4419,10 @@ document.addEventListener('click',e=>{
 'use strict';
 // Stable IDs are also used by history, collections, comments and shared links.
 const latestWorks=[
-  ['露台上支起了白幕，邻居们带着椅子来看片',2],['山谷里的慢镜头，十秒拍出一条白色的溪流',8],['老唱片店的周末，常客带来一张二十年前的合影',16],['晚上十点的菜场，蔬菜摊变成了夜宵桌',28],['《云上的车站》首映，包裹的寄件时间是明天',43],['桥下的水声没变，骑车的人却穿过了四季',61],['第一艘船离开码头，我录下了今天的电台片头',90],['南巷旧书摊，一本诗集换回了一张手绘地图',127],['北城初雪，跟着送报车走进清晨的巷子',169],['来自月亮的包裹，月圆时打开窗户就能看见回信',216],['小剧场散场后，全场观众为最后一首歌留了下来',258]
-].map(([title,mins],i)=>{
+  ['露台上支起了白幕，邻居们带着椅子来看片',2,true],['山谷里的慢镜头，十秒拍出一条白色的溪流',8],['老唱片店的周末，常客带来一张二十年前的合影',16],['晚上十点的菜场，蔬菜摊变成了夜宵桌',28],['《云上的车站》首映，包裹的寄件时间是明天',43,true],['桥下的水声没变，骑车的人却穿过了四季',61],['第一艘船离开码头，我录下了今天的电台片头',90],['南巷旧书摊，一本诗集换回了一张手绘地图',127],['北城初雪，跟着送报车走进清晨的巷子',169],['来自月亮的包裹，月圆时打开窗户就能看见回信',216],['小剧场散场后，全场观众为最后一首歌留了下来',258]
+].map(([title,mins,trending=false],i)=>{
   const work=POSTS.find(p=>p.author===guests[i][0]&&p.title.endsWith('｜完整短片'));
-  work.title=title;work.published=Date.now()-mins*60000;
+  work.title=title;work.trending=trending;work.published=Date.now()-mins*60000;
   work.time=new Date(work.published+28800000).toISOString().slice(5,16).replace('T',' ');
   return work;
 });
@@ -5255,11 +5412,10 @@ function markedTitle(title){
 }
 function matchStrip(item,word,key){
   const matches=v=>normalizeSearch(v).includes(key);
-  const tags=[...new Set([...(item.topics||item.tags||[]),item.genre,...(item.category||'').split('·')].filter(Boolean))].sort((a,b)=>Number(matches(b))-Number(matches(a)));
+  const tags=[...(item.topics||item.tags||[]),item.genre,item.category];
   const author=item.author||(item.type==='漫画'?'夏日企划组':'海岸线');
-  const match=matches(item.title)||matches(item.detailTitle)?'标题':tags.some(matches)?'标签':matches(author)?'作者':[item.summary,item.text,item.body].some(matches)?'正文':'关键词';
-  const show=tags.filter(t=>normalizeSearch(t)!==key).slice(0,2);
-  return `<div class="result-reason"><span>${match}匹配 <mark>${match==='标签'?'#':''}${esc(word)}</mark></span>${show.map(t=>link('search','#'+esc(t),'',{q:t})).join('')}</div>`;
+  const match=matches(item.title)||matches(item.detailTitle)?'标题':tags.some(matches)?'关键词':matches(author)?'作者':[item.summary,item.text,item.body].some(matches)?'正文':'关键词';
+  return `<div class="result-reason"><span>${match}匹配 <mark>${esc(word)}</mark></span></div>`;
 }
 function avatarAccess(){
   const count=unread();
@@ -5272,7 +5428,7 @@ function drawerShortcuts(){
 }
 function discover(){
   const groups=NAV.filter(d=>d.page==='community'||d.key==='AI短剧'||d.page==='acg'||d.items&&d.page==='category'&&d.name!=='官方信息');
-  const shortcuts=[['category','每日推荐','Star',{name:'每日推荐'}],['ranking','热度榜单','Trophy',{}],['search','实时热点','Flame',{trends:1}],['search','热门标签','Search',{}]];
+  const shortcuts=[['category','每日推荐','Star',{name:'每日推荐'}],['ranking','热度榜单','Trophy',{}],['search','实时热点','Flame',{trends:1}],['tags','标签云','Sparkles',{}]];
   return `<main class="main explore"><section class="panel"><h1>发现</h1><nav class="explore-grid">${shortcuts.map(([id,name,icon,params])=>link(id,glyph(icon)+name,'',params)).join('')}</nav></section>
     <section class="panel"><h2>按分类浏览</h2><div class="explore-groups">${groups.map(d=>!d.items?`<div>${link(d.page,d.name+glyph('ChevronRight'),'explore-group',navParams(d))}<small class="muted">${d.key==='AI短剧'?'来自 App 的短剧与漫剧':'来自 App 的原创图文和视频'}</small></div>`:`<div>${link(d.page,d.name+glyph('ChevronRight'),'explore-group',navParams(d))}<nav>${d.items.map(t=>link(d.page,d.page==='acg'?t+'精选':t,'',navParams(d,t))).join('')}</nav></div>`).join('')}</div></section>${hotPanel(true)}</main>`;
 }
@@ -5407,7 +5563,7 @@ function editionCard(p,lead){
   const isBook=!!p.type,unit=p.type==='小说'?'章':'话',chapter=isBook&&state.chapters['b'+p.id];
   const desc=isBook?p.intro:p.summary,label=isBook?volumeText(p):'短剧试看';
   const mark=isBook?(p.type==='小说'?'BookOpen':'Images'):'CirclePlay';
-  const media=`<div class="pick-media"><img src="${p.cover}" alt=""><span class="pick-kind">${glyph(mark)}${label}</span>${lead?`<span class="pick-play">${glyph(mark)}</span>`:''}</div>`;
+  const media=`<div class="pick-media"><img src="${p.cover}" alt="">${coverBadge(p)}<span class="pick-kind">${glyph(mark)}${label}</span>${lead?`<span class="pick-play">${glyph(mark)}</span>`:''}</div>`;
   const copy=`<div class="pick-copy"><h2>${esc(p.title)}</h2><p>${esc(desc)}</p></div>`;
   const count=isBook?p.views+'万阅读':p.heat.toFixed(1)+'万热度';
   const next=isBook?link('reader',(chapter?'续读第'+chapter+unit:'试读第1'+unit)+glyph('ChevronRight'),'edition-go',{id:p.id,chapter:chapter||1}):link('detail','看短剧'+glyph('ChevronRight'),'edition-go',{id:p.id});
@@ -5512,7 +5668,7 @@ function footerAds(){
   }).join('')}</div></section>`).join('')}</section>`;
 }
 
-const titles={discover:'发现',support:'在线客服',home:'首页',ranking:'热度榜单',detail:'帖子详情',author:'作者主页',community:'社区精选',discussion:'帖子详情',acg:'ACG',account:'个人中心',search:'搜索',book:'作品详情',reader:'阅读',products:'精品导航',download:'下载 App',notice:'官方公告'};
+const titles={tags:'标签云',discover:'发现',support:'在线客服',home:'首页',ranking:'热度榜单',detail:'帖子详情',author:'作者主页',community:'社区精选',discussion:'帖子详情',acg:'ACG',account:'个人中心',search:'搜索',book:'作品详情',reader:'阅读',products:'精品导航',download:'下载 App',notice:'官方公告'};
 function pageLabel(){
   if(['category','acg'].includes(route)&&currentSelection())return selections[currentSelection()].name;
   if(route==='detail'&&currentSelection()==='drama')return '短剧详情';
@@ -5526,7 +5682,7 @@ function guestAccess(inDrawer=false){
   return `<div class="guest-access">${selfAvatar('account-circle')}${link('account',esc(myName()),'visitor-name')}${login}</div>`;
 }
 function header(){
-  const back=['support','ranking','detail','author','account','book','reader','discussion','notice','download','products','search'].includes(route);
+  const back=['support','ranking','detail','author','account','book','reader','discussion','notice','download','products','search','tags'].includes(route);
   const logo=link('home','<b>51</b><span>视频</span>','logo');
   const me=state.login?avatarAccess():guestAccess();
   const keyword=route==='search'?esc(q.get('q')||''):'';
@@ -5625,7 +5781,7 @@ for(const [name,sections] of channelLists){
   }
   $('#page-jump').append(group);
 }
-const routeViews={discover,support,home,category:home,ranking,detail,author,community:selectionList,discussion,acg:selectionList,account,search,book,reader,products,download,notice:official};
+const routeViews={tags:tagsPage,discover,support,home,category:home,ranking,detail,author,community:selectionList,discussion,acg:selectionList,account,search,book,reader,products,download,notice:official};
 const jumps={account:'account',detail:'detail?id=1',discussion:'discussion?id=c2',notice:'category?name=官方信息&sub=官方公告'};
 function render(preserve=false){
   hideHotTip();
@@ -5705,7 +5861,7 @@ function returnFromPage(){
     const s=selections[currentSelection()];navigate(s.page,{...s.params,...pickPageParams()});return true;
   }
   if(route==='download'&&!history.state?.previous&&['ai','verify'].includes(q.get('from'))){navigate('account',{tab:q.get('from')});return true}
-  const defaults={support:'home',discussion:'community',notice:'category',author:isMember(q.get('name'))?'community':'home',detail:'home',download:q.get('from')||'home',products:'home',search:'home'};
+  const defaults={tags:'home',support:'home',discussion:'community',notice:'category',author:isMember(q.get('name'))?'community':'home',detail:'home',download:q.get('from')||'home',products:'home',search:'home'};
   if(!(route in defaults))return false;
   if(history.state?.previous)history.back();
   else navigate(['community','category','home','products'].includes(defaults[route])?defaults[route]:'home',route==='notice'?noticeParams:{});
