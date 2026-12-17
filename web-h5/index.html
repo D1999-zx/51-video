@@ -1753,6 +1753,13 @@ body.h5 .search-header .header-search .btn{flex:none;white-space:nowrap}
 .drawer-shortcuts a{min-height:58px;flex-direction:column;gap:6px;border-radius:10px;font-size:13px;color:var(--ink)}
 .drawer-shortcuts .glyph{color:#00836e;width:21px;height:21px}
 .drawer-shortcuts a:is(:hover,:focus-visible,.active){background:var(--soft);color:var(--brand)}
+.drawer-nav summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
+.drawer-nav summary::-webkit-details-marker{display:none}
+.drawer-nav summary .glyph{width:20px;height:20px;flex:none;padding:2px;border-radius:6px;background:var(--soft);color:#00836e;stroke-width:2.5}
+.drawer-nav details[open]>summary{color:#007c68;font-weight:600}
+.drawer-nav details[open]>summary .glyph{transform:rotate(90deg);color:white;background:#00836e}
+.drawer-nav details>a.active{color:#007c68;font-weight:600}
+@media(prefers-reduced-motion:no-preference){.drawer-nav summary .glyph{transition:transform .16s ease,background-color .16s ease,color .16s ease}}
 body.h5 #app.has-bottom{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 body.h5 #app-scroll:has(.has-bottom)~#phone-tools{bottom:calc(78px + env(safe-area-inset-bottom))}
 /* On short phones place the floating controls below the topic rows and date picker. */
@@ -2441,9 +2448,16 @@ function parseRoute(snapshot){if($('#toast').dataset.origin!==location.hash)$('#
 function toast(text){clearTimeout(toastTimer);$('#toast').dataset.origin=location.hash;$('#toast').textContent=text;$('#toast').hidden=false;toastTimer=setTimeout(()=>$('#toast').hidden=true,2600);}
 function closeModal(){if(!$('#overlay')||$('#overlay').hidden)return;$('#overlay').hidden=true;$('#overlay').innerHTML='';$('#overlay').className='';document.body.classList.remove('overlay-lock');modalType='';lastFocus?.focus?.({preventScroll:true});}
 function modal(title,content,cls=''){lastFocus=document.activeElement;$('#overlay').hidden=false;$('#overlay').className='';$('#overlay').innerHTML=`<section class="dialog ${cls}" role="dialog" aria-modal="true" aria-label="${esc(title)}">${action('close','×','dialog-close','aria-label="关闭弹窗"')}<h2>${esc(title)}</h2>${content}</section>`;document.body.classList.add('overlay-lock');requestAnimationFrame(()=>$('#overlay').querySelector('input:not([type=checkbox]):not([type=hidden]),textarea,button')?.focus());}
+function drawerCategory(d){
+  const active=isNavActive(d);
+  if(!d.items?.length)return link(d.page,d.name,active?'active':'',navParams(d));
+  const selected=active?(route==='notice'?'官方公告':q.get('sub')):null;
+  return `<details${active?' open':''}><summary>${esc(d.name)}${glyph('ChevronRight')}</summary>
+    ${d.items.map(t=>link(d.page,t,t===selected?'active':'',navParams(d,t))).join('')}</details>`;
+}
 function drawer(){
   const sections=NAV.filter(d=>!['community','acg'].includes(d.page));
-  lastFocus=document.activeElement;$('#overlay').hidden=false;$('#overlay').className='drawer-overlay';$('#overlay').innerHTML=`<aside class="drawer" role="dialog" aria-modal="true" aria-label="侧边导航">${action('close','×','dialog-close','aria-label="关闭侧边导航"')}<div class="logo"><b>51</b> 视频</div>${state.login?'':guestAccess(true)}${drawerShortcuts()}<nav class="drawer-nav">${sections.map(d=>d.items?`<details ${isNavActive(d)?'open':''}><summary>${d.name}</summary>${d.items.map(t=>link(d.page,t,'',navParams(d,t))).join('')}</details>`:link(d.page,d.name,isNavActive(d)?'active':'',navParams(d))).join('')}${link('search','实时热点','',{trends:1})}${link('account','浏览历史','drawer-history',{tab:'history'})}${action('feedback','问题反馈','drawer-feedback')}${link('support','在线客服')}${link('download','下载 App')}</nav><p class="small muted" style="padding:24px 14px">51视频 · 每一天，都有新发现</p></aside>`;document.body.classList.add('overlay-lock');$('#overlay button').focus();}
+  lastFocus=document.activeElement;$('#overlay').hidden=false;$('#overlay').className='drawer-overlay';$('#overlay').innerHTML=`<aside class="drawer" role="dialog" aria-modal="true" aria-label="侧边导航">${action('close','×','dialog-close','aria-label="关闭侧边导航"')}<div class="logo"><b>51</b> 视频</div>${state.login?'':guestAccess(true)}${drawerShortcuts()}<nav class="drawer-nav">${sections.map(drawerCategory).join('')}${link('search','实时热点','',{trends:1})}${link('account','浏览历史','drawer-history',{tab:'history'})}${action('feedback','问题反馈','drawer-feedback')}${link('support','在线客服')}${link('download','下载 App')}</nav><p class="small muted" style="padding:24px 14px">51视频 · 每一天，都有新发现</p></aside>`;document.body.classList.add('overlay-lock');$('#overlay button').focus();}
 function toggleList(key,id){let list=state[key];state[key]=list.includes(id)?list.filter(v=>v!==id):[...list,id];save(key,state[key]);return state[key].includes(id)}
 function copy(text){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(text).then(()=>toast('已复制到剪贴板'),()=>fallbackCopy(text));fallbackCopy(text);}
 function fallbackCopy(text){const input=document.createElement('textarea');input.value=text;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();const success=document.execCommand('copy');input.remove();toast(success?'已复制到剪贴板':'请选择弹窗内的链接进行复制');}
