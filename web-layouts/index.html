@@ -111,7 +111,12 @@ body.h5 .phone-tool{box-shadow:0 2px 9px #1e393813;color:#08755f;width:35px;heig
 .hot-panel .text-btn{font-size:12px;display:inline-flex;align-items:center;gap:5px}
 .hot-panel .glyph{width:14px;height:14px}.trend-period{display:inline-flex;align-items:center;gap:4px}
 .trend-period button{padding:5px 0}.trend-period button:hover,.hot-row:hover .hot-title,.open-discussion:hover h3{color:var(--brand)}
-.hot-row{min-height:44px;padding:10px 0;gap:6px}.hot-title{font-size:13px}.hot-heat{font-size:11px;color:#6b767f}.hot-state{font-size:10px}
+.hot-row{min-height:44px;padding:10px 0;gap:6px}.hot-title{font-size:13px}.hot-heat{font-size:11px;color:#6b767f}.hot-state,.trend-key b{display:inline-grid;place-items:center;width:18px;height:18px;padding:0;border-radius:4px;background:#d93548;color:#fff;font-size:12px;font-weight:600;line-height:1}
+.hot-state.new,.trend-key span+span b{background:#007d6e}
+.trend-key,.trend-key span{display:flex;align-items:center;gap:5px}
+.trend-key{flex-wrap:wrap;gap:6px 18px;padding:6px 0 8px;color:#596a78;font-size:12px}
+.trend-key b{width:16px;height:16px;font-size:11px}
+body.h5 .trend-key{column-gap:12px;font-size:11px}
 .hot-rank,.hot-heat{font-variant-numeric:tabular-nums}.hot-range{padding-top:6px}.hot-panel>.between:first-child{padding-bottom:6px}
 .trend-period button{width:26px;height:28px;display:grid;place-items:center}
 .tag-heading .glyph{width:14px;height:14px}
@@ -2180,7 +2185,7 @@ body:not(.h5) .wl-main{padding-block:24px 10px;min-height:auto}
 .wl-rail{position:sticky;top:var(--rail-top);align-content:start}
 .wl-main .hot-panel{position:static;overflow:visible;max-height:none;padding:17px 18px 13px;border-color:var(--wl-outline)}
 .wl-main .hot-row{min-height:41px;padding-block:9px}.wl-main .hot-title{font-size:14px}.wl-main .hot-heat{font-size:12px}.wl-main .hot-range{margin-top:4px}
-.wl-rail .hot-row:nth-child(2) .hot-rank{color:#f3483e}.wl-rail .hot-row:nth-child(3) .hot-rank{color:#f07838}.wl-rail .hot-row:nth-child(4) .hot-rank{color:#eda02a}
+.wl-rail .hot-row:nth-child(2) .hot-rank.top{color:#f3483e}.wl-rail .hot-row:nth-child(3) .hot-rank.top{color:#f07838}.wl-rail .hot-row:nth-child(4) .hot-rank.top{color:#eda02a}
 .wl-cards,.wl-strip{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:var(--wl-gap)}
 .wl-post{container-type:inline-size;border-radius:13px;overflow:hidden;position:relative;background:white;box-shadow:0 1px 3px #1734490b,0 0 0 1px #12243906;transition:box-shadow .18s}
 .wl-open{display:flex;flex-direction:column;height:100%}.wl-post:focus-within{outline:3px solid #62c5b7;outline-offset:2px}
@@ -2343,7 +2348,7 @@ body.d-web:not(.h5) .wl-main{padding-top:20px}
 .d-content .d-summary{font-size:13px;line-height:1.6;color:#70808e;margin:8px 0 0}
 .d-content .wl-rail{gap:15px;top:var(--rail-top)}.d-content .wl-rail .hot-panel{padding:16px 16px 12px}
 .d-content .hot-panel .hot-row{border-bottom:0;min-height:39px;gap:8px;padding:8px 0}.d-content .hot-panel .hot-title{font-size:13px}.d-content .hot-rank{display:inline-flex;justify-content:center;align-items:center;width:20px;height:20px;background:#f3f5f7;font-size:12px;color:#738295;border-radius:6px;font-variant-numeric:tabular-nums}
-.d-content .hot-panel .hot-row:nth-child(2) .hot-rank{background:#ffefe9;color:#e95939}.d-content .hot-panel .hot-row:nth-child(3) .hot-rank{background:#fff2e4;color:#ec8120}.d-content .hot-panel .hot-row:nth-child(4) .hot-rank{background:#fff7dc;color:#c88416}.d-content .hot-panel .hot-range{border-top:1px solid var(--d-line);padding-top:10px;margin-top:6px}
+.d-content .hot-panel .hot-row:nth-child(2) .hot-rank.top{background:#ffefe9;color:#e95939}.d-content .hot-panel .hot-row:nth-child(3) .hot-rank.top{background:#fff2e4;color:#ec8120}.d-content .hot-panel .hot-row:nth-child(4) .hot-rank.top{background:#fff7dc;color:#c88416}.d-content .hot-panel .hot-range{border-top:1px solid var(--d-line);padding-top:10px;margin-top:6px}
 .d-content .wl-side .wl-group-title{padding-inline:4px}.d-content .wl-side .wl-sponsor span{width:clamp(36px,2.8vw,48px)}
 body.d-web[data-layout=sidebar] .wl-promo{margin-top:18px}
 @media(max-width:1300px){.d-sections{padding-inline:10px}.d-link{gap:9px}.d-line{padding-left:11px}.d-fold{padding-inline:21px}.d-children:not([hidden]){margin-left:20px}.d-content .wl-rail .hot-panel{padding-inline:12px}.d-content .hot-panel .hot-row{gap:5px}.d-content .hot-heat{font-size:11px}.d-content .wl-slim{gap:7px;padding-inline:10px}.d-content .wl-slim .wl-copy{font-size:12px}.d-content .wl-tile .wl-info{padding:10px 12px 11px}.d-content .wl-side .wl-sponsor{font-size:11px}.d-content .wl-side .wl-iconset{column-gap:0}.d-content .wl-flow{gap:12px}}
@@ -2860,13 +2865,18 @@ function home(){
 // Use the post itself as the source for the title, preview and destination.
 
 let trendTick=0;
+function trendStatus(p,rank,change,now){
+  if(p.firstRankedAt<=now&&now-p.firstRankedAt<10*60000)return '<span class="hot-state new" title="近 10 分钟首次上榜" aria-label="近 10 分钟首次上榜">新</span>';
+  if(rank<=3)return '<span class="hot-state" title="近 1 小时热度前三" aria-label="近 1 小时热度前三">热</span>';
+  return change>0?'<span class="trend-steady trend-up" title="热度上升" aria-label="热度上升">↗</span>':'<span class="trend-steady" title="热度回落" aria-label="热度回落">↘</span>';
+}
 function hotPanel(table=false){
-  const start=state.hotBatch*10;
+  const start=state.hotBatch*10,now=Date.now();
   return `<aside class="panel hot-panel${table?' trend-table':''}" aria-label="实时热点"><div class="between"><h3><i class="live-dot"></i>实时热点</h3>${action('shuffle',glyph('RefreshCw')+'换一换','text-btn')}</div>
-    ${table?'<div class="trend-fields"><span>序</span><span>封面</span><span>标题</span><span>热度</span><span>趋势</span></div>':''}
+    ${table?'<div class="trend-key"><span><b>热</b>近 1 小时热度前三</span><span><b>新</b>近 10 分钟首次上榜</span></div><div class="trend-fields"><span>序</span><span>封面</span><span>标题</span><span>热度</span><span>趋势</span></div>':''}
     ${liveTopics().map(({p,heat,change},i)=>{
-      const status=change>1.6?'<span class="trend-steady trend-up" title="热度上升" aria-label="热度上升">↗</span>':p.published>Date.now()-12*60000?'<span class="hot-state new">新</span>':change>0?'<span class="hot-state">热</span>':'<span class="trend-steady" title="热度回落" aria-label="热度回落">↘</span>';
-      return link('detail',`<span class="hot-rank ${i<3?'top':''}">${start+i+1}</span>${table?`<img src="${p.cover}" alt="">`:''}<span class="hot-title">${esc(p.title)}</span>
+      const rank=start+i+1,status=trendStatus(p,rank,change,now);
+      return link('detail',`<span class="hot-rank ${rank<=3?'top':''}">${rank}</span>${table?`<img src="${p.cover}" alt="">`:''}<span class="hot-title">${esc(p.title)}</span>
         ${table?'':status}<span class="hot-heat">${heat.toFixed(1)}万</span>${table?status:''}`,'hot-row',{id:p.id});
     }).join('')}
     <div class="between hot-range"><span>${start+1}–${start+10} / ${trendPosts.length}</span><span class="trend-period">近 1 小时热度</span></div></aside>`;
@@ -4750,43 +4760,46 @@ function editorPicks(){
   return [...pool.slice(offset),...pool.slice(0,offset)].slice(0,10);
 }
 // Each rolling topic links to its own article. Interest is simulated locally.
+// Last field: minutes since the story first appeared in the live chart.
 const topicStories=[
-  ['天台音乐节临时加演，观众点唱的那首歌回来了',5,2,'主唱收好吉他后，台下还在哼副歌。乐队又折回舞台，把安可曲的第一段留给了观众。','天台音乐节 安可曲 观众合唱 音乐现场'],
-  ['《折叠夜空》结局出现两个时间线，导演公开了最后一镜的分镜图',2,3,'两扇窗外的月亮并不相同。分镜图把两场重逢画在同一格里，片尾的倒影也有了新的解释。','折叠夜空 双时间线 结局解析 分镜设计'],
-  ['百架无人机在江面拼出一封会动的信',8,0,'桥头的灯光暗下来，一排光点沿江展开。最后一行字写完，信纸折成纸飞机飞向了对岸。','无人机表演 江边夜景 灯光秀 城市夜景'],
-  ['雨后双彩虹横跨老城，三个机位拍到同一秒',6,1,'钟楼敲响时，屋顶、街角和公交车上的三位拍摄者同时按下快门。我们把这三段画面对齐，拼出了完整的虹桥。','双彩虹 多机位 街头摄影 雨后天空'],
-  ['乐队新歌的鼓点，原来来自一台老打字机',5,2,'制作人把录音轨逐条关掉，最后只剩回车声和键帽的轻响。那台打字机一直摆在录音室的窗边。','音乐制作 声音采样 老打字机 录音棚'],
-  ['街头魔术师的纸牌转场引发模仿',0,1,'一张纸牌掠过镜头，街道就换了季节。几位创作者用车票和明信片接力，拍出了各自的版本。','纸牌魔术 遮挡转场 剪辑技巧 街头表演'],
-  ['夜市收摊前的即兴合唱，摊主也拿起了话筒',3,4,'邻摊老板用筷子敲起节拍，最后一桌客人放下碗加入合唱。拍摄者说，最先开唱的是推车卖糖水的大姐。','夜市小吃 即兴合唱 摊主日常 市井烟火'],
-  ['《星港来客》公开第二季先导片',2,3,'熟悉的站台多了一条没有编号的轨道。列车驶出后，空座位上留下了一张第一季没寄出的车票。','星港来客 第二季 科幻短剧 先导片'],
-  ['山顶云瀑涌进峡谷，延时摄影团队公布原片',4,1,'画面看似加了特效，但固定机位记录到了云层缓慢翻过山脊的过程。树梢的摆动还能看出风向。','云海 延时摄影 固定机位 山谷风光'],
-  ['闭幕式上的手语表演，镜头外还有一支合唱团',0,2,'舞台侧面的老师一直在给乐队提示。最后一句歌词结束，观众也学着台上的动作向演员致意。','手语表演 合唱团 舞台幕后 闭幕式']
+  ['天台音乐节临时加演，观众点唱的那首歌回来了',5,2,'主唱收好吉他后，台下还在哼副歌。乐队又折回舞台，把安可曲的第一段留给了观众。','天台音乐节 安可曲 观众合唱 音乐现场',24],
+  ['《折叠夜空》结局出现两个时间线，导演公开了最后一镜的分镜图',2,3,'两扇窗外的月亮并不相同。分镜图把两场重逢画在同一格里，片尾的倒影也有了新的解释。','折叠夜空 双时间线 结局解析 分镜设计',17],
+  ['百架无人机在江面拼出一封会动的信',8,0,'桥头的灯光暗下来，一排光点沿江展开。最后一行字写完，信纸折成纸飞机飞向了对岸。','无人机表演 江边夜景 灯光秀 城市夜景',3],
+  ['雨后双彩虹横跨老城，三个机位拍到同一秒',6,1,'钟楼敲响时，屋顶、街角和公交车上的三位拍摄者同时按下快门。我们把这三段画面对齐，拼出了完整的虹桥。','双彩虹 多机位 街头摄影 雨后天空',15],
+  ['乐队新歌的鼓点，原来来自一台老打字机',5,2,'制作人把录音轨逐条关掉，最后只剩回车声和键帽的轻响。那台打字机一直摆在录音室的窗边。','音乐制作 声音采样 老打字机 录音棚',7],
+  ['街头魔术师的纸牌转场引发模仿',0,1,'一张纸牌掠过镜头，街道就换了季节。几位创作者用车票和明信片接力，拍出了各自的版本。','纸牌魔术 遮挡转场 剪辑技巧 街头表演',31],
+  ['夜市收摊前的即兴合唱，摊主也拿起了话筒',3,4,'邻摊老板用筷子敲起节拍，最后一桌客人放下碗加入合唱。拍摄者说，最先开唱的是推车卖糖水的大姐。','夜市小吃 即兴合唱 摊主日常 市井烟火',18],
+  ['《星港来客》公开第二季先导片',2,3,'熟悉的站台多了一条没有编号的轨道。列车驶出后，空座位上留下了一张第一季没寄出的车票。','星港来客 第二季 科幻短剧 先导片',1],
+  ['山顶云瀑涌进峡谷，延时摄影团队公布原片',4,1,'画面看似加了特效，但固定机位记录到了云层缓慢翻过山脊的过程。树梢的摆动还能看出风向。','云海 延时摄影 固定机位 山谷风光',12],
+  ['闭幕式上的手语表演，镜头外还有一支合唱团',0,2,'舞台侧面的老师一直在给乐队提示。最后一句歌词结束，观众也学着台上的动作向演员致意。','手语表演 合唱团 舞台幕后 闭幕式',29]
 ];
 topicStories.push(
-  ['停车场小乐队唱红了一首毕业歌',5,2,'四个同学约好毕业十年后再唱一次。地下车库的回声，让手机收录到意想不到的和声。','校园乐队 毕业季 手机录音 合唱'],
-  ['博物馆夜场开放首晚，古画里的街市亮了灯',6,0,'展厅用三层薄纱投出河岸和人家，观众沿着栈道就能走入原画里的市集。','博物馆夜游 古画 沉浸式展览 光影艺术'],
-  ['《晴空以北》片尾彩蛋藏着下一站的名字',2,3,'列车驶出画面后，站牌上的字变了。把片头和最后一秒放在一起，就能读出完整的地名。','晴空以北 片尾彩蛋 伏笔解析 隐藏细节'],
-  ['滑板少年跟拍长镜头挑战成功',9,1,'穿过四个街口，镜头始终贴着滑板。转弯处还有第二位摄影师接过相机继续跟拍。','滑板 跟拍 长镜头 街头运动'],
-  ['午间暴雨过后，球场变成天空之镜',8,0,'屋顶的积水映出整排云朵，一颗红球滚过，天空也荡起涟漪。','雨后倒影 天空之镜 球场 街头摄影'],
-  ['旧剧院修缮完工，第一排坐着当年的放映员',0,2,'幕布升起，放映员从口袋里拿出三十年前的票根，座位号竟然还是原来的位置。','老剧院 老放映员 城市记忆 电影票根'],
-  ['夜班车司机把终点站的星空拍成短片',1,4,'每晚到站后，他把手机放在同一块石头上。三十个晚上拼在一起，星空慢慢转过车顶。','星空摄影 延时摄影 夜班司机 手机摄影'],
-  ['美术生用纸箱搭出一座会下雨的城',7,1,'模型屋顶接着细水管，窗户背后亮着小灯，摄影机贴地移动，像有人撑伞经过。','微缩模型 手工制作 雨景 创意摄影'],
-  ['码头灯塔重亮，老船长吹响汽笛',4,0,'修复后的灯塔保留了熟悉的闪烁节奏，港内的三艘船依次回应。','灯塔 渔港日常 汽笛声 码头见闻'],
-  ['歌手清唱版上线，收录了意外闯入的鸟叫',5,2,'录音师剪掉环境声后，大家反而觉得少了什么。最后发行的版本里，窗外的小鸟也加入了合唱。','清唱 环境录音 鸟鸣 音乐制作'],
-  ['街舞决赛最后十秒，双方交换了招牌动作',0,2,'两队在排练时学了对方的开场舞步，比赛最后一拍突然互换，评委席先响起掌声。','街舞比赛 舞蹈编排 决赛现场 即兴互动'],
-  ['新剧《第七封信》公布无对白预告',2,3,'六个信封放在窗台上，第七个信封却出现在玻璃倒影里。整段预告只有拆信的声音。','第七封信 无对白短片 悬疑预告 伏笔解析'],
-  ['手绘动画师公开百帧奔跑练习',7,1,'翻开速写本，铅笔线条从纸面跑上书桌。作者把每一页都拍了下来，连擦去的辅助线都留着。','逐帧动画 手绘 动作练习 速写本'],
-  ['雪后第一趟缆车驶入雾凇林',4,0,'缆车离开站台时山下还在起雾，过了第二个支架，白色的树梢才从云里露出来。','雾凇 雪景 缆车 冬日旅行'],
-  ['修表师的工作台成为新歌封面',6,2,'放大图片可以看到十二枚表盘，指针分别停在专辑每一首歌的时长上。','专辑封面 修表师 视觉设计 隐藏细节'],
-  ['深夜书店为夜班读者多留了一盏灯',1,4,'新设的夜读角只有六张椅子。第一位到来的读者拿出书签，上面还写着上个月的阅读进度。','深夜书店 夜班生活 阅读日常 城市夜生活'],
-  ['桥洞下的小提琴独奏被路人接成二重奏',5,2,'另一侧传来熟悉的旋律，演奏者停了两拍，换到低音声部给路人伴奏。','小提琴 街头表演 即兴合奏 音乐现场'],
-  ['机器人短片《慢一拍》公布幕后剪辑',2,3,'主角每次回头都要等一秒，剪辑师保留了这段空白，机器人的犹豫才变得看得见。','慢一拍 机器人 幕后花絮 剪辑节奏'],
-  ['花市开门前的两小时，镜头跟着第一束花进城',7,0,'天还没亮，花农已经把新剪的花送上车。第一束送到城里的花被摆进了一家小餐馆。','鲜花市场 花农 花店日常 城市清晨'],
-  ['二十四位摄影师接力拍完城市的一天',9,1,'每个人只拍一小时，并把最后一个画面交给下一位。最后，凌晨的路口又接回了起点。','摄影接力 城市纪实 光影转场 街头摄影']
+  ['停车场小乐队唱红了一首毕业歌',5,2,'四个同学约好毕业十年后再唱一次。地下车库的回声，让手机收录到意想不到的和声。','校园乐队 毕业季 手机录音 合唱',14],
+  ['博物馆夜场开放首晚，古画里的街市亮了灯',6,0,'展厅用三层薄纱投出河岸和人家，观众沿着栈道就能走入原画里的市集。','博物馆夜游 古画 沉浸式展览 光影艺术',34],
+  ['《晴空以北》片尾彩蛋藏着下一站的名字',2,3,'列车驶出画面后，站牌上的字变了。把片头和最后一秒放在一起，就能读出完整的地名。','晴空以北 片尾彩蛋 伏笔解析 隐藏细节',5],
+  ['滑板少年跟拍长镜头挑战成功',9,1,'穿过四个街口，镜头始终贴着滑板。转弯处还有第二位摄影师接过相机继续跟拍。','滑板 跟拍 长镜头 街头运动',11],
+  ['午间暴雨过后，球场变成天空之镜',8,0,'屋顶的积水映出整排云朵，一颗红球滚过，天空也荡起涟漪。','雨后倒影 天空之镜 球场 街头摄影',27],
+  ['旧剧院修缮完工，第一排坐着当年的放映员',0,2,'幕布升起，放映员从口袋里拿出三十年前的票根，座位号竟然还是原来的位置。','老剧院 老放映员 城市记忆 电影票根',20],
+  ['夜班车司机把终点站的星空拍成短片',1,4,'每晚到站后，他把手机放在同一块石头上。三十个晚上拼在一起，星空慢慢转过车顶。','星空摄影 延时摄影 夜班司机 手机摄影',41],
+  ['美术生用纸箱搭出一座会下雨的城',7,1,'模型屋顶接着细水管，窗户背后亮着小灯，摄影机贴地移动，像有人撑伞经过。','微缩模型 手工制作 雨景 创意摄影',2],
+  ['码头灯塔重亮，老船长吹响汽笛',4,0,'修复后的灯塔保留了熟悉的闪烁节奏，港内的三艘船依次回应。','灯塔 渔港日常 汽笛声 码头见闻',23],
+  ['歌手清唱版上线，收录了意外闯入的鸟叫',5,2,'录音师剪掉环境声后，大家反而觉得少了什么。最后发行的版本里，窗外的小鸟也加入了合唱。','清唱 环境录音 鸟鸣 音乐制作',12],
+  ['街舞决赛最后十秒，双方交换了招牌动作',0,2,'两队在排练时学了对方的开场舞步，比赛最后一拍突然互换，评委席先响起掌声。','街舞比赛 舞蹈编排 决赛现场 即兴互动',32],
+  ['新剧《第七封信》公布无对白预告',2,3,'六个信封放在窗台上，第七个信封却出现在玻璃倒影里。整段预告只有拆信的声音。','第七封信 无对白短片 悬疑预告 伏笔解析',21],
+  ['手绘动画师公开百帧奔跑练习',7,1,'翻开速写本，铅笔线条从纸面跑上书桌。作者把每一页都拍了下来，连擦去的辅助线都留着。','逐帧动画 手绘 动作练习 速写本',6],
+  ['雪后第一趟缆车驶入雾凇林',4,0,'缆车离开站台时山下还在起雾，过了第二个支架，白色的树梢才从云里露出来。','雾凇 雪景 缆车 冬日旅行',44],
+  ['修表师的工作台成为新歌封面',6,2,'放大图片可以看到十二枚表盘，指针分别停在专辑每一首歌的时长上。','专辑封面 修表师 视觉设计 隐藏细节',15],
+  ['深夜书店为夜班读者多留了一盏灯',1,4,'新设的夜读角只有六张椅子。第一位到来的读者拿出书签，上面还写着上个月的阅读进度。','深夜书店 夜班生活 阅读日常 城市夜生活',13],
+  ['桥洞下的小提琴独奏被路人接成二重奏',5,2,'另一侧传来熟悉的旋律，演奏者停了两拍，换到低音声部给路人伴奏。','小提琴 街头表演 即兴合奏 音乐现场',29],
+  ['机器人短片《慢一拍》公布幕后剪辑',2,3,'主角每次回头都要等一秒，剪辑师保留了这段空白，机器人的犹豫才变得看得见。','慢一拍 机器人 幕后花絮 剪辑节奏',1],
+  ['花市开门前的两小时，镜头跟着第一束花进城',7,0,'天还没亮，花农已经把新剪的花送上车。第一束送到城里的花被摆进了一家小餐馆。','鲜花市场 花农 花店日常 城市清晨',37],
+  ['二十四位摄影师接力拍完城市的一天',9,1,'每个人只拍一小时，并把最后一个画面交给下一位。最后，凌晨的路口又接回了起点。','摄影接力 城市纪实 光影转场 街头摄影',18]
 );
-const trendPosts=topicStories.map(([title,cover,channel,summary,topics],i)=>{
-  const published=Date.now()-(3+i*1.8)*60000;
-  const story={id:POSTS.length,title,summary,topics:topics.split(' '),author:guests[(i+2)%guests.length][0],cover:art[cover],category:channels[channel],time:new Date(published+28800000).toISOString().slice(5,16).replace('T',' '),published,
+const trendSnapshot=Date.now();
+const trendPosts=topicStories.map(([title,cover,channel,summary,topics,minutesOnList],i)=>{
+  const firstRankedAt=trendSnapshot-minutesOnList*60000;
+  const published=firstRankedAt-(3+i%11)*60000;
+  const story={id:POSTS.length,title,summary,topics:topics.split(' '),author:guests[(i+2)%guests.length][0],cover:art[cover],category:channels[channel],time:new Date(published+28800000).toISOString().slice(5,16).replace('T',' '),published,firstRankedAt,
     heat:Number((38.6-i*1.08).toFixed(1)),comments:149-i*4,body:[title,summary,['把画面停在最后几秒，还能看到许多第一次观看时容易忽略的细节。','这段影像发布后，大家把不同的解读留在评论里。你注意到了哪一处？','打开声音再看一次，现场的细微变化也被完整记录了下来。'][i%3]]};
   POSTS.push(story);return story;
 });
@@ -6035,7 +6048,7 @@ const notices=[
   ['社区精选浏览指南','「社区精选」收录了 51视频 App 社区里的原创故事、图片和视频。','点击作品可查看全文、评论或收藏。下载 51视频 App，在社区里看更多作品，也能发布自己的动态。'],
   ['如何整理收藏夹','在个人中心打开「我的收藏」，新建收藏夹，为喜欢的作品分组。','点击「批量管理」，选中作品后即可移动到指定收藏夹。'],
   ['每日推荐栏目更新说明','每天为你选出十条值得看的作品，每一条都附有编辑推荐理由。','从首页进入「每日推荐」，按喜好挑选今天的内容。'],
-  ['实时热点与榜单的区别','实时热点展示近一小时热度上升的帖子，榜单展示按日、周或月统计的作品热度。','点击热点标题可直接查看帖子详情，在榜单内可以切换日榜、周榜、月榜并选择时间。'],
+  ['实时热点与榜单的区别','实时热点按近一小时的热度排序。「新」表示近 10 分钟首次上榜，「热」表示热度前三，同时满足时优先显示「新」。箭头表示热度上升或回落。榜单按日、周或月统计作品热度。','点击热点标题可直接查看帖子详情，在榜单内可以切换日榜、周榜、月榜并选择时间。'],
   ['收藏与浏览记录使用说明','在帖子详情点击收藏，即可在个人中心找回喜欢的作品。','浏览历史支持按日期查看，清空记录不会影响已经收藏的作品。'],
   ['社区交流公约','请尊重其他用户，围绕作品和话题本身交流。','请勿发布无关推广、泄露他人隐私或冒用他人身份。'],
   ['原创作品投稿说明','欢迎记录生活、分享创作手记和有趣的幕后故事。','请使用自己的作品，配上清晰的标题和相关话题，通过 App 社区发布。'],
