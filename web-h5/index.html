@@ -125,8 +125,7 @@ body.h5 .trend-key{column-gap:12px;font-size:11px}
 .search-main .trend-table{position:static;max-height:none}.search-main .section-heading{overflow-wrap:anywhere}
 .search-main .feed-list:not(:empty){margin-bottom:18px}
 .quick-discovery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center}
-.quick-discovery a{justify-content:center;font-size:13px;font-weight:600;gap:5px}.quick-discovery .glyph{color:var(--brand);width:16px}
-.quick-discovery a:nth-child(3) .glyph{color:var(--hot)}.quick-discovery a:last-child .glyph{color:#cc8521}.quick-discovery a.active{color:var(--brand)}
+.quick-discovery a{justify-content:center;font-size:15px;font-weight:600}.quick-discovery a.active{color:var(--brand)}
 body.h5 .feed-list{gap:9px}
 
 body.h5 .video-card .play{top:11px;right:36px;transform:none;width:30px;height:30px}
@@ -683,7 +682,7 @@ body.h5 .quick-discovery{position:sticky;top:var(--phone-header-height);z-index:
 body.h5 .quick-discovery+.main{padding-top:14px}
 body.h5 .quick-discovery+.subnav .subnav-inner{min-height:48px;padding-block:6px}
 body.h5 .quick-discovery+.subnav+.main{padding-top:14px}
-body.h5 .quick-discovery a{position:relative;gap:3px;white-space:nowrap;min-height:44px}
+body.h5 .quick-discovery a{position:relative;white-space:nowrap;min-height:44px}
 body.h5 .quick-discovery a.active::after{position:absolute;content:"";width:18px;height:3px;bottom:0;background:var(--brand);border-radius:4px;left:calc(50% - 9px)}
 .phone-spot{position:relative;width:56px;aspect-ratio:1;box-shadow:0 3px 10px #1a225f24;border-radius:12px}
 .spot-link{border-radius:inherit;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:linear-gradient(135deg,#8476f3,#3b57cf);color:white;padding-bottom:5px;font-size:11px;gap:1px}
@@ -1723,7 +1722,7 @@ body.h5 .comments-open .comment-form :is(strong,small,input){display:none}
 body.h5 .comments-open .comment-form textarea{flex:1;min-height:38px;height:40px;padding:10px;resize:none}
 body.h5 .comments-open .comment-form .btn{min-height:38px;padding:6px 10px;white-space:nowrap}
 /* Main destinations and account access */
-.avatar-access,.message-shortcut,.drawer-shortcuts a,.explore-grid a,.explore-group{display:flex;align-items:center;justify-content:center}
+.avatar-access,.message-shortcut,.explore-grid a,.explore-group{display:flex;align-items:center;justify-content:center}
 .avatar-access{gap:10px;flex:none}
 .message-shortcut{width:36px;height:36px;border-radius:50%;background:#edf7f4;color:#116d60}
 .message-shortcut .glyph{width:19px;height:19px}
@@ -1749,10 +1748,6 @@ body.h5 .mobile-search i{font-style:normal}
 body.h5 .mobile-header .account-circle{flex:none}
 body.h5 .search-header .header-search input{text-overflow:ellipsis}
 body.h5 .search-header .header-search .btn{flex:none;white-space:nowrap}
-.drawer-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid var(--line)}
-.drawer-shortcuts a{min-height:58px;flex-direction:column;gap:6px;border-radius:10px;font-size:13px;color:var(--ink)}
-.drawer-shortcuts .glyph{color:#00836e;width:21px;height:21px}
-.drawer-shortcuts a:is(:hover,:focus-visible,.active){background:var(--soft);color:var(--brand)}
 .drawer-nav summary{display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none}
 .drawer-nav summary::-webkit-details-marker{display:none}
 .drawer-nav summary .glyph{width:20px;height:20px;flex:none;padding:2px;border-radius:6px;background:var(--soft);color:#00836e;stroke-width:2.5}
@@ -1798,7 +1793,7 @@ body.h5 .explore-grid a,body.h5 .explore-groups nav{font-size:12px}
 body.h5 .explore-groups>div{gap:10px}
 body.h5 .explore-groups nav{gap:10px}
 body.h5 #viewport:has(.phone-spot) .explore-groups{padding-right:36px}
-@media(max-width:359px){body.h5 .mobile-header:is(.browse-header,.search-header,.condensed){padding-inline:7px;gap:4px}body.h5 .mobile-header :is(.browse-row,.mobile-compact){gap:4px}body.h5 .mobile-header .mobile-search{padding-inline:8px;gap:4px}body.h5 .search-header .header-search{gap:4px;padding-left:7px}body.h5 .search-header .header-search .btn{padding-inline:8px}body.h5 .quick-discovery a{font-size:12px}}
+@media(max-width:359px){body.h5 .mobile-header:is(.browse-header,.search-header,.condensed){padding-inline:7px;gap:4px}body.h5 .mobile-header :is(.browse-row,.mobile-compact){gap:4px}body.h5 .mobile-header .mobile-search{padding-inline:8px;gap:4px}body.h5 .search-header .header-search{gap:4px;padding-left:7px}body.h5 .search-header .header-search .btn{padding-inline:8px}body.h5 .quick-discovery a{font-size:14px}}
 @media(max-width:1100px){body:not(.h5) .compact-inner{padding-inline:8px;gap:6px}body:not(.h5) .compact-inner .avatar-access{gap:3px}body:not(.h5) .compact-inner .message-shortcut{width:28px;height:28px}body:not(.h5) .compact-inner .header-search{width:126px}}
 /* Collection controls and watching history */
 .record-cover{position:relative;display:block;overflow:hidden;border-radius:7px;flex:none}
@@ -1893,6 +1888,7 @@ body.h5 .result-reason{padding:9px 10px;font-size:11px;gap:5px 8px}
 .guest-access{display:flex;align-items:center;white-space:nowrap;flex:none;gap:8px;color:#244441;font-size:13px}
 .guest-access .account-circle{flex:none;width:34px;height:34px;padding:0;background:#e0f5ee}
 .visitor-name{font-variant-numeric:tabular-nums;font-weight:600;line-height:36px}
+.drawer .visitor-name{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .drawer .visitor-name:hover{color:#007c68}
 .visitor-login{flex:none;min-height:34px;padding:6px 13px;border-radius:24px;background:#00836e;color:white;font-weight:600;font-size:13px;line-height:1.4;white-space:nowrap}
 .visitor-login:hover{background:#006f5e}
@@ -2022,7 +2018,6 @@ body.h5 .pick-heading p{border:0;padding:0;font-size:11px;margin-top:3px;line-he
 body.h5 .pick-download{min-height:36px;font-size:12px;padding:8px 12px;gap:4px}body.h5 .pick-download .glyph{width:15px;height:15px}
 body.h5 .pick-layout .feed-list{gap:10px}body.h5 .pick-prompt{padding:13px 54px 13px 12px;gap:9px;flex-wrap:wrap}
 body.h5 .pick-prompt .pick-app-icon{display:none}body.h5 .pick-prompt strong{font-size:14px}body.h5 .pick-prompt p{font-size:11px}body.h5 .pick-prompt .pick-download{margin:0;padding-inline:10px}
-body.h5 .drawer-shortcuts a{white-space:nowrap;font-size:12px}
 @container (max-width:324px){.pick-post:not(.pick-lead) .pick-byline{gap:6px}.pick-post:not(.pick-lead) .pick-owner{max-width:7.2em;display:block;line-height:30px;text-overflow:ellipsis;overflow:hidden}.pick-lead h2{font-size:19px}}
 @media(max-width:355px){body.h5 .pick-heading p{max-width:14em}body.h5 .pick-heading .pick-download{padding-inline:10px}}
 /* Keep the action row to the left of the floating phone tools at any scroll offset. */
@@ -2456,8 +2451,8 @@ function drawerCategory(d){
     ${d.items.map(t=>link(d.page,t,t===selected?'active':'',navParams(d,t))).join('')}</details>`;
 }
 function drawer(){
-  const sections=NAV.filter(d=>!['community','acg'].includes(d.page));
-  lastFocus=document.activeElement;$('#overlay').hidden=false;$('#overlay').className='drawer-overlay';$('#overlay').innerHTML=`<aside class="drawer" role="dialog" aria-modal="true" aria-label="侧边导航">${action('close','×','dialog-close','aria-label="关闭侧边导航"')}<div class="logo"><b>51</b> 视频</div>${state.login?'':guestAccess(true)}${drawerShortcuts()}<nav class="drawer-nav">${sections.map(drawerCategory).join('')}${link('search','实时热点','',{trends:1})}${link('account','浏览历史','drawer-history',{tab:'history'})}${action('feedback','问题反馈','drawer-feedback')}${link('support','在线客服')}${link('download','下载 App')}</nav><p class="small muted" style="padding:24px 14px">51视频 · 每一天，都有新发现</p></aside>`;document.body.classList.add('overlay-lock');$('#overlay button').focus();}
+  const sections=NAV.filter(d=>!mobileTabs.some(([page])=>page===d.page));
+  lastFocus=document.activeElement;$('#overlay').hidden=false;$('#overlay').className='drawer-overlay';$('#overlay').innerHTML=`<aside class="drawer" role="dialog" aria-modal="true" aria-label="侧边导航">${action('close','×','dialog-close','aria-label="关闭侧边导航"')}<div class="logo"><b>51</b> 视频</div>${guestAccess(true)}<nav class="drawer-nav">${sections.map(drawerCategory).join('')}${link('search','实时热点','',{trends:1})}${link('account','浏览历史','drawer-history',{tab:'history'})}${action('feedback','问题反馈','drawer-feedback')}${link('support','在线客服')}${link('download','下载 App')}</nav><p class="small muted" style="padding:24px 14px">51视频 · 每一天，都有新发现</p></aside>`;document.body.classList.add('overlay-lock');$('#overlay button').focus();}
 function toggleList(key,id){let list=state[key];state[key]=list.includes(id)?list.filter(v=>v!==id):[...list,id];save(key,state[key]);return state[key].includes(id)}
 function copy(text){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(text).then(()=>toast('已复制到剪贴板'),()=>fallbackCopy(text));fallbackCopy(text);}
 function fallbackCopy(text){const input=document.createElement('textarea');input.value=text;input.style.position='fixed';input.style.opacity='0';document.body.append(input);input.select();const success=document.execCommand('copy');input.remove();toast(success?'已复制到剪贴板':'请选择弹窗内的链接进行复制');}
@@ -3483,20 +3478,23 @@ document.addEventListener('click',event=>{
 'use strict';
 
 let phoneSpotHidden=false;
-// Home channels share one H5 navigation row, including the standalone hot list.
+// The four primary destinations stay visible on H5 list pages.
+const mobileTabs=[['home','首页'],['discover','发现'],['community','社区精选'],['acg','ACG']];
 function isTrendPage(){return route==='search'&&q.has('trends')&&!(q.get('q')||'').trim()}
 function homeChannel(){
-  return ['home','ranking'].includes(route)||isTrendPage()||
-    route==='category'&&(q.get('name')==='每日推荐'||channelLists.has(q.get('name')));
+  if(mobileTabs.some(([page])=>page===route))return route;
+  if(route==='ranking'||route==='tags'||isTrendPage())return 'discover';
+  if(route==='category'){
+    const name=q.get('name');
+    if(name==='每日推荐')return 'discover';
+    if(name==='AI短剧'||channelLists.has(name))return 'home';
+  }
+  return '';
 }
-function mobileDiscovery(){
-  const tabs=[['home','首页'],['category','每日推荐',{name:'每日推荐'}],
-    ['search',glyph('Flame')+'实时热点',{trends:1}],['ranking',glyph('Trophy')+'榜单']];
-  const links=tabs.map(([page,label,params])=>{
-    const active=page===route&&(page!=='category'||q.get('name')==='每日推荐');
-    return `<a href="${href(page,params)}"${active?' class="active" aria-current="page"':''}>${label}</a>`;
-  });
-  return `<nav aria-label="首页导航" class="quick-discovery">${links.join('')}</nav>`;
+function mobileDiscovery(active){
+  const links=mobileTabs.map(([page,label])=>
+    `<a href="${href(page)}"${page===active?' class="active" aria-current="page"':''}>${label}</a>`);
+  return `<nav aria-label="主导航" class="quick-discovery">${links.join('')}</nav>`;
 }
 function phoneSpot(){
   if(phoneSpotHidden)return '';
@@ -5514,16 +5512,11 @@ function avatarAccess(){
   const count=unread();
   return `<div class="avatar-access${count?' has-unread':''}"><a class="message-shortcut" href="${href('account',{tab:'messages'})}" aria-label="我的消息${count?'，'+count+' 条未读':''}" title="我的消息${count?' · '+count+' 条未读':''}">${glyph('Bell')}</a>${selfAvatar('account-circle')}</div>`;
 }
-function drawerShortcuts(){
-  const person='<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 21v-2a7.5 5 0 0 1 15 0v2"/></svg>';
-  const links=[['discover','发现',glyph('Compass')],['community','社区精选',glyph('MessageCircle')],['acg','ACG',glyph('BookOpen')],['account','我的',person]];
-  return `<nav class="drawer-shortcuts" aria-label="常用入口">${links.map(([id,name,svg])=>link(id,svg+name,route===id?'active':'')).join('')}</nav>`;
-}
 function discover(){
   const groups=NAV.filter(d=>d.page==='community'||d.key==='AI短剧'||d.page==='acg'||d.items&&d.page==='category'&&d.name!=='官方信息');
   const shortcuts=[['category','每日推荐','Star',{name:'每日推荐'}],['ranking','热度榜单','Trophy',{}],['search','实时热点','Flame',{trends:1}],['tags','标签云','Sparkles',{}]];
   return `<main class="main explore"><section class="panel"><h1>发现</h1><nav class="explore-grid">${shortcuts.map(([id,name,icon,params])=>link(id,glyph(icon)+name,'',params)).join('')}</nav></section>
-    <section class="panel"><h2>按分类浏览</h2><div class="explore-groups">${groups.map(d=>!d.items?`<div>${link(d.page,d.name+glyph('ChevronRight'),'explore-group',navParams(d))}<small class="muted">${d.key==='AI短剧'?'来自 App 的短剧与漫剧':'来自 App 的原创图文和视频'}</small></div>`:`<div>${link(d.page,d.name+glyph('ChevronRight'),'explore-group',navParams(d))}<nav>${d.items.map(t=>link(d.page,d.page==='acg'?t+'精选':t,'',navParams(d,t))).join('')}</nav></div>`).join('')}</div></section>${hotPanel(true)}</main>`;
+    <section class="panel"><h2>按分类浏览</h2><div class="explore-groups">${groups.map(d=>!d.items?`<div>${link(d.page,d.name+glyph('ChevronRight'),'explore-group',navParams(d))}<small class="muted">${d.key==='AI短剧'?'来自 App 的短剧与漫剧':'来自 App 的原创图文和视频'}</small></div>`:`<div>${link(d.page,d.name+glyph('ChevronRight'),'explore-group',navParams(d))}<nav>${d.items.map(t=>link(d.page,d.page==='acg'?t+'精选':t,'',navParams(d,t))).join('')}</nav></div>`).join('')}</div></section>${state.mode==='h5'?'':hotPanel(true)}</main>`;
 }
 
 </script>
@@ -5886,7 +5879,7 @@ function pageLabel(){
   return titles[route]||q.get('sub')||q.get('name')||'51视频';
 }
 function guestAccess(inDrawer=false){
-  const login=inDrawer?action('auth','去登录','visitor-login'):'';
+  const login=inDrawer&&!state.login?action('auth','去登录','visitor-login'):'';
   return `<div class="guest-access">${selfAvatar('account-circle')}${link('account',esc(myName()),'visitor-name')}${login}</div>`;
 }
 function header(){
@@ -6000,7 +5993,8 @@ function render(preserve=false){
   document.querySelectorAll('[data-mode]').forEach(b=>{b.classList.toggle('active',b.dataset.mode===state.mode);b.setAttribute('aria-pressed',b.dataset.mode===state.mode)});
   $('#event-manage').hidden=!eventHub.active();
   const app=$('#app');app.dataset.route=route;app.classList.toggle('has-bottom',phone&&article);
-  const channels=phone&&homeChannel()?mobileDiscovery():'';
+  const channel=phone&&homeChannel();
+  const channels=channel?mobileDiscovery(channel):'';
   app.innerHTML=header()+channels+(missing?missingPage(missing):(routeViews[route]||home)())+(help||mobileAccount?'':(showFooterAds()&&!missing?footerAds():'')+footer()+(phone?'':tools()));
   if(phone){
     const active=$('.subnav-inner .active'),strip=active?.parentElement;
