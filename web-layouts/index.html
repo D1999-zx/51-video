@@ -124,8 +124,8 @@ body.h5 .trend-key{column-gap:12px;font-size:11px}
 @keyframes tagAppear{from{opacity:.5}}
 .search-main .trend-table{position:static;max-height:none}.search-main .section-heading{overflow-wrap:anywhere}
 .search-main .feed-list:not(:empty){margin-bottom:18px}
-.quick-discovery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center}
-.quick-discovery a{justify-content:center;font-size:15px;font-weight:600}.quick-discovery a.active{color:var(--brand)}
+.quick-discovery{display:flex;align-items:center}
+.quick-discovery a{flex:1 0 auto;justify-content:center;font-size:clamp(14px,4vw,15px);font-weight:600}.quick-discovery a.active{color:var(--brand)}
 body.h5 .feed-list{gap:9px}
 
 body.h5 .video-card .play{top:11px;right:36px;transform:none;width:30px;height:30px}
@@ -401,7 +401,6 @@ body.h5 .trend-table .hot-rank{font-size:12px}body.h5 .trend-fields{font-size:11
 @media(max-height:600px){.fixed-tools .floating-ad{display:none}.recent-panel{bottom:-144px;max-height:calc(100dvh - 174px);overflow:auto}.history-tool:before{content:'';position:absolute;right:100%;width:14px;inset-block:0}}
 @media(max-width:360px){body.h5 .video-card .video-meta{gap:4px}body.h5 .video-info{inset:auto 34px 10px 10px}body.h5 .video-meta .byline{gap:4px}}
 
-.drawer-nav .drawer-feedback{display:block;width:100%;text-align:left;padding:12px 14px;border-radius:8px;font-size:14px}
 .drawer-nav .drawer-feedback:hover{background:var(--soft);color:var(--brand)}
 
 /* Web reading area. All sections share the available viewport, excluding the scrollbar. */
@@ -1759,7 +1758,7 @@ body.h5 .drawer-nav .d-group+.d-group{margin-top:10px;padding-top:12px;border-to
 body.h5 .drawer-nav .d-caption{margin:0 0 5px;padding:0 12px;color:#6a7987;font-size:12px;line-height:20px;font-weight:500;letter-spacing:.04em}
 body.h5 .drawer-nav .d-item+.d-item{margin-top:1px}
 body.h5 .drawer-nav .d-line{display:flex;align-items:center;min-height:44px;padding:0;border-radius:10px}
-body.h5 .drawer-nav .d-line .d-link{display:flex;flex:1;min-width:0;align-items:center;gap:13px;min-height:44px;padding:0 12px;color:inherit;font-size:15px;font-weight:500;line-height:21px;white-space:nowrap;background:transparent}
+body.h5 .drawer-nav .d-line .d-link{display:flex;flex:1;min-width:0;align-items:center;justify-content:flex-start;text-align:start;gap:13px;min-height:44px;padding:0 12px;color:inherit;font-size:15px;font-weight:500;line-height:21px;white-space:nowrap;background:transparent}
 body.h5 .drawer-nav .d-link .glyph{width:20px;height:20px;flex:none;color:#617182;stroke-width:1.85}
 body.h5 .drawer-nav .d-selected>.d-line{background:#e2f6f1;color:#007e6e}
 body.h5 .drawer-nav .d-selected .d-line .d-link,body.h5 .drawer-nav .d-selected .glyph{font-weight:650;color:inherit;stroke-width:2.15}
@@ -2368,9 +2367,9 @@ body.d-web .subnav{display:none}
 .d-line{border-radius:9px;padding:0 5px 0 13px}
 .d-link{gap:12px;font-weight:500;font-size:14px;line-height:21px;min-height:42px;flex:1;white-space:nowrap}
 .d-line .glyph,.d-fold .glyph{height:19px;width:19px;flex:none;stroke-width:1.85;color:#617182}
-.d-line>button{justify-content:center;width:30px;height:34px;border-radius:7px;flex:none;padding:0;color:#8794a2}
-.d-line>button .glyph{width:15px;height:15px;stroke-width:2;color:inherit;transition:transform .16s}
-.d-line>button[aria-expanded=true] .glyph{transform:rotate(90deg)}
+.d-sidebar .d-line>button{justify-content:center;width:30px;height:34px;border-radius:7px;flex:none;padding:0;color:#8794a2}
+.d-sidebar .d-line>button .glyph{width:15px;height:15px;stroke-width:2;color:inherit;transition:transform .16s}
+.d-sidebar .d-line>button[aria-expanded=true] .glyph{transform:rotate(90deg)}
 .d-sidebar .d-selected .d-line{background:#e2f6f1;color:var(--d-deep)}
 .d-selected .d-link,.d-selected .d-link .glyph,.d-selected .d-line button{font-weight:700;color:inherit}
 .d-selected .d-link .glyph{stroke-width:2.15}
@@ -2411,7 +2410,7 @@ body.d-web[data-layout=sidebar] .wl-promo{margin-top:18px}
 @media(max-width:1120px){.d-heading .wl-title h1{font-size:21px}.d-heading .wl-title{gap:9px}.d-heading .wl-title span{padding-left:9px}.d-content .wl-side{padding-inline:9px}.d-content .wl-side .wl-sponsor{font-size:10.5px}.d-content .wl-slim .wl-copy{font-size:11px}.d-content .wl-slim .wl-mark{width:25px;height:25px}.d-web .wl-inline{padding-inline:2px 9px;gap:5px}.d-web .wl-inline .wl-group-title{padding-inline:10px 14px}.d-web .wl-inline .wl-sponsor{font-size:11px}}
 @media(max-height:862px){.d-sections{padding-block:12px}.d-link{min-height:37px}.d-item+.d-item{margin-top:2px}.d-group+.d-group{padding-top:9px;margin-top:10px}.d-caption{margin-bottom:5px}.d-fold{min-height:46px}.d-content .wl-rail .hot-row{min-height:34px;padding-block:6px}.d-content .wl-rail .hot-panel{padding-block:12px 10px}}
 @media(max-height:799px){.d-content .wl-rail{position:relative;top:auto}.d-content .wl-rail .hot-panel{position:static}.d-content .wl-side .wl-sponsor span{width:34px}.d-link{min-height:34px}.d-group+.d-group{padding-top:7px;margin-top:8px}.d-heading{margin-bottom:12px}}
-@media(max-height:739px){.d-sections{padding-block:9px}.d-link{min-height:33px}.d-fold{min-height:40px}.d-caption{display:none}.d-group+.d-group{padding-top:6px;margin-top:6px}}
+@media(max-height:739px){.d-sections{padding-block:9px}.d-link{min-height:33px}.d-fold{min-height:40px}.d-sidebar .d-caption{display:none}.d-group+.d-group{padding-top:6px;margin-top:6px}}
 /* Keep the second row readable on shorter laptop screens, and leave the fixed controls their own gutter in scaled Web previews. */
 @media(max-height:820px){
  body.d-web:not(.h5) .wl-main{padding-top:14px}
@@ -2672,7 +2671,7 @@ function changeRoute(e){
   parseRoute(snapshot);
 }
 function parseRoute(snapshot){if($('#toast').dataset.origin!==location.hash)$('#toast').hidden=true;closeModal();let raw=location.hash.replace(/^#\/?/,'')||DEFAULT_PAGE;let split=raw.indexOf('?');route=split<0?raw:raw.slice(0,split);q=new URLSearchParams(split<0?'':raw.slice(split+1));
-  if(!Object.hasOwn(routeViews,route)||route==='category'&&q.get('name')==='关注'){
+  if(!Object.hasOwn(routeViews,route)||(state.mode==='h5'&&route==='discover')||route==='category'&&q.get('name')==='关注'){
     route=DEFAULT_PAGE;q=new URLSearchParams();history.replaceState(history.state,'',href(route));
   }
   if(route==='detail'&&q.get('from')==='daily'&&!q.has('id')){q.set('id',editorPicks()[0].id);history.replaceState(history.state,'',href('detail',q))}
@@ -2718,7 +2717,7 @@ function sidebarIcons(draw){return {首页:draw('<path d="M3 10 12 3l9 7v10a1 1 
 function drawerCategory(d,icons){
   const active=isNavActive(d),hasChildren=!!d.items?.length;
   const id='drawer-sub-'+NAV.indexOf(d);
-  const current=d.name==='官方信息'?'官方公告':'全部';
+  const current=d.page==='acg'?(selections[currentSelection()]?.params.type||'小说'):d.name==='官方信息'?'官方公告':'全部';
   const selected=active?(q.get('sub')||current):null;
   const labels=hasChildren&&channelLists.has(d.name)?['全部',...d.items]:d.items||[];
   const toggle=hasChildren?action('drawer-toggle',glyph('ChevronRight'),'d-expand',`aria-expanded="${active}" aria-controls="${id}" aria-label="${esc(d.name)}子分类"`):'';
@@ -2742,10 +2741,12 @@ function revealDrawerRow(el){
 function drawer(){
   const icons=sidebarIcons(drawerSvg);
   const section=(caption,items,services='')=>{
-    const entries=items.filter(d=>!mobileTabs.some(([page])=>page===d.page)).map(d=>drawerCategory(d,icons));
+    const entries=items.map(d=>drawerCategory(d,icons));
     return `<section class="d-group" aria-label="${caption}"><h2 class="d-caption">${caption}</h2>${entries.join('')}${services}</section>`;
   };
-  const trends=drawerService('search','实时热点',glyph('Flame'),{trends:1});
+  const channels=NAV.filter(d=>d.page==='category'&&d.name!=='官方信息'&&d.name!=='每日推荐');
+  const community=NAV.find(d=>d.page==='community'),acg=NAV.find(d=>d.page==='acg');
+  const services=NAV.filter(d=>d.name==='官方信息'||d.page==='products');
   const tools=drawerService('account','浏览历史',drawerSvg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),{tab:'history'})+
     drawerService('feedback','问题反馈',glyph('PenLine'))+drawerService('support','在线客服',glyph('Headphones'))+
     drawerService('download','下载 App',glyph('Download'));
@@ -2753,7 +2754,7 @@ function drawer(){
   const overlay=$('#overlay');overlay.hidden=false;overlay.className='drawer-overlay';
   overlay.innerHTML=`<aside class="drawer" role="dialog" aria-modal="true" aria-label="侧边导航">
     ${action('close','×','dialog-close','aria-label="关闭侧边导航"')}<div class="logo"><b>51</b> 视频</div>${guestAccess(true)}
-    <nav class="drawer-nav" aria-label="站点导航">${section('快捷入口',NAV.slice(0,4),trends)}${section('内容频道',NAV.slice(4,11))}${section('更多服务',NAV.slice(11),tools)}</nav></aside>`;
+    <nav class="drawer-nav" aria-label="站点导航">${section('内容频道',[...channels,community,acg])}${section('更多服务',services,tools)}</nav></aside>`;
   document.body.classList.add('overlay-lock');overlay.querySelector('.dialog-close').focus({preventScroll:true});
   revealDrawerRow(overlay.querySelector('[aria-current="page"]'));
 }
@@ -2781,6 +2782,7 @@ document.addEventListener('click',e=>{
    const next=modeButton.dataset.mode;
    if(next===state.mode)return;
    state.mode=next;save('mode',next);closeModal();
+   if(next==='h5'&&route==='discover'){parseRoute();return}
    if(route==='account'){
      if(!q.has('tab')||(next==='h5'&&['wallet','groups'].includes(q.get('tab'))))history.replaceState(history.state,'',href('account'));
      parseRoute();return;
@@ -3794,22 +3796,25 @@ document.addEventListener('click',event=>{
 'use strict';
 
 let phoneSpotHidden=false;
-// The four primary destinations stay visible on H5 list pages.
-const mobileTabs=[['home','首页'],['discover','发现'],['community','社区精选'],['acg','ACG']];
+const mobileTabs=[
+  ['home','首页'],['category','每日推荐',{name:'每日推荐'}],['ranking','榜单'],
+  ['search','实时热点',{trends:1}],['tags','标签云']
+];
 function isTrendPage(){return route==='search'&&q.has('trends')&&!(q.get('q')||'').trim()}
 function homeChannel(){
-  if(mobileTabs.some(([page])=>page===route))return route;
-  if(route==='ranking'||route==='tags'||isTrendPage())return 'discover';
   if(route==='category'){
     const name=q.get('name');
-    if(name==='每日推荐')return 'discover';
+    if(name==='每日推荐')return route;
     if(name==='AI短剧'||channelLists.has(name))return 'home';
+    return '';
   }
+  if(route==='search')return isTrendPage()?route:'';
+  if(route==='community'||route==='acg'||mobileTabs.some(([page])=>page===route))return route;
   return '';
 }
-function mobileDiscovery(active){
-  const links=mobileTabs.map(([page,label])=>
-    `<a href="${href(page)}"${page===active?' class="active" aria-current="page"':''}>${label}</a>`);
+function mobileNavigation(active){
+  const links=mobileTabs.map(([page,label,params])=>
+    `<a href="${href(page,params)}"${page===active?' class="active" aria-current="page"':''}>${label}</a>`);
   return `<nav aria-label="主导航" class="quick-discovery">${links.join('')}</nav>`;
 }
 function phoneSpot(){
@@ -6309,7 +6314,7 @@ function render(preserve=false){
   $('#event-manage').hidden=!eventHub.active();
   const app=$('#app');app.dataset.route=route;app.classList.toggle('has-bottom',phone&&article);
   const channel=phone&&homeChannel();
-  const channels=channel?mobileDiscovery(channel):'';
+  const channels=channel?mobileNavigation(channel):'';
   app.innerHTML=header()+channels+(missing?missingPage(missing):(routeViews[route]||home)())+(help||mobileAccount?'':(showFooterAds()&&!missing?footerAds():'')+footer()+(phone?'':tools()));
   if(phone){
     const active=$('.subnav-inner .active'),strip=active?.parentElement;
@@ -6333,6 +6338,8 @@ function render(preserve=false){
   }
   if(['acg','book','reader'].includes(route)&&!missing)quick.value='acg?type='+selections[currentSelection()].params.type;
   if(currentSelection()==='drama'&&route!=='download')quick.value='category?name=AI短剧';
+  const discoveryOption=quick.querySelector('option[value="discover"]');
+  discoveryOption.hidden=discoveryOption.disabled=phone;
   const groupOption=quick.querySelector('option[value="account?tab=groups"]');
   groupOption.hidden=groupOption.disabled=phone;
   if(missing)quick.value={book:'book?id=missing',chapter:'reader?id=0&chapter=999',post:q.get('id')==='offline'?'detail?id=offline':'detail?id=deleted',discussion:'discussion?id=missing',author:'author?name=已注销用户'}[missing];
