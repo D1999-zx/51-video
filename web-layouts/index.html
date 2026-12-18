@@ -1952,6 +1952,8 @@ body.h5 .article .daily-banner>b{font-size:14px}
 body.h5 .daily-banner>span:nth-last-child(2){font-size:11px}
 body.h5 .daily-banner .promo-cta{padding:6px 10px;gap:1px}
 
+body.h5 .subnav:has(+ .official-main),body.h5 .subnav:has(+ .ih-main){position:sticky;top:var(--phone-header-height);z-index:24}
+
 </style>
   <style>
 /* Community picks use the same page margins, app controls and sponsorships as the feed. */
@@ -2575,7 +2577,7 @@ function pagination(total=2,page=Number(q.get('page'))||1){
   }).join('');
   return '<div class="pagination">'+turn(current-1,'上一页',current===1)+buttons+turn(current+1,'下一页 →',current===total)+'</div>';
 }
-function categoryNav(){if(route!=='category')return '';const d=NAV.find(d=>d.name===q.get('name'));return d?.items?`<nav class="subnav"><div class="subnav-inner">${d.items.map(t=>link('category',t,q.get('sub')===t?'active':'',{name:d.name,sub:t})).join('')}</div></nav>`:'';}
+function categoryNav(){const notice=route==="notice",d=notice?NAV.find(d=>d.name==="官方信息"):route==="category"&&NAV.find(d=>d.name===q.get("name")),current=notice?"官方公告":q.get("sub");return d?.items?"<nav class=\"subnav\"><div class=\"subnav-inner\">"+d.items.map(t=>link("category",t,current===t?"active":"",{name:d.name,sub:t})).join("")+"</div></nav>":"";}
 function dailyRankTime(p){return q.get('period')==='day'?'当日排名 · 第 '+p.rank+' 名':'上传于 '+p.time}
 function mobileRank(p){return `<article><div class="rank-row mobile-rank"><div class="mobile-rank-top"><span class="rank-number">${p.rank}</span>${link('detail','<img class="rank-thumb" src="'+p.cover+'" alt="">','',{id:p.id})}<div class="grow">${link('detail','<h3>'+esc(p.title)+'</h3>','',{id:p.id})}<p class="rank-mobile-heat">${p.heat}万热度</p></div></div><div class="rank-byline">${chip(p.category)}${articleIds.has(p.id)?chip('文章'):''}${link('author',p.author,'',{name:p.author})}</div><div class="rank-extra"><time>${dailyRankTime(p)}</time><span>${totalComments(p)}条评论</span></div></div></article>`;}
 function ranking(){
@@ -6153,11 +6155,12 @@ const noticeParams={name:'官方信息',sub:'官方公告'};
 const isOfficial=()=>route==='notice'||route==='category'&&q.get('name')==='官方信息';
 function official(){
   const sub=q.get('sub')||'官方公告';
-  if(wall.active())return wall.page();
-  if(infoHub.active())return infoHub.page(sub);
+  const navigation=categoryNav();
+  if(wall.active())return navigation+wall.page();
+  if(infoHub.active())return navigation+infoHub.page(sub);
   const id=route==='notice'?Number(q.get('id')):undefined;
   const article=notices[id];
-  return `${categoryNav()}<main class="main official-main">${article?`<div class="breadcrumb">${link('category','‹ 官方公告','brand',noticeParams)}</div><article class="panel article"><h1>${esc(route==='notice'?article[0]:sub)}</h1>
+  return `${navigation}<main class="main official-main">${article?`<div class="breadcrumb">${link('category','‹ 官方公告','brand',noticeParams)}</div><article class="panel article"><h1>${esc(route==='notice'?article[0]:sub)}</h1>
     <div class="article-meta"><span>51视频官方</span>${identity('51视频官方')}<time>12-${String(12-id).padStart(2,'0')}</time></div><div class="article-copy"><p>${article[1]}</p><p>${article[2]}</p></div>
     <div>${id===9?infoHub.go('回家的路','查看找回方式','btn soft'):id===1?link('account','我的收藏','btn soft',{tab:'favorites'}):id===6?infoHub.go('求瓜投稿','查看投稿方式','btn soft'):id===0?link('community','浏览社区精选','btn soft'):link('home','返回首页','btn soft')}</div></article>`:
     `<div class="section-heading between"><h1>官方公告</h1><small class="muted">共 ${notices.length} 条</small></div><div class="notice-list">${notices.map(([title],i)=>link('notice',`${glyph('Bell')}<strong>${title}</strong><time>12-${String(12-i).padStart(2,'0')}</time>${glyph('ChevronRight')}`,'notice-link',{id:i})).join('')}</div>`}</main>`;
